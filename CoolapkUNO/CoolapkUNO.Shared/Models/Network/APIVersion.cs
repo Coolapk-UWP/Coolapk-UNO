@@ -8,8 +8,8 @@ namespace CoolapkUNO.Models.Network
     [method: JsonConstructor]
     public sealed class APIVersion(string version, int versionCode)
     {
-        public string Version { get; init; } = version;
-        public int VersionCode { get; init; } = versionCode;
+        public string Version => version;
+        public int VersionCode => versionCode;
 
         public string MajorVersion
         {

@@ -11,7 +11,7 @@ using Windows.UI.Xaml;
 
 namespace CoolapkUNO.ViewModels.BrowserPages
 {
-    public class HTMLViewModel : IViewModel
+    public sealed class HTMLViewModel : IViewModel
     {
         private readonly Uri uri;
 
@@ -48,7 +48,7 @@ namespace CoolapkUNO.ViewModels.BrowserPages
 
         public event PropertyChangedEventHandler PropertyChanged;
 
-        protected async void RaisePropertyChangedEvent([CallerMemberName] string name = null)
+        private async void RaisePropertyChangedEvent([CallerMemberName] string name = null)
         {
             if (name != null)
             {
@@ -57,7 +57,7 @@ namespace CoolapkUNO.ViewModels.BrowserPages
             }
         }
 
-        protected void SetProperty<TProperty>(ref TProperty property, TProperty value, [CallerMemberName] string name = null)
+        private void SetProperty<TProperty>(ref TProperty property, TProperty value, [CallerMemberName] string name = null)
         {
             if (!property?.Equals(value) ?? (value != null))
             {

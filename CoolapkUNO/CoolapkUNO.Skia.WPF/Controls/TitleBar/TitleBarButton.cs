@@ -4,7 +4,7 @@ using System.Windows.Media;
 
 namespace CoolapkUNO.Controls
 {
-    public class TitleBarButton : Button
+    public sealed class TitleBarButton : Button
     {
         static TitleBarButton()
         {

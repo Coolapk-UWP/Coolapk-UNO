@@ -1,4 +1,4 @@
 ﻿namespace CoolapkUNO.Models.Feeds
 {
-    public class FeedModelBase : SourceFeedModel;
+    public abstract class FeedModelBase : SourceFeedModel;
 }

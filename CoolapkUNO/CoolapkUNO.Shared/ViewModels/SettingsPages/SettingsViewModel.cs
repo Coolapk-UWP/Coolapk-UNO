@@ -12,7 +12,7 @@ using Windows.UI.Xaml;
 
 namespace CoolapkUNO.ViewModels.SettingsPages
 {
-    public class SettingsViewModel : IViewModel
+    public sealed class SettingsViewModel : IViewModel
     {
         public static SettingsViewModel Caches { get; set; }
 

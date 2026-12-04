@@ -10,7 +10,7 @@ namespace CoolapkUNO.Controls
     /// <summary>
     /// The SettingExpander is a collapsible control to host multiple SettingsCards.
     /// </summary>
-    public partial class SettingExpander : ItemsControl
+    public sealed partial class SettingExpander : ItemsControl
     {
         /// <summary>
         /// Creates a new instance of the <see cref="SettingExpander"/> class.

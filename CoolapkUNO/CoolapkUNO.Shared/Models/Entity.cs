@@ -1,9 +1,10 @@
 ﻿using System.Collections.Generic;
+using System.Text.Json;
 using System.Text.Json.Serialization;
 
 namespace CoolapkUNO.Models
 {
-    public class Entity
+    public abstract class Entity
     {
         [JsonPropertyName("entityId")]
         [JsonNumberHandling(JsonNumberHandling.AllowReadingFromString)]
@@ -24,21 +25,14 @@ namespace CoolapkUNO.Models
         public override string ToString() => $"{GetType().Name}: {string.Join(" - ", EntityType, EntityID)}";
     }
 
-    public class NullEntity : Entity;
+    public sealed class NullEntity : Entity;
 
-    public class DataContainer<T>
+    [method: JsonConstructor]
+    public sealed class DataContainer(JsonElement data, string message)
     {
         [JsonPropertyName("data")]
-        public T Data { get; init; }
+        public JsonElement Data => data;
         [JsonPropertyName("message")]
-        public string Message { get; init; }
-    }
-
-    public class WebDataContainer<T>
-    {
-        [JsonPropertyName("title")]
-        public string Title { get; init; }
-        [JsonPropertyName("dataRow")]
-        public T DataRow { get; init; }
+        public string Message => message;
     }
 }

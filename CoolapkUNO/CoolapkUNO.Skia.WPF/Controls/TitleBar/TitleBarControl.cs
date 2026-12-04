@@ -17,7 +17,7 @@ namespace CoolapkUNO.Controls
     [TemplatePart(Name = LeftSystemOverlayName, Type = typeof(FrameworkElement))]
     [TemplatePart(Name = RightSystemOverlayName, Type = typeof(FrameworkElement))]
     [StyleTypedProperty(Property = nameof(BackButtonStyle), StyleTargetType = typeof(TitleBarButton))]
-    public class TitleBarControl : Control
+    public sealed class TitleBarControl : Control
     {
         private const string BackButtonName = "PART_BackButton";
         private const string MaximizeButtonName = "MaximizeRestoreButton";

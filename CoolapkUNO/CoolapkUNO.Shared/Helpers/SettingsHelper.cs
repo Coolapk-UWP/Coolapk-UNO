@@ -441,6 +441,6 @@ namespace CoolapkUNO.Helpers
     [JsonSerializable(typeof(ElementTheme))]
     [JsonSerializable(typeof(DateTimeOffset))]
     [JsonSerializable(typeof(FeedModel))]
-    [JsonSerializable(typeof(DataContainer<JsonElement>))]
+    [JsonSerializable(typeof(DataContainer))]
     public partial class SourceGenerationContext : JsonSerializerContext;
 }

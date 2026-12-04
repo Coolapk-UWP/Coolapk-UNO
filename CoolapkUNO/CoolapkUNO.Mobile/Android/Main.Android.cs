@@ -12,7 +12,7 @@ namespace CoolapkUNO.Droid
         HardwareAccelerated = true,
         Theme = "@style/AppTheme"
     )]
-    public class Application : Windows.UI.Xaml.NativeApplication
+    public sealed class Application : Windows.UI.Xaml.NativeApplication
     {
         public Application(nint javaReference, JniHandleOwnership transfer)
             : base(() => _ = new App(), javaReference, transfer)

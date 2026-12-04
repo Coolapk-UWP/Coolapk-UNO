@@ -23,12 +23,12 @@ namespace CoolapkUNO.Controls
                 typeof(WindowHelper),
                 new PropertyMetadata(OnUseModernWindowStyleChanged));
 
-        public static bool GetUseModernWindowStyle(Window window)
+        public static bool GetUseModernWindowStyle(this Window window)
         {
             return (bool)window.GetValue(UseModernWindowStyleProperty);
         }
 
-        public static void SetUseModernWindowStyle(Window window, bool value)
+        public static void SetUseModernWindowStyle(this Window window, bool value)
         {
             window.SetValue(UseModernWindowStyleProperty, value);
         }
@@ -85,13 +85,13 @@ namespace CoolapkUNO.Controls
                 new PropertyMetadata(false, OnFixMaximizedWindowChanged));
 
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static bool GetFixMaximizedWindow(Window window)
+        public static bool GetFixMaximizedWindow(this Window window)
         {
             return (bool)window.GetValue(FixMaximizedWindowProperty);
         }
 
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static void SetFixMaximizedWindow(Window window, bool value)
+        public static void SetFixMaximizedWindow(this Window window, bool value)
         {
             window.SetValue(FixMaximizedWindowProperty, value);
         }

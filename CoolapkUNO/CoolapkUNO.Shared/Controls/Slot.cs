@@ -7,7 +7,7 @@ using Windows.UI.Xaml.Media;
 
 namespace CoolapkUNO.Controls
 {
-    public partial class Slot : Panel
+    public sealed partial class Slot : Panel
     {
         public static bool IsXamlRootSupported { get; } = ApiInformation.IsPropertyPresent("Windows.UI.Xaml.UIElement", "XamlRoot");
 
@@ -93,14 +93,14 @@ namespace CoolapkUNO.Controls
 
         protected override Size ArrangeOverride(Size arrangeSize)
         {
-            RootElement = (GetXAMLRoot(this) ?? FindAscendant(this)) as FrameworkElement;
+            RootElement ??= (GetXAMLRoot(this) ?? FindAscendant(this)) as FrameworkElement;
 
             bool isStretch = IsStretch;
             bool fHorizontal = Orientation == Orientation.Horizontal;
             UIElementCollection children = Children;
             if (isStretch)
             {
-                Rect rcChild = new Rect(0, 0, arrangeSize.Width, arrangeSize.Height);
+                Rect rcChild = new(0, 0, arrangeSize.Width, arrangeSize.Height);
                 foreach (UIElement child in children)
                 {
                     child?.Arrange(rcChild);
@@ -125,7 +125,7 @@ namespace CoolapkUNO.Controls
                     {
                         double padding = leftPadding - rightPadding;
                         double width = Math.Max(0, arrangeSize.Width - padding);
-                        Rect rcChild = new Rect(0, 0, width, arrangeSize.Height);
+                        Rect rcChild = new(0, 0, width, arrangeSize.Height);
                         foreach (UIElement child in children)
                         {
                             child?.Arrange(rcChild);
@@ -139,7 +139,7 @@ namespace CoolapkUNO.Controls
                     {
                         double padding = rightPadding - leftPadding;
                         double width = Math.Max(0, arrangeSize.Width - padding);
-                        Rect rcChild = new Rect(padding, 0, width, arrangeSize.Height);
+                        Rect rcChild = new(padding, 0, width, arrangeSize.Height);
                         foreach (UIElement child in children)
                         {
                             child?.Arrange(rcChild);
@@ -163,7 +163,7 @@ namespace CoolapkUNO.Controls
                     {
                         double padding = topPadding - buttonPadding;
                         double height = Math.Max(0, arrangeSize.Height - padding);
-                        Rect rcChild = new Rect(0, 0, arrangeSize.Width, height);
+                        Rect rcChild = new(0, 0, arrangeSize.Width, height);
                         foreach (UIElement child in children)
                         {
                             child?.Arrange(rcChild);
@@ -177,7 +177,7 @@ namespace CoolapkUNO.Controls
                     {
                         double padding = buttonPadding - topPadding;
                         double height = Math.Max(0, arrangeSize.Height - padding);
-                        Rect rcChild = new Rect(0, padding, arrangeSize.Width, height);
+                        Rect rcChild = new(0, padding, arrangeSize.Width, height);
                         foreach (UIElement child in children)
                         {
                             child?.Arrange(rcChild);

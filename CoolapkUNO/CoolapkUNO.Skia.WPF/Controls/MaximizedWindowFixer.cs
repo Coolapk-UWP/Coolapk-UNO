@@ -13,7 +13,7 @@ using Windows.Win32.UI.WindowsAndMessaging;
 
 namespace CoolapkUNO.Controls
 {
-    internal class MaximizedWindowFixer
+    internal sealed class MaximizedWindowFixer
     {
         #region MaximizedWindowFixer
 

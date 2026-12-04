@@ -6,7 +6,7 @@ using System.Windows.Media;
 namespace CoolapkUNO.Controls
 {
     [EditorBrowsable(EditorBrowsableState.Never)]
-    public class FontIconFallback : Control
+    public sealed class FontIconFallback : Control
     {
         static FontIconFallback()
         {

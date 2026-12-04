@@ -35,7 +35,7 @@ namespace CoolapkUNO.Common
     /// }
     /// </code>
     /// </example>
-    public class ExceptionHandlingSynchronizationContext : SynchronizationContext
+    public sealed class ExceptionHandlingSynchronizationContext(SynchronizationContext syncContext) : SynchronizationContext
     {
         /// <summary>
         /// Registration method.  Call this from OnLaunched and OnActivated inside the App.xaml.cs
@@ -77,45 +77,31 @@ namespace CoolapkUNO.Common
             if (Current != context) { SetSynchronizationContext(context); }
         }
 
-
-        private readonly SynchronizationContext _syncContext;
-
-
-        public ExceptionHandlingSynchronizationContext(SynchronizationContext syncContext)
-        {
-            _syncContext = syncContext;
-        }
-
-
         public override SynchronizationContext CreateCopy()
         {
-            return new ExceptionHandlingSynchronizationContext(_syncContext.CreateCopy());
+            return new ExceptionHandlingSynchronizationContext(syncContext.CreateCopy());
         }
-
 
         public override void OperationCompleted()
         {
-            _syncContext.OperationCompleted();
+            syncContext.OperationCompleted();
         }
-
 
         public override void OperationStarted()
         {
-            _syncContext.OperationStarted();
+            syncContext.OperationStarted();
         }
 
 
         public override void Post(SendOrPostCallback d, object state)
         {
-            _syncContext.Post(WrapCallback(d), state);
+            syncContext.Post(WrapCallback(d), state);
         }
-
 
         public override void Send(SendOrPostCallback d, object state)
         {
-            _syncContext.Send(d, state);
+            syncContext.Send(d, state);
         }
-
 
         private SendOrPostCallback WrapCallback(SendOrPostCallback sendOrPostCallback)
         {
@@ -150,7 +136,6 @@ namespace CoolapkUNO.Common
             return exWrapper.Handled;
         }
 
-
         /// <summary>
         /// Listen to this event to catch any unhandled exceptions and allow for handling them
         /// so they don't crash your application
@@ -158,7 +143,7 @@ namespace CoolapkUNO.Common
         public event EventHandler<UnhandledExceptionEventArgs> UnhandledException;
     }
 
-    public class UnhandledExceptionEventArgs : EventArgs
+    public sealed class UnhandledExceptionEventArgs : EventArgs
     {
         public bool Handled { get; set; }
         public Exception Exception { get; init; }

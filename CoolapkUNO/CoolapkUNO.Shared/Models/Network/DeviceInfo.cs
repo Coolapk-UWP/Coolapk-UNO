@@ -38,13 +38,13 @@ namespace CoolapkUNO.Models.Network
             }
         }
 
-        public string AndroidID { get; init; } = androidId;
-        public string MAC { get; init; } = mac;
-        public string Manufactory { get; init; } = manufactory;
-        public string Brand { get; init; } = brand;
-        public string Model { get; init; } = model;
-        public string BuildNumber { get; init; } = buildNumber;
-        public string OAID { get; init; } = oaid;
+        public string AndroidID => androidId;
+        public string MAC => mac;
+        public string Manufactory => manufactory;
+        public string Brand => brand;
+        public string Model => model;
+        public string BuildNumber => buildNumber;
+        public string OAID => oaid;
 
         public string CreateDeviceCode() => ToString().GetBase64().Reverse();
 
@@ -52,25 +52,21 @@ namespace CoolapkUNO.Models.Network
         {
             deviceCode = deviceCode.Reverse();
             int index = deviceCode.Length % 4;
-            byte[] bytes = Convert.FromBase64String(index == 0 ? deviceCode : $"{deviceCode}{new string(System.Linq.Enumerable.Repeat('=', 4 - index).ToArray())}");
+            byte[] bytes = Convert.FromBase64String(index == 0 ? deviceCode : $"{deviceCode}{new string([.. System.Linq.Enumerable.Repeat('=', 4 - index)])}");
             string result = Encoding.UTF8.GetString(bytes);
             string[] split = result.Split(';');
             if (split.Length < 7) { return null; }
-            switch (split.Length)
+            return split.Length switch
             {
-                case 7:
-                    return new DeviceInfo(split[0].Trim(), split[3].Trim(), split[4].Trim(), split[5].Trim(), split[6].Trim());
-                case 8:
-                    return new DeviceInfo(split[0].Trim(), split[3].Trim(), split[4].Trim(), split[5].Trim(), split[6].Trim(), split[7].Trim());
-                case 9:
-                default:
-                    return new DeviceInfo(split[0].Trim(), split[3].Trim(), split[4].Trim(), split[5].Trim(), split[6].Trim(), split[7].Trim(), split[8].Trim());
-            }
+                7 => new DeviceInfo(split[0].Trim(), split[3].Trim(), split[4].Trim(), split[5].Trim(), split[6].Trim()),
+                8 => new DeviceInfo(split[0].Trim(), split[3].Trim(), split[4].Trim(), split[5].Trim(), split[6].Trim(), split[7].Trim()),
+                _ => new DeviceInfo(split[0].Trim(), split[3].Trim(), split[4].Trim(), split[5].Trim(), split[6].Trim(), split[7].Trim(), split[8].Trim()),
+            };
         }
 
         private static string RandMacAddress()
         {
-            Random rand = new Random((int)DateTime.Now.Ticks);
+            Random rand = new((int)DateTime.Now.Ticks);
             byte[] bytes = new byte[6];
             rand.NextBytes(bytes);
             return string.Join(":", bytes.Select(x => x.ToString("x2")));
@@ -78,7 +74,7 @@ namespace CoolapkUNO.Models.Network
 
         private static string RandHexString(int length)
         {
-            Random rand = new Random((int)DateTime.Now.Ticks);
+            Random rand = new((int)DateTime.Now.Ticks);
             byte[] bytes = new byte[length / 2];
             rand.NextBytes(bytes);
             return string.Concat(bytes.Select(x => x.ToString("x2")));
@@ -100,7 +96,7 @@ namespace CoolapkUNO.Models.Network
             string prefix = RandHexString(8);
             string pattern = RandHexString(8);
             string suffix = RandHexString(16);
-            string normalized = $"{prefix}{pattern}{suffix}".Substring(0, 31);
+            string normalized = $"{prefix}{pattern}{suffix}"[..31];
             return normalized += (normalized.Sum(x => Convert.ToInt32(x.ToString(), 16)) % 16).ToString("x");
         }
 

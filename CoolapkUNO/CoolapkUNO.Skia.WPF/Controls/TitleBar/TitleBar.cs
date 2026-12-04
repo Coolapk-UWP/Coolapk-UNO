@@ -24,12 +24,12 @@ namespace CoolapkUNO.Controls
                 typeof(Brush),
                 typeof(TitleBar));
 
-        public static Brush GetBackground(Window window)
+        public static Brush GetBackground(this Window window)
         {
             return (Brush)window.GetValue(BackgroundProperty);
         }
 
-        public static void SetBackground(Window window, Brush value)
+        public static void SetBackground(this Window window, Brush value)
         {
             window.SetValue(BackgroundProperty, value);
         }
@@ -44,12 +44,12 @@ namespace CoolapkUNO.Controls
                 typeof(Brush),
                 typeof(TitleBar));
 
-        public static Brush GetForeground(Window window)
+        public static Brush GetForeground(this Window window)
         {
             return (Brush)window.GetValue(ForegroundProperty);
         }
 
-        public static void SetForeground(Window window, Brush value)
+        public static void SetForeground(this Window window, Brush value)
         {
             window.SetValue(ForegroundProperty, value);
         }
@@ -64,12 +64,12 @@ namespace CoolapkUNO.Controls
                 typeof(Brush),
                 typeof(TitleBar));
 
-        public static Brush GetInactiveBackground(Window window)
+        public static Brush GetInactiveBackground(this Window window)
         {
             return (Brush)window.GetValue(InactiveBackgroundProperty);
         }
 
-        public static void SetInactiveBackground(Window window, Brush value)
+        public static void SetInactiveBackground(this Window window, Brush value)
         {
             window.SetValue(InactiveBackgroundProperty, value);
         }
@@ -84,12 +84,12 @@ namespace CoolapkUNO.Controls
                 typeof(Brush),
                 typeof(TitleBar));
 
-        public static Brush GetInactiveForeground(Window window)
+        public static Brush GetInactiveForeground(this Window window)
         {
             return (Brush)window.GetValue(InactiveForegroundProperty);
         }
 
-        public static void SetInactiveForeground(Window window, Brush value)
+        public static void SetInactiveForeground(this Window window, Brush value)
         {
             window.SetValue(InactiveForegroundProperty, value);
         }
@@ -104,12 +104,12 @@ namespace CoolapkUNO.Controls
                 typeof(Brush),
                 typeof(TitleBar));
 
-        public static Brush GetButtonBackground(Window window)
+        public static Brush GetButtonBackground(this Window window)
         {
             return (Brush)window.GetValue(ButtonBackgroundProperty);
         }
 
-        public static void SetButtonBackground(Window window, Brush value)
+        public static void SetButtonBackground(this Window window, Brush value)
         {
             window.SetValue(ButtonBackgroundProperty, value);
         }
@@ -124,12 +124,12 @@ namespace CoolapkUNO.Controls
                 typeof(Brush),
                 typeof(TitleBar));
 
-        public static Brush GetButtonForeground(Window window)
+        public static Brush GetButtonForeground(this Window window)
         {
             return (Brush)window.GetValue(ButtonForegroundProperty);
         }
 
-        public static void SetButtonForeground(Window window, Brush value)
+        public static void SetButtonForeground(this Window window, Brush value)
         {
             window.SetValue(ButtonForegroundProperty, value);
         }
@@ -144,12 +144,12 @@ namespace CoolapkUNO.Controls
                 typeof(Brush),
                 typeof(TitleBar));
 
-        public static Brush GetButtonInactiveBackground(Window window)
+        public static Brush GetButtonInactiveBackground(this Window window)
         {
             return (Brush)window.GetValue(ButtonInactiveBackgroundProperty);
         }
 
-        public static void SetButtonInactiveBackground(Window window, Brush value)
+        public static void SetButtonInactiveBackground(this Window window, Brush value)
         {
             window.SetValue(ButtonInactiveBackgroundProperty, value);
         }
@@ -164,12 +164,12 @@ namespace CoolapkUNO.Controls
                 typeof(Brush),
                 typeof(TitleBar));
 
-        public static Brush GetButtonInactiveForeground(Window window)
+        public static Brush GetButtonInactiveForeground(this Window window)
         {
             return (Brush)window.GetValue(ButtonInactiveForegroundProperty);
         }
 
-        public static void SetButtonInactiveForeground(Window window, Brush value)
+        public static void SetButtonInactiveForeground(this Window window, Brush value)
         {
             window.SetValue(ButtonInactiveForegroundProperty, value);
         }
@@ -184,12 +184,12 @@ namespace CoolapkUNO.Controls
                 typeof(Brush),
                 typeof(TitleBar));
 
-        public static Brush GetButtonHoverBackground(Window window)
+        public static Brush GetButtonHoverBackground(this Window window)
         {
             return (Brush)window.GetValue(ButtonHoverBackgroundProperty);
         }
 
-        public static void SetButtonHoverBackground(Window window, Brush value)
+        public static void SetButtonHoverBackground(this Window window, Brush value)
         {
             window.SetValue(ButtonHoverBackgroundProperty, value);
         }
@@ -204,12 +204,12 @@ namespace CoolapkUNO.Controls
                 typeof(Brush),
                 typeof(TitleBar));
 
-        public static Brush GetButtonHoverForeground(Window window)
+        public static Brush GetButtonHoverForeground(this Window window)
         {
             return (Brush)window.GetValue(ButtonHoverForegroundProperty);
         }
 
-        public static void SetButtonHoverForeground(Window window, Brush value)
+        public static void SetButtonHoverForeground(this Window window, Brush value)
         {
             window.SetValue(ButtonHoverForegroundProperty, value);
         }
@@ -224,12 +224,12 @@ namespace CoolapkUNO.Controls
                 typeof(Brush),
                 typeof(TitleBar));
 
-        public static Brush GetButtonPressedBackground(Window window)
+        public static Brush GetButtonPressedBackground(this Window window)
         {
             return (Brush)window.GetValue(ButtonPressedBackgroundProperty);
         }
 
-        public static void SetButtonPressedBackground(Window window, Brush value)
+        public static void SetButtonPressedBackground(this Window window, Brush value)
         {
             window.SetValue(ButtonPressedBackgroundProperty, value);
         }
@@ -244,12 +244,12 @@ namespace CoolapkUNO.Controls
                 typeof(Brush),
                 typeof(TitleBar));
 
-        public static Brush GetButtonPressedForeground(Window window)
+        public static Brush GetButtonPressedForeground(this Window window)
         {
             return (Brush)window.GetValue(ButtonPressedForegroundProperty);
         }
 
-        public static void SetButtonPressedForeground(Window window, Brush value)
+        public static void SetButtonPressedForeground(this Window window, Brush value)
         {
             window.SetValue(ButtonPressedForegroundProperty, value);
         }
@@ -264,12 +264,12 @@ namespace CoolapkUNO.Controls
                 typeof(Style),
                 typeof(TitleBar));
 
-        public static Style GetStyle(Window window)
+        public static Style GetStyle(this Window window)
         {
             return (Style)window.GetValue(StyleProperty);
         }
 
-        public static void SetStyle(Window window, Style value)
+        public static void SetStyle(this Window window, Style value)
         {
             window.SetValue(StyleProperty, value);
         }
@@ -285,12 +285,12 @@ namespace CoolapkUNO.Controls
                 typeof(TitleBar),
                 new PropertyMetadata(false));
 
-        public static bool GetIsIconVisible(Window window)
+        public static bool GetIsIconVisible(this Window window)
         {
             return (bool)window.GetValue(IsIconVisibleProperty);
         }
 
-        public static void SetIsIconVisible(Window window, bool value)
+        public static void SetIsIconVisible(this Window window, bool value)
         {
             window.SetValue(IsIconVisibleProperty, value);
         }
@@ -305,12 +305,12 @@ namespace CoolapkUNO.Controls
                 typeof(bool),
                 typeof(TitleBar));
 
-        public static bool GetIsBackButtonVisible(Window window)
+        public static bool GetIsBackButtonVisible(this Window window)
         {
             return (bool)window.GetValue(IsBackButtonVisibleProperty);
         }
 
-        public static void SetIsBackButtonVisible(Window window, bool value)
+        public static void SetIsBackButtonVisible(this Window window, bool value)
         {
             window.SetValue(IsBackButtonVisibleProperty, value);
         }
@@ -334,7 +334,7 @@ namespace CoolapkUNO.Controls
         /// </summary>
         /// <param name="window">The element from which to read the property value.</param>
         /// <returns>true if the back button is enabled; otherwise, false. The default is true.</returns>
-        public static bool GetIsBackEnabled(Window window)
+        public static bool GetIsBackEnabled(this Window window)
         {
             return (bool)window.GetValue(IsBackEnabledProperty);
         }
@@ -344,7 +344,7 @@ namespace CoolapkUNO.Controls
         /// </summary>
         /// <param name="window">The element on which to set the attached property.</param>
         /// <param name="value">The property value to set.</param>
-        public static void SetIsBackEnabled(Window window, bool value)
+        public static void SetIsBackEnabled(this Window window, bool value)
         {
             window.SetValue(IsBackEnabledProperty, value);
         }
@@ -359,12 +359,12 @@ namespace CoolapkUNO.Controls
                 typeof(ICommand),
                 typeof(TitleBar));
 
-        public static ICommand GetBackButtonCommand(Window window)
+        public static ICommand GetBackButtonCommand(this Window window)
         {
             return (ICommand)window.GetValue(BackButtonCommandProperty);
         }
 
-        public static void SetBackButtonCommand(Window window, ICommand value)
+        public static void SetBackButtonCommand(this Window window, ICommand value)
         {
             window.SetValue(BackButtonCommandProperty, value);
         }
@@ -379,12 +379,12 @@ namespace CoolapkUNO.Controls
                 typeof(object),
                 typeof(TitleBar));
 
-        public static object GetBackButtonCommandParameter(Window window)
+        public static object GetBackButtonCommandParameter(this Window window)
         {
             return window.GetValue(BackButtonCommandParameterProperty);
         }
 
-        public static void SetBackButtonCommandParameter(Window window, object value)
+        public static void SetBackButtonCommandParameter(this Window window, object value)
         {
             window.SetValue(BackButtonCommandParameterProperty, value);
         }
@@ -399,12 +399,12 @@ namespace CoolapkUNO.Controls
                 typeof(IInputElement),
                 typeof(TitleBar));
 
-        public static IInputElement GetBackButtonCommandTarget(Window window)
+        public static IInputElement GetBackButtonCommandTarget(this Window window)
         {
             return (IInputElement)window.GetValue(BackButtonCommandTargetProperty);
         }
 
-        public static void SetBackButtonCommandTarget(Window window, IInputElement value)
+        public static void SetBackButtonCommandTarget(this Window window, IInputElement value)
         {
             window.SetValue(BackButtonCommandTargetProperty, value);
         }
@@ -419,12 +419,12 @@ namespace CoolapkUNO.Controls
                 typeof(Style),
                 typeof(TitleBar));
 
-        public static Style GetBackButtonStyle(Window window)
+        public static Style GetBackButtonStyle(this Window window)
         {
             return (Style)window.GetValue(BackButtonStyleProperty);
         }
 
-        public static void SetBackButtonStyle(Window window, Style value)
+        public static void SetBackButtonStyle(this Window window, Style value)
         {
             window.SetValue(BackButtonStyleProperty, value);
         }
@@ -440,12 +440,12 @@ namespace CoolapkUNO.Controls
                 typeof(TitleBar),
                 new PropertyMetadata(false));
 
-        public static bool GetExtendViewIntoTitleBar(Window window)
+        public static bool GetExtendViewIntoTitleBar(this Window window)
         {
             return (bool)window.GetValue(ExtendViewIntoTitleBarProperty);
         }
 
-        public static void SetExtendViewIntoTitleBar(Window window, bool value)
+        public static void SetExtendViewIntoTitleBar(this Window window, bool value)
         {
             window.SetValue(ExtendViewIntoTitleBarProperty, value);
         }
@@ -464,12 +464,12 @@ namespace CoolapkUNO.Controls
         public static readonly DependencyProperty SystemOverlayLeftInsetProperty =
             SystemOverlayLeftInsetPropertyKey.DependencyProperty;
 
-        public static double GetSystemOverlayLeftInset(Window window)
+        public static double GetSystemOverlayLeftInset(this Window window)
         {
             return (double)window.GetValue(SystemOverlayLeftInsetProperty);
         }
 
-        internal static void SetSystemOverlayLeftInset(Window window, double value)
+        internal static void SetSystemOverlayLeftInset(this Window window, double value)
         {
             window.SetValue(SystemOverlayLeftInsetPropertyKey, value);
         }
@@ -488,12 +488,12 @@ namespace CoolapkUNO.Controls
         public static readonly DependencyProperty SystemOverlayRightInsetProperty =
             SystemOverlayRightInsetPropertyKey.DependencyProperty;
 
-        public static double GetSystemOverlayRightInset(Window window)
+        public static double GetSystemOverlayRightInset(this Window window)
         {
             return (double)window.GetValue(SystemOverlayRightInsetProperty);
         }
 
-        internal static void SetSystemOverlayRightInset(Window window, double value)
+        internal static void SetSystemOverlayRightInset(this Window window, double value)
         {
             window.SetValue(SystemOverlayRightInsetPropertyKey, value);
         }
@@ -512,12 +512,12 @@ namespace CoolapkUNO.Controls
         public static readonly DependencyProperty HeightProperty =
             HeightPropertyKey.DependencyProperty;
 
-        public static double GetHeight(Window window)
+        public static double GetHeight(this Window window)
         {
             return (double)window.GetValue(HeightProperty);
         }
 
-        internal static void SetHeight(Window window, double value)
+        internal static void SetHeight(this Window window, double value)
         {
             window.SetValue(HeightPropertyKey, value);
         }
@@ -536,17 +536,17 @@ namespace CoolapkUNO.Controls
                 typeof(EventHandler<BackRequestedEventArgs>),
                 typeof(TitleBar));
 
-        public static void AddBackRequestedHandler(Window window, EventHandler<BackRequestedEventArgs> handler)
+        public static void AddBackRequestedHandler(this Window window, EventHandler<BackRequestedEventArgs> handler)
         {
             window.AddHandler(BackRequestedEvent, handler);
         }
 
-        public static void RemoveBackRequestedHandler(Window window, EventHandler<BackRequestedEventArgs> handler)
+        public static void RemoveBackRequestedHandler(this Window window, EventHandler<BackRequestedEventArgs> handler)
         {
             window.RemoveHandler(BackRequestedEvent, handler);
         }
 
-        internal static void RaiseBackRequested(Window window)
+        internal static void RaiseBackRequested(this Window window)
         {
             window.RaiseEvent(new BackRequestedEventArgs(window));
         }

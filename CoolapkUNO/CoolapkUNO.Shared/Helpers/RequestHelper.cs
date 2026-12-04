@@ -10,7 +10,7 @@ namespace CoolapkUNO.Helpers
         public static async Task<(bool isSucceed, JsonElement result)> GetDataAsync(Uri uri, bool isBackground = false)
         {
             if (uri == null) { return (false, default); }
-            DataContainer<JsonElement> results = await NetworkHelper.GetAsync(uri, SourceGenerationContext.Default.DataContainerJsonElement, NetworkHelper.XMLHttpRequest, isBackground).ConfigureAwait(false);
+            DataContainer results = await NetworkHelper.GetAsync(uri, SourceGenerationContext.Default.DataContainer, NetworkHelper.XMLHttpRequest, isBackground).ConfigureAwait(false);
             if (results == null) { return (false, default); }
             else if (!string.IsNullOrEmpty(results.Message))
             {

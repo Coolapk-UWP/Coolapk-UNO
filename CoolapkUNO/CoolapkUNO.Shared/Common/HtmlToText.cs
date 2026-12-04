@@ -161,7 +161,7 @@ namespace CoolapkUNO.Common
                     MoveAhead();
                 }
 
-                tag = _html.Substring(start, _pos - start).ToLower();
+                tag = _html[start.._pos].ToLower();
 
                 // Parse rest of tag
                 while (!EndOfText && Peek() != '>')
@@ -263,7 +263,7 @@ namespace CoolapkUNO.Common
                 // Opening quote
                 MoveAhead();
                 // Find end of value
-                _pos = _html.IndexOfAny(new char[] { c, '\r', '\n' }, _pos);
+                _pos = _html.IndexOfAny([c, '\r', '\n'], _pos);
                 if (_pos < 0)
                 {
                     _pos = _html.Length;

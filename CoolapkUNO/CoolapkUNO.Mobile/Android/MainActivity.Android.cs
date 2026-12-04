@@ -9,6 +9,6 @@ namespace CoolapkUNO
             ConfigurationChanges = Uno.UI.ActivityHelper.AllConfigChanges,
             WindowSoftInputMode = SoftInput.AdjustPan | SoftInput.StateHidden
         )]
-    public class MainActivity : Windows.UI.Xaml.ApplicationActivity;
+    public sealed class MainActivity : Windows.UI.Xaml.ApplicationActivity;
 }
 #endif
