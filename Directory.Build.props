@@ -1,0 +1,12 @@
+<Project>
+  <PropertyGroup>
+    <Authors>Coolapk UWP Project</Authors>
+    <Copyright>Copyright © 2017 - 2026 Coolapk UWP Project. All Rights Reserved.</Copyright>
+    <Description>一个基于 UNO 平台的第三方酷安客户端</Description>
+    <LangVersion>latest</LangVersion>
+    <RepositoryType>git</RepositoryType>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <RepositoryUrl>https://github.com/Coolapk-UWP/Coolapk-UNO</RepositoryUrl>
+    <VersionPrefix>0.0.1</VersionPrefix>
+  </PropertyGroup>
+</Project>
