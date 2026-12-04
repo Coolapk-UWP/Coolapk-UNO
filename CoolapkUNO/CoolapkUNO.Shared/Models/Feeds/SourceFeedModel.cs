@@ -5,6 +5,7 @@ namespace CoolapkUNO.Models.Feeds
     public class SourceFeedModel : Entity
     {
         [JsonPropertyName("id")]
+        [JsonNumberHandling(JsonNumberHandling.AllowReadingFromString)]
         public int ID { get; init; }
 
         [JsonPropertyName("url")]

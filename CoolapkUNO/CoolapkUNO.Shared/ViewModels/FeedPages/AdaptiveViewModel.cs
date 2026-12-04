@@ -8,9 +8,11 @@ using System.Collections.Generic;
 using System.Text.Json;
 using System.Threading.Tasks;
 using Windows.UI.Core;
+using Windows.UI.Xaml.Data;
 
 namespace CoolapkUNO.ViewModels.FeedPages
 {
+    [Bindable]
     public class AdaptiveViewModel : EntityItemSource, IViewModel
     {
         private readonly string Uri;
@@ -198,7 +200,7 @@ namespace CoolapkUNO.ViewModels.FeedPages
         {
             if (element.TryGetProperty("entityTemplate", out JsonElement t) && t.GetString() == "configCard")
             {
-                JsonElement j = JsonDocument.Parse(element.GetProperty("extraData").GetString()).RootElement;
+                JsonElement j = JsonElement.Parse(element.GetProperty("extraData").GetString());
                 Title = j.GetProperty("pageTitle").GetString();
                 yield return null;
             }

@@ -6,8 +6,10 @@ namespace CoolapkUNO.Models
     public class Entity
     {
         [JsonPropertyName("entityId")]
+        [JsonNumberHandling(JsonNumberHandling.AllowReadingFromString)]
         public int EntityID { get; init; }
         [JsonPropertyName("entityFixed")]
+        [JsonNumberHandling(JsonNumberHandling.AllowReadingFromString)]
         public int EntityFixed { get; init; }
         [JsonPropertyName("entityType")]
         public string EntityType { get; init; }

@@ -12,6 +12,7 @@
     xmlns:ui="using:Microsoft.Toolkit.Uwp.UI"
     d:DataContext="{d:DesignInstance Type=feedpages:AdaptiveViewModel}"
     DataContext="{x:Bind Provider}"
+    Loaded="Page_Loaded"
     NavigationCacheMode="Enabled"
     mc:Ignorable="d">
     <Page.Resources>
@@ -32,11 +33,11 @@
         </Grid.RowDefinitions>
         <controls:PageHeader
             x:Name="HeaderControl"
-            Title="{Binding Title}"
+            Title="{x:Bind Provider.Title, Mode=OneWay}"
             Margin="18,0,0,0"
+            x:Load="{x:Bind Provider.IsShowTitle, Mode=OneWay}"
             FontSize="{StaticResource ContentControlFontSize}"
-            FontWeight="Normal"
-            Visibility="{Binding IsShowTitle, Converter={StaticResource BoolToVisibilityConverter}}">
+            FontWeight="Normal">
             <Button
                 x:Name="RefreshButton"
                 x:Uid="/MainPage/RefreshButton"

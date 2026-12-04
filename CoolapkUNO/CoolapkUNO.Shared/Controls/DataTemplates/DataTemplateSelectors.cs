@@ -163,7 +163,7 @@ namespace CoolapkUNO.Controls.DataTemplates
             switch (element.GetProperty("entityType").GetString())
             {
                 case "feed":
-                case "discovery": return element.Deserialize(SourceGenerationContext.Default.FeedModel);
+                case "discovery": return element.TryDeserialize(SourceGenerationContext.Default.FeedModel);
                 //case "history": return new HistoryModel(json);
                 //case "collection": return new CollectionModel(json);
                 //default:

@@ -110,8 +110,7 @@ namespace CoolapkUNO.ViewModels.BrowserPages
                 (bool isSucceed, string result) = await RequestHelper.GetStringAsync(uri, NetworkHelper.XMLHttpRequest).ConfigureAwait(false);
                 if (isSucceed)
                 {
-                    JsonDocument document = JsonDocument.Parse(result);
-                    JsonElement element = document.RootElement;
+                    JsonElement element = JsonElement.Parse(result);
 
                     if (element.TryGetProperty("title", out JsonElement title))
                     {
