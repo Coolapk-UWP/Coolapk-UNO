@@ -209,13 +209,13 @@ namespace CoolapkUNO.Helpers
             }
             catch (HttpRequestException e)
             {
-                LogExtensionPoint.Log(typeof(NetworkHelper)).LogError(e, "PostAsync occurred some error. {message} (0x{hResult:X})", e.GetMessage(), e.HResult);
+                typeof(NetworkHelper).Log().LogError(e, "PostAsync occurred some error. {message} (0x{hResult:X})", e.GetMessage(), e.HResult);
                 if (!isBackground) { _ = UIHelper.ShowHttpExceptionMessageAsync(e); }
                 return null;
             }
             catch (Exception ex)
             {
-                LogExtensionPoint.Log(typeof(NetworkHelper)).LogError(ex, "PostAsync occurred some error. {message} (0x{hResult:X})", ex.GetMessage(), ex.HResult);
+                typeof(NetworkHelper).Log().LogError(ex, "PostAsync occurred some error. {message} (0x{hResult:X})", ex.GetMessage(), ex.HResult);
                 return null;
             }
         }
@@ -236,13 +236,13 @@ namespace CoolapkUNO.Helpers
             }
             catch (HttpRequestException e)
             {
-                LogExtensionPoint.Log(typeof(NetworkHelper)).LogError(e, "GetAsync occurred some error. {message} (0x{hResult:X})", e.GetMessage(), e.HResult);
+                typeof(NetworkHelper).Log().LogError(e, "GetAsync occurred some error. {message} (0x{hResult:X})", e.GetMessage(), e.HResult);
                 if (!isBackground) { _ = UIHelper.ShowHttpExceptionMessageAsync(e); }
                 return null;
             }
             catch (Exception ex)
             {
-                LogExtensionPoint.Log(typeof(NetworkHelper)).LogError(ex, "GetAsync occurred some error. {message} (0x{hResult:X})", ex.GetMessage(), ex.HResult);
+                typeof(NetworkHelper).Log().LogError(ex, "GetAsync occurred some error. {message} (0x{hResult:X})", ex.GetMessage(), ex.HResult);
                 return null;
             }
         }
@@ -263,13 +263,13 @@ namespace CoolapkUNO.Helpers
             }
             catch (HttpRequestException e)
             {
-                LogExtensionPoint.Log(typeof(NetworkHelper)).LogError(e, "GetStreamAsync occurred some error. {message} (0x{hResult:X})", e.GetMessage(), e.HResult);
+                typeof(NetworkHelper).Log().LogError(e, "GetStreamAsync occurred some error. {message} (0x{hResult:X})", e.GetMessage(), e.HResult);
                 if (!isBackground) { _ = UIHelper.ShowHttpExceptionMessageAsync(e); }
                 return null;
             }
             catch (Exception ex)
             {
-                LogExtensionPoint.Log(typeof(NetworkHelper)).LogError(ex, "GetStreamAsync occurred some error. {message} (0x{hResult:X})", ex.GetMessage(), ex.HResult);
+                typeof(NetworkHelper).Log().LogError(ex, "GetStreamAsync occurred some error. {message} (0x{hResult:X})", ex.GetMessage(), ex.HResult);
                 return null;
             }
         }
@@ -290,13 +290,13 @@ namespace CoolapkUNO.Helpers
             }
             catch (HttpRequestException e)
             {
-                LogExtensionPoint.Log(typeof(NetworkHelper)).LogError(e, "GetStringAsync occurred some error. {message} (0x{hResult:X})", e.GetMessage(), e.HResult);
+                typeof(NetworkHelper).Log().LogError(e, "GetStringAsync occurred some error. {message} (0x{hResult:X})", e.GetMessage(), e.HResult);
                 if (!isBackground) { _ = UIHelper.ShowHttpExceptionMessageAsync(e); }
                 return null;
             }
             catch (Exception ex)
             {
-                LogExtensionPoint.Log(typeof(NetworkHelper)).LogError(ex, "GetStringAsync occurred some error. {message} (0x{hResult:X})", ex.GetMessage(), ex.HResult);
+                typeof(NetworkHelper).Log().LogError(ex, "GetStringAsync occurred some error. {message} (0x{hResult:X})", ex.GetMessage(), ex.HResult);
                 return null;
             }
         }
@@ -317,13 +317,13 @@ namespace CoolapkUNO.Helpers
             }
             catch (HttpRequestException e)
             {
-                LogExtensionPoint.Log(typeof(NetworkHelper)).LogError(e, "GetAsync occurred some error. {message} (0x{hResult:X})", e.GetMessage(), e.HResult);
+                typeof(NetworkHelper).Log().LogError(e, "GetAsync occurred some error. {message} (0x{hResult:X})", e.GetMessage(), e.HResult);
                 if (!isBackground) { _ = UIHelper.ShowHttpExceptionMessageAsync(e); }
                 return default;
             }
             catch (Exception ex)
             {
-                LogExtensionPoint.Log(typeof(NetworkHelper)).LogError(ex, "GetAsync occurred some error. {message} (0x{hResult:X})", ex.GetMessage(), ex.HResult);
+                typeof(NetworkHelper).Log().LogError(ex, "GetAsync occurred some error. {message} (0x{hResult:X})", ex.GetMessage(), ex.HResult);
                 return default;
             }
         }
@@ -335,28 +335,21 @@ namespace CoolapkUNO.Helpers
         {
             if (shortUrl.Host == "s.click.taobao.com")
             {
-                using (HttpClient request = new HttpClient())
-                {
-                    HttpResponseMessage response = await request.GetAsync(shortUrl).ConfigureAwait(false);
-                    string urlA = response.RequestMessage.RequestUri.ToString();
-                    string urlB = WebUtility.UrlDecode(urlA);
-                    string urlC = urlB.Remove(0, 35);
-                    request.DefaultRequestHeaders.Add("referer", urlB);
-                    response = await request.GetAsync(urlC).ConfigureAwait(false);
-                    return response.RequestMessage.RequestUri;
-                }
+                using HttpClient request = new();
+                HttpResponseMessage response = await request.GetAsync(shortUrl).ConfigureAwait(false);
+                string urlA = response.RequestMessage.RequestUri.ToString();
+                string urlB = WebUtility.UrlDecode(urlA);
+                string urlC = urlB[35..];
+                request.DefaultRequestHeaders.Add("referer", urlB);
+                response = await request.GetAsync(urlC).ConfigureAwait(false);
+                return response.RequestMessage.RequestUri;
             }
             else
             {
-                using (HttpClientHandler handler = new HttpClientHandler
-                {
-                    AllowAutoRedirect = false
-                })
-                using (HttpClient client = new HttpClient(handler))
-                {
-                    HttpResponseMessage response = await client.GetAsync(shortUrl).ConfigureAwait(false);
-                    return response?.Headers.Location ?? shortUrl;
-                }
+                using HttpClientHandler handler = new() { AllowAutoRedirect = false };
+                using HttpClient client = new(handler);
+                HttpResponseMessage response = await client.GetAsync(shortUrl).ConfigureAwait(false);
+                return response?.Headers.Location ?? shortUrl;
             }
         }
 
@@ -380,7 +373,7 @@ namespace CoolapkUNO.Helpers
             }
             catch (FormatException ex)
             {
-                LogExtensionPoint.Log(typeof(NetworkHelper)).LogWarning(ex, "TryGetUri occurred some error. {message} (0x{hResult:X})", ex.GetMessage(), ex.HResult);
+                typeof(NetworkHelper).Log().LogWarning(ex, "TryGetUri occurred some error. {message} (0x{hResult:X})", ex.GetMessage(), ex.HResult);
             }
             return false;
         }

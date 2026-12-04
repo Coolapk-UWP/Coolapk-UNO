@@ -197,7 +197,7 @@ namespace CoolapkUNO.Helpers
                 }
                 catch (Exception ex)
                 {
-                    LogExtensionPoint.Log(typeof(SettingsHelper)).LogError(ex, "SetLoginCookie occurred some error. {message} (0x{hResult:X})", ex.GetMessage(), ex.HResult);
+                    typeof(SettingsHelper).Log().LogError(ex, "SetLoginCookie occurred some error. {message} (0x{hResult:X})", ex.GetMessage(), ex.HResult);
                     if (!CheckLogin(out Account current) || current != account) { return; }
                 }
                 InvokeLoginChanged(true);

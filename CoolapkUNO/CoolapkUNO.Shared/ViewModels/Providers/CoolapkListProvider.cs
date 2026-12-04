@@ -101,18 +101,15 @@ namespace CoolapkUNO.ViewModels.Providers
             return 0;
         }
 
-        private static string GetEntityID(in JsonElement element, string _idName)
-        {
-            return element.ValueKind != JsonValueKind.Object
+        private static string GetEntityID(in JsonElement element, string _idName) =>
+            element.ValueKind != JsonValueKind.Object
                 ? string.Empty
                 : element.TryGetProperty(_idName, out JsonElement idName)
-                    ? GetString(idName)
+                    ? idName.TryGetString()
                     : element.TryGetProperty("entityId", out JsonElement entityId)
-                        ? GetString(entityId)
+                        ? entityId.TryGetString()
                         : element.TryGetProperty("id", out JsonElement id)
-                            ? GetString(id)
+                            ? id.TryGetString()
                             : string.Empty;
-            static string GetString(in JsonElement e) => e.ValueKind == JsonValueKind.String ? e.GetString() : e.ToString();
-        }
     }
 }

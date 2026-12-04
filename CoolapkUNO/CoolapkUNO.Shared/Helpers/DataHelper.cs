@@ -120,7 +120,7 @@ namespace CoolapkUNO.Helpers
             }
             catch (Exception ex)
             {
-                LogExtensionPoint.Log(typeof(DataHelper)).LogWarning(ex, "{HtmlToText} occurred some error. {message} (0x{hResult:X})", typeof(HtmlToText), ex.GetMessage(), ex.HResult);
+                typeof(DataHelper).Log().LogWarning(ex, "{HtmlToText} occurred some error. {message} (0x{hResult:X})", typeof(HtmlToText), ex.GetMessage(), ex.HResult);
                 //换行和段落
                 string s = str.Replace("<br>", "\n").Replace("<br>", "\n").Replace("<br/>", "\n").Replace("<br/>", "\n").Replace("<p>", "").Replace("</p>", "\n").Replace("&nbsp;", " ").Replace("<br />", "").Replace("<br />", "");
                 //链接彻底删除！

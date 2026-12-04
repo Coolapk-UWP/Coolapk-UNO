@@ -114,16 +114,16 @@ namespace CoolapkUNO.ViewModels.BrowserPages
 
                     if (element.TryGetProperty("title", out JsonElement title))
                     {
-                        Title = title.GetString();
+                        Title = title.TryGetString();
                     }
 
                     if (element.TryGetProperty("html", out JsonElement html))
                     {
-                        RawHTML = html.GetString();
+                        RawHTML = html.TryGetString();
                     }
                     else if (element.TryGetProperty("description", out JsonElement description))
                     {
-                        RawHTML = description.GetString();
+                        RawHTML = description.TryGetString();
                     }
                     else
                     {

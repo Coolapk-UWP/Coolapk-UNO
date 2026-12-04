@@ -160,26 +160,27 @@ namespace CoolapkUNO.Controls.DataTemplates
     {
         public static Entity GetEntity(JsonElement element, bool isHotFeedPage = false)
         {
-            switch (element.GetProperty("entityType").GetString())
+            if (element.TryGetProperty("entityType", out JsonElement entityType))
             {
-                case "feed":
-                case "discovery": return element.TryDeserialize(SourceGenerationContext.Default.FeedModel);
-                //case "history": return new HistoryModel(json);
-                //case "collection": return new CollectionModel(json);
-                //default:
-                //    if (json.TryGetValue("entityTemplate", out JToken entityTemplate) && !string.IsNullOrEmpty(entityTemplate.ToString()))
-                //    {
-                //        switch (entityTemplate.ToString())
-                //        {
-                //            case "headCard":
-                //            case "imageCard":
-                //            case "imageCarouselCard_1": return new IndexPageHasEntitiesModel(json, EntityType.Image);
-                //            default: return null;
-                //        }
-                //    }
-                //    return null;
-                default: return null;
+                switch (entityType.TryGetString())
+                {
+                    case "feed":
+                    case "discovery": return element.TryDeserialize(SourceGenerationContext.Default.FeedModel);
+                    //case "history": return new HistoryModel(json);
+                    //case "collection": return new CollectionModel(json);
+                    //default:
+                    //    if (json.TryGetValue("entityTemplate", out JToken entityTemplate) && !string.IsNullOrEmpty(entityTemplate.ToString()))
+                    //    {
+                    //        switch (entityTemplate.ToString())
+                    //        {
+                    //            case "headCard":
+                    //            case "imageCard":
+                    //            case "imageCarouselCard_1": return new IndexPageHasEntitiesModel(json, EntityType.Image);
+                    //        }
+                    //    }
+                }
             }
+            return null;
         }
 
         public static IEnumerable<Entity> GetEntities(JsonElement element)

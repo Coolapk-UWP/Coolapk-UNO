@@ -3,10 +3,12 @@ using CoolapkUNO.Helpers;
 using CoolapkUNO.Models;
 using CoolapkUNO.ViewModels.DataSource;
 using CoolapkUNO.ViewModels.Providers;
+using Microsoft.Extensions.Logging;
 using System;
 using System.Collections.Generic;
 using System.Text.Json;
 using System.Threading.Tasks;
+using Uno.Extensions;
 using Windows.UI.Core;
 using Windows.UI.Xaml.Data;
 
@@ -198,29 +200,43 @@ namespace CoolapkUNO.ViewModels.FeedPages
 
         private IEnumerable<Entity> GetEntities(JsonElement element)
         {
-            if (element.TryGetProperty("entityTemplate", out JsonElement t) && t.GetString() == "configCard")
+            if (element.TryGetProperty("entityTemplate", out JsonElement t))
             {
-                JsonElement j = JsonElement.Parse(element.GetProperty("extraData").GetString());
-                Title = j.GetProperty("pageTitle").GetString();
-                yield return null;
-            }
-            else if (element.TryGetProperty("entityTemplate", out JsonElement tt) && tt.GetString() == "fabCard") { yield return null; }
-            else if (tt.GetString() == "feedCoolPictureGridCard")
-            {
-                foreach (JsonElement item in element.GetProperty("entities").EnumerateArray())
+                switch (t.TryGetString())
                 {
-                    Entity entity = EntityTemplateSelector.GetEntity(item, IsHotFeedPage);
-                    if (entity != null)
-                    {
-                        yield return entity;
-                    }
+                    case "configCard" when element.TryGetProperty("extraData", out JsonElement extraData):
+                        string str = extraData.TryGetString();
+                        if (!string.IsNullOrEmpty(str))
+                        {
+                            try
+                            {
+                                JsonElement j = JsonElement.Parse(str);
+                                if (j.TryGetProperty("pageTitle", out JsonElement pageTitle))
+                                {
+                                    Title = pageTitle.TryGetString();
+                                }
+                            }
+                            catch (Exception ex)
+                            {
+                                this.Log().LogError(ex, "TryGetUri occurred some error. {message} (0x{hResult:X})", ex.GetMessage(), ex.HResult);
+                            }
+                        }
+                        yield break;
+                    case "fabCard":
+                        yield break;
+                    case "feedCoolPictureGridCard" when element.TryGetProperty("entities", out JsonElement entities) && entities.ValueKind == JsonValueKind.Array:
+                        foreach (JsonElement item in entities.EnumerateArray())
+                        {
+                            Entity entity = EntityTemplateSelector.GetEntity(item, IsHotFeedPage);
+                            if (entity != null)
+                            {
+                                yield return entity;
+                            }
+                        }
+                        yield break;
                 }
             }
-            else
-            {
-                yield return EntityTemplateSelector.GetEntity(element, IsHotFeedPage);
-            }
-            yield break;
+            yield return EntityTemplateSelector.GetEntity(element, IsHotFeedPage);
         }
 
         public override async Task<bool> AddItemAsync(Entity item)

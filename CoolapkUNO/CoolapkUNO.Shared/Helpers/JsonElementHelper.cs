@@ -16,9 +16,12 @@ namespace CoolapkUNO.Helpers
             }
             catch (JsonException ex)
             {
-                LogExtensionPoint.Log(typeof(JsonElementHelper)).LogError(ex, "TryDeserialize occurred some error. {message} (0x{hResult:X})", ex.GetMessage(), ex.HResult);
+                typeof(JsonElementHelper).Log().LogError(ex, "TryDeserialize occurred some error. {message} (0x{hResult:X})", ex.GetMessage(), ex.HResult);
                 return default;
             }
         }
+
+        /// <inheritdoc cref="JsonElement.GetString"/>
+        public static string TryGetString(this JsonElement element) => element.ValueKind == JsonValueKind.String ? element.GetString() : element.ToString();
     }
 }
