@@ -1,7 +1,5 @@
 ﻿using CoolapkUNO.Common;
-using CoolapkUNO.Models;
 using CoolapkUNO.Models.Network;
-using CoolapkUNO.Models.Users;
 using Microsoft.Extensions.Logging;
 using System;
 using System.IO;
@@ -13,6 +11,7 @@ using System.Net.Http.Json;
 using System.Text.Json.Serialization.Metadata;
 using System.Threading.Tasks;
 using Uno.Extensions;
+using Windows.UI.Xaml;
 using Windows.Web.Http;
 using Windows.Web.Http.Filters;
 using HttpClient = System.Net.Http.HttpClient;
@@ -22,6 +21,11 @@ namespace CoolapkUNO.Helpers
 {
     public static partial class NetworkHelper
     {
+        private static readonly Lock appTokenLock = new();
+        private static readonly TimeSpan timeout = TimeSpan.FromTicks(863970000000 / 2);
+
+        private static DateTimeOffset lastUpdate;
+
         public const string XMLHttpRequest = "XMLHttpRequest";
 
         public static readonly HttpClientHandler ClientHandler;
@@ -31,93 +35,131 @@ namespace CoolapkUNO.Helpers
 
         static NetworkHelper()
         {
-            ClientHandler = new HttpClientHandler();
-            Client = new HttpClient(ClientHandler);
-            ThemeHelper.UISettingChanged += arg => Client.DefaultRequestHeaders.ReplaceDarkMode();
-            SetRequestHeaders();
-            SetLoginCookie();
-        }
-
-        public static void SetLoginCookie()
-        {
-            string Uid = SettingsHelper.Get<string>(SettingsHelper.Uid);
-            string UserName = SettingsHelper.Get<string>(SettingsHelper.UserName);
-            string Token = SettingsHelper.Get<string>(SettingsHelper.Token);
-
-            if (!string.IsNullOrEmpty(Uid) && !string.IsNullOrEmpty(UserName) && !string.IsNullOrEmpty(Token))
+            ClientHandler = new HttpClientHandler
             {
-#if WINDOWS_UWP
-                using (HttpBaseProtocolFilter filter = new())
-                {
-                    HttpCookieManager cookieManager = filter.CookieManager;
-                    HttpCookie uid = new("uid", ".coolapk.com", "/");
-                    HttpCookie username = new("username", ".coolapk.com", "/");
-                    HttpCookie token = new("token", ".coolapk.com", "/");
-                    uid.Value = Uid;
-                    username.Value = UserName;
-                    token.Value = Token;
-                    cookieManager.SetCookie(uid);
-                    cookieManager.SetCookie(username);
-                    cookieManager.SetCookie(token);
-                }
-#elif BROWSER
-                Uno.Web.Http.CookieManager cookieManager = Uno.Web.Http.CookieManager.GetDefault();
-                Uno.Web.Http.SetCookieRequest uid = new(new Uno.Web.Http.Cookie("uid", Uid));
-                Uno.Web.Http.SetCookieRequest username = new(new Uno.Web.Http.Cookie("username", UserName));
-                Uno.Web.Http.SetCookieRequest token = new(new Uno.Web.Http.Cookie("token", Token));
-                cookieManager.SetCookie(uid);
-                cookieManager.SetCookie(username);
-                cookieManager.SetCookie(token);
+#if !BROWSER
+                MaxConnectionsPerServer = 20
 #endif
-                SettingsHelper.InvokeLoginChanged(true);
-            }
-            }
+            };
+            Client = new HttpClient(ClientHandler);
+            ThemeHelper.UISettingChanged += arg => Client.DefaultRequestHeaders.ReplaceDarkMode(arg);
+#if WINDOWS_UWP
+            SettingsHelper.LoginChanged += arg => UpdateCoolapkCookie();
+#endif
+            SetRequestHeaders();
+        }
 
         public static void SetRequestHeaders()
         {
             TokenCreator = new TokenCreator(SettingsHelper.Get<TokenVersion>(SettingsHelper.TokenVersion));
-            SetRequestHeaders(Client);
+            SetRequestHeaders(Client, ClientHandler);
+            Client.DefaultRequestHeaders.ReplaceAppToken(true);
         }
 
-        public static void SetRequestHeaders(HttpClient client)
+        public static void SetRequestHeaders(HttpClient client, HttpClientHandler handler = null)
         {
             HttpRequestHeaders headers = client.DefaultRequestHeaders;
 
             headers.Clear();
-            headers.Add("X-Sdk-Int", "33");
+            headers.Add("X-Sdk-Int", "37");
             headers.Add("X-Sdk-Locale", LanguageHelper.GetPrimaryLanguage());
             headers.Add("X-App-Mode", "universal");
             headers.Add("X-App-Channel", "coolapk");
             headers.Add("X-App-Id", "com.coolapk.market");
             headers.Add("X-App-Device", TokenCreator.DeviceCode);
-            headers.Add("X-Dark-Mode", ThemeHelper.IsDarkTheme() ? "1" : "0");
-
-            if (!SettingsHelper.Get<bool>(SettingsHelper.IsCustomUA))
+            if (Window.Current != null)
             {
-                SettingsHelper.Set(SettingsHelper.CustomUA, UserAgent.Default);
+                headers.Add("X-Dark-Mode", ThemeHelper.IsDarkTheme() ? "1" : "0");
             }
-            headers.UserAgent.ParseAdd(SettingsHelper.Get<UserAgent>(SettingsHelper.CustomUA).ToString());
 
-            APIVersion version = APIVersion.Create(SettingsHelper.Get<APIVersions>(SettingsHelper.APIVersion));
+            bool isCustomUA = SettingsHelper.Get<bool>(SettingsHelper.IsCustomUA);
+            headers.UserAgent.ParseAdd((isCustomUA ? SettingsHelper.Get<UserAgent>(SettingsHelper.CustomUA) : UserAgent.Default).ToString());
+
+            APIVersion version = TokenCreator.APIVersion;
             headers.UserAgent.ParseAdd($" {version}");
+
+#if BROWSER
+            Console.WriteLine(headers.UserAgent);
+#endif
+
             headers.Add("X-App-Version", version.Version);
-            headers.Add("X-Api-Supported", version.VersionCode);
-            headers.Add("X-App-Code", version.VersionCode);
+            headers.Add("X-Api-Supported", version.VersionCode.ToString());
+            headers.Add("X-App-Code", version.VersionCode.ToString());
             headers.Add("X-Api-Version", version.MajorVersion);
+
+#if WINDOWS_UWP
+            handler?.CookieContainer.ReplaceCoolapkCookie();
+#endif
         }
 
-        private static void ReplaceDarkMode(this HttpRequestHeaders headers)
+        public static void UpdateDeviceInfo(DeviceInfo deviceInfo)
+        {
+            SettingsHelper.Set(SettingsHelper.DeviceInfo, deviceInfo);
+            TokenCreator.UpdateDeviceInfo(deviceInfo);
+            SetRequestHeaders();
+        }
+
+        public static void UpdateAPIVersion(APIVersions version)
+        {
+            SettingsHelper.Set(SettingsHelper.APIVersion, version);
+            TokenCreator.UpdateAPIVersion(version);
+            SetRequestHeaders();
+        }
+
+#if WINDOWS_UWP
+        public static void UpdateCoolapkCookie() => ClientHandler.CookieContainer.ReplaceCoolapkCookie();
+
+        public static void UpdateCaptchaV2Cookie(string captchaToken)
+        {
+            using HttpBaseProtocolFilter filter = new();
+            HttpCookieManager cookieManager = filter.CookieManager;
+            HttpCookie validate = new("validate", ".coolapk.com", "/")
+            {
+                Value = WebUtility.UrlEncode(captchaToken),
+                Expires = DateTimeOffset.MaxValue
+            };
+            Uri host = new("http://coolapk.com");
+            CookieContainer container = ClientHandler.CookieContainer;
+            if (container.GetCookies(host)["validate"] is Cookie cookie) { cookie.Expired = true; }
+            container.Add(
+                new Cookie(
+                    validate.Name,
+                    validate.Value,
+                    validate.Path,
+                    validate.Domain));
+            cookieManager.SetCookie(validate);
+        }
+#endif
+
+#if WINDOWS_UWP
+        private static HttpCookieCollection GetCoolapkCookies(Uri uri)
+        {
+            using HttpBaseProtocolFilter filter = new();
+            HttpCookieManager cookieManager = filter.CookieManager;
+            return cookieManager.GetCookies(uri);
+        }
+#endif
+
+        private static void ReplaceDarkMode(this HttpRequestHeaders headers, ApplicationTheme theme)
         {
             const string name = "X-Dark-Mode";
             _ = headers.Remove(name);
-            headers.Add(name, ThemeHelper.IsDarkTheme() ? "1" : "0");
+            headers.Add(name, theme == ApplicationTheme.Dark ? "1" : "0");
         }
 
-        private static void ReplaceAppToken(this HttpRequestHeaders headers)
+        private static void ReplaceAppToken(this HttpRequestHeaders headers, bool forces = false)
         {
-            const string name = "X-App-Token";
-            _ = headers.Remove(name);
-            headers.Add(name, TokenCreator.GetToken());
+            lock (appTokenLock)
+            {
+                DateTimeOffset now = DateTimeOffset.UtcNow;
+                if (forces || now - lastUpdate > timeout)
+                {
+                    lastUpdate = now;
+                    const string name = "X-App-Token";
+                    _ = headers.Remove(name);
+                    headers.Add(name, TokenCreator.GetToken());
+                }
+            }
         }
 
         private static void ReplaceRequested(this HttpRequestHeaders headers, string request)
@@ -127,37 +169,42 @@ namespace CoolapkUNO.Helpers
             if (request != null) { headers.Add(name, request); }
         }
 
-#if !BROWSER
-        private static void ReplaceCoolapkCookie(this CookieContainer container, HttpCookieCollection cookies, Uri uri)
+#if WINDOWS_UWP
+        private static void ReplaceCoolapkCookie(this CookieContainer container)
         {
-            if (cookies == null) { return; }
-            Uri host = GetHost(uri);
+            Uri host = new("http://coolapk.com");
+            container.GetCookies(host).OfType<Cookie>().ForEach(x => x.Expired = true);
+            HttpCookieCollection cookies = GetCoolapkCookies(host);
             foreach (HttpCookie cookie in cookies)
             {
-                container.SetCookies(host, $"{cookie.Name}={cookie.Value}");
+                container.Add(
+                    new Cookie(
+                        cookie.Name,
+                        cookie.Value,
+                        cookie.Path,
+                        cookie.Domain));
             }
         }
 #endif
-
-        private static void BeforeGetOrPost(HttpCookieCollection coolapkCookies, Uri uri, string request)
-        {
-#if !BROWSER
-            ClientHandler.CookieContainer.ReplaceCoolapkCookie(coolapkCookies, uri);
-#endif
-            HttpRequestHeaders headers = Client.DefaultRequestHeaders;
-            headers.ReplaceAppToken();
-            headers.ReplaceRequested(request);
-        }
     }
 
     public static partial class NetworkHelper
     {
-        public static async Task<string> PostAsync(Uri uri, HttpContent content, HttpCookieCollection coolapkCookies, bool isBackground)
+        private static readonly Lock requestedLock = new();
+
+        public static async Task<string> PostAsync(Uri uri, HttpContent content, bool isBackground)
         {
             try
             {
-                BeforeGetOrPost(coolapkCookies, uri, XMLHttpRequest);
-                HttpResponseMessage response = await Client.PostAsync(uri, content).ConfigureAwait(false);
+                HttpRequestHeaders headers = Client.DefaultRequestHeaders;
+                headers.ReplaceAppToken();
+                Task<HttpResponseMessage> task;
+                lock (requestedLock)
+                {
+                    headers.ReplaceRequested(XMLHttpRequest);
+                    task = Client.PostAsync(uri, content);
+                }
+                HttpResponseMessage response = await task.ConfigureAwait(false);
                 return await response.Content.ReadAsStringAsync().ConfigureAwait(false);
             }
             catch (HttpRequestException e)
@@ -173,12 +220,19 @@ namespace CoolapkUNO.Helpers
             }
         }
 
-        public static async Task<HttpResponseMessage> GetAsync(Uri uri, HttpCookieCollection coolapkCookies, string request = XMLHttpRequest, bool isBackground = false)
+        public static async Task<HttpResponseMessage> GetAsync(Uri uri, string request = XMLHttpRequest, bool isBackground = false)
         {
             try
             {
-                BeforeGetOrPost(coolapkCookies, uri, request);
-                return await Client.GetAsync(uri).ConfigureAwait(false);
+                HttpRequestHeaders headers = Client.DefaultRequestHeaders;
+                headers.ReplaceAppToken();
+                Task<HttpResponseMessage> task;
+                lock (requestedLock)
+                {
+                    headers.ReplaceRequested(request);
+                    task = Client.GetAsync(uri);
+                }
+                return await task.ConfigureAwait(false);
             }
             catch (HttpRequestException e)
             {
@@ -193,12 +247,19 @@ namespace CoolapkUNO.Helpers
             }
         }
 
-        public static async Task<Stream> GetStreamAsync(Uri uri, HttpCookieCollection coolapkCookies, string request = XMLHttpRequest, bool isBackground = false)
+        public static async Task<Stream> GetStreamAsync(Uri uri, string request = XMLHttpRequest, bool isBackground = false)
         {
             try
             {
-                BeforeGetOrPost(coolapkCookies, uri, request);
-                return await Client.GetStreamAsync(uri).ConfigureAwait(false);
+                HttpRequestHeaders headers = Client.DefaultRequestHeaders;
+                headers.ReplaceAppToken();
+                Task<Stream> task;
+                lock (requestedLock)
+                {
+                    headers.ReplaceRequested(request);
+                    task = Client.GetStreamAsync(uri);
+                }
+                return await task.ConfigureAwait(false);
             }
             catch (HttpRequestException e)
             {
@@ -213,12 +274,19 @@ namespace CoolapkUNO.Helpers
             }
         }
 
-        public static async Task<string> GetStringAsync(Uri uri, HttpCookieCollection coolapkCookies, string request = XMLHttpRequest, bool isBackground = false)
+        public static async Task<string> GetStringAsync(Uri uri, string request = XMLHttpRequest, bool isBackground = false)
         {
             try
             {
-                BeforeGetOrPost(coolapkCookies, uri, request);
-                return await Client.GetStringAsync(uri).ConfigureAwait(false);
+                HttpRequestHeaders headers = Client.DefaultRequestHeaders;
+                headers.ReplaceAppToken();
+                Task<string> task;
+                lock (requestedLock)
+                {
+                    headers.ReplaceRequested(request);
+                    task = Client.GetStringAsync(uri);
+                }
+                return await task.ConfigureAwait(false);
             }
             catch (HttpRequestException e)
             {
@@ -233,12 +301,19 @@ namespace CoolapkUNO.Helpers
             }
         }
 
-        public static async Task<TValue> GetAsync<TValue>(Uri uri, HttpCookieCollection coolapkCookies, JsonTypeInfo<TValue> jsonTypeInfo, string request = XMLHttpRequest, bool isBackground = false)
+        public static async Task<TValue> GetAsync<TValue>(Uri uri, JsonTypeInfo<TValue> jsonTypeInfo, string request = XMLHttpRequest, bool isBackground = false)
         {
             try
             {
-                BeforeGetOrPost(coolapkCookies, uri, request);
-                return await Client.GetFromJsonAsync(uri, jsonTypeInfo).ConfigureAwait(false);
+                HttpRequestHeaders headers = Client.DefaultRequestHeaders;
+                headers.ReplaceAppToken();
+                Task<TValue> task;
+                lock (requestedLock)
+                {
+                    headers.ReplaceRequested(request);
+                    task = Client.GetFromJsonAsync(uri, jsonTypeInfo);
+                }
+                return await task.ConfigureAwait(false);
             }
             catch (HttpRequestException e)
             {
@@ -256,54 +331,38 @@ namespace CoolapkUNO.Helpers
 
     public static partial class NetworkHelper
     {
-        /// <summary>
-        /// 通过用户名或 UID 获取用户信息。
-        /// </summary>
-        /// <param name="name">要获取信息的用户名或 UID 。</param>
-        /// <param name="isBackground">是否通知错误。</param>
-        /// <returns>用户信息</returns>
-        public static async Task<UserInfoModel> GetUserInfoByNameAsync(string name, bool isBackground = false)
-        {
-            try
-            {
-                WebDataContainer<UserInfoModel> dataRow = await GetAsync(new Uri($"https://www.coolapk.com/n/{name}"), null, SourceGenerationContext.Default.WebDataContainerUserInfoModel).ConfigureAwait(false);
-                return dataRow.DataRow;
-            }
-            catch (HttpRequestException e)
-            {
-                LogExtensionPoint.Log(typeof(NetworkHelper)).LogError(e, "GetUserInfoByNameAsync occurred some error. {message} (0x{hResult:X})", e.GetMessage(), e.HResult);
-                if (!isBackground) { _ = UIHelper.ShowHttpExceptionMessageAsync(e); }
-                return null;
-            }
-        }
-
-        public static Uri GetHost(Uri uri) => new($"https://{uri.Host}");
-
         public static async Task<Uri> ExpandShortUrlAsync(this Uri shortUrl)
         {
             if (shortUrl.Host == "s.click.taobao.com")
             {
-                using HttpClient request = new();
-                HttpResponseMessage response = await request.GetAsync(shortUrl).ConfigureAwait(false);
-                string urlA = response.RequestMessage.RequestUri.ToString();
-                string urlB = WebUtility.UrlDecode(urlA);
-                string urlC = urlB[35..];
-                request.DefaultRequestHeaders.Add("referer", urlB);
-                response = await request.GetAsync(urlC).ConfigureAwait(false);
-                return response.RequestMessage.RequestUri;
+                using (HttpClient request = new HttpClient())
+                {
+                    HttpResponseMessage response = await request.GetAsync(shortUrl).ConfigureAwait(false);
+                    string urlA = response.RequestMessage.RequestUri.ToString();
+                    string urlB = WebUtility.UrlDecode(urlA);
+                    string urlC = urlB.Remove(0, 35);
+                    request.DefaultRequestHeaders.Add("referer", urlB);
+                    response = await request.GetAsync(urlC).ConfigureAwait(false);
+                    return response.RequestMessage.RequestUri;
+                }
             }
             else
             {
-                using HttpClientHandler handler = new() { AllowAutoRedirect = false };
-                using HttpClient client = new(handler);
-                HttpResponseMessage response = await client.GetAsync(shortUrl).ConfigureAwait(false);
-                return response?.Headers.Location ?? shortUrl;
+                using (HttpClientHandler handler = new HttpClientHandler
+                {
+                    AllowAutoRedirect = false
+                })
+                using (HttpClient client = new HttpClient(handler))
+                {
+                    HttpResponseMessage response = await client.GetAsync(shortUrl).ConfigureAwait(false);
+                    return response?.Headers.Location ?? shortUrl;
+                }
             }
         }
 
         public static Uri TryGetUri(this string url)
         {
-            url.TryGetUri(out Uri uri);
+            _ = url.TryGetUri(out Uri uri);
             return uri;
         }
 
@@ -321,7 +380,7 @@ namespace CoolapkUNO.Helpers
             }
             catch (FormatException ex)
             {
-                LogExtensionPoint.Log(typeof(NetworkHelper)).LogError(ex, "TryGetUri occurred some error. {message} (0x{hResult:X})", ex.GetMessage(), ex.HResult);
+                LogExtensionPoint.Log(typeof(NetworkHelper)).LogWarning(ex, "TryGetUri occurred some error. {message} (0x{hResult:X})", ex.GetMessage(), ex.HResult);
             }
             return false;
         }

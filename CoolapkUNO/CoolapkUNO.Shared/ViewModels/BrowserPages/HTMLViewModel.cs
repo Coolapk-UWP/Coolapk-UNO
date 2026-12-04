@@ -7,6 +7,7 @@ using System.Text.Json;
 using System.Threading.Tasks;
 using Windows.Storage;
 using Windows.UI.Core;
+using Windows.UI.Xaml;
 
 namespace CoolapkUNO.ViewModels.BrowserPages
 {
@@ -58,7 +59,7 @@ namespace CoolapkUNO.ViewModels.BrowserPages
 
         protected void SetProperty<TProperty>(ref TProperty property, TProperty value, [CallerMemberName] string name = null)
         {
-            if (property == null ? value != null : !property.Equals(value))
+            if (!property?.Equals(value) ?? (value != null))
             {
                 property = value;
                 RaisePropertyChangedEvent(name);
@@ -77,17 +78,15 @@ namespace CoolapkUNO.ViewModels.BrowserPages
             ThemeHelper.UISettingChanged -= OnUISettingChanged;
         }
 
-        private void OnUISettingChanged(UISettingChangedType mode)
+        private void OnUISettingChanged(ApplicationTheme mode)
         {
             switch (mode)
             {
-                case UISettingChangedType.LightMode:
+                case ApplicationTheme.Light:
                     _ = GetHtmlAsync(RawHTML, "Light");
                     break;
-                case UISettingChangedType.DarkMode:
+                case ApplicationTheme.Dark:
                     _ = GetHtmlAsync(RawHTML, "Dark");
-                    break;
-                case UISettingChangedType.NoPicChanged:
                     break;
             }
         }

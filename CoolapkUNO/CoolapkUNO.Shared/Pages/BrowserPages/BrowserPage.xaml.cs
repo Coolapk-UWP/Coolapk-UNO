@@ -87,7 +87,7 @@ namespace CoolapkUNO.Pages.BrowserPages
         private async Task CheckLogin()
         {
             ResourceLoader loader = ResourceLoader.GetForCurrentView("BrowserPage");
-            if (await SetLoginCookie() && await SettingsHelper.Login())
+            if (await SetLoginCookie() && await SettingsHelper.CheckLoginAsync())
             {
                 if (Frame.CanGoBack)
                 {

@@ -1,7 +1,6 @@
 ﻿using CoolapkUNO.Common;
 using CoolapkUNO.Controls;
 using CoolapkUNO.Helpers;
-using CoolapkUNO.Models.Users;
 using CoolapkUNO.Pages.BrowserPages;
 using CoolapkUNO.Pages.FeedPages;
 using CoolapkUNO.Pages.SettingsPages;
@@ -12,7 +11,6 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
-using System.Threading.Tasks;
 using Windows.ApplicationModel;
 using Windows.ApplicationModel.Activation;
 using Windows.ApplicationModel.Core;
@@ -244,7 +242,7 @@ namespace CoolapkUNO.Pages
                     NavigationView.SelectedItem = SelectedItem;
                 }
             }
-            UIHelper.HideProgressBarAsync();
+            _ = UIHelper.HideProgressBarAsync();
         }
 
         private void NavigationViewControl_PaneClosing(muxc.NavigationView sender, muxc.NavigationViewPaneClosingEventArgs args)
@@ -301,14 +299,14 @@ namespace CoolapkUNO.Pages
         {
             if (isLogin && await SettingsHelper.CheckLoginAsync())
             {
-                string UID = SettingsHelper.Get<string>(SettingsHelper.Uid);
-                if (!string.IsNullOrEmpty(UID))
-                {
-                    UserInfoModel result = await NetworkHelper.GetUserInfoByNameAsync(UID);
-                    if (result.UID.ToString() != UID) { return; }
-                    UserName = result.UserName;
-                    UserAvatar = new BitmapImage(new Uri(result.UserAvatar));
-                }
+                //string UID = SettingsHelper.Get<string>(SettingsHelper.Uid);
+                //if (!string.IsNullOrEmpty(UID))
+                //{
+                //    UserInfoModel result = await NetworkHelper.GetUserInfoByNameAsync(UID);
+                //    if (result.UID.ToString() != UID) { return; }
+                //    UserName = result.UserName;
+                //    UserAvatar = new BitmapImage(new Uri(result.UserAvatar));
+                //}
             }
             else
             {

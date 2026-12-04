@@ -3,6 +3,7 @@ using Microsoft.Extensions.Logging;
 using System;
 using System.IO;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices.WindowsRuntime;
 using System.Security.Cryptography;
 using System.Text;
@@ -251,10 +252,10 @@ namespace CoolapkUNO.Helpers
         {
             public static byte[] HashData(byte[] input)
             {
-                uint num = 1732584193;
-                uint num2 = 4023233417;
-                uint num3 = 2562383102;
-                uint num4 = 271733878;
+                uint num = 1732584193u;
+                uint num2 = 4023233417u;
+                uint num3 = 2562383102u;
+                uint num4 = 271733878u;
                 int num5 = (56 - (input.Length + 1) % 64) % 64;
                 byte[] array = new byte[input.Length + 1 + num5 + 8];
                 Array.Copy(input, array, input.Length);
@@ -272,29 +273,99 @@ namespace CoolapkUNO.Helpers
                     uint num7 = num2;
                     uint num8 = num3;
                     uint num9 = num4;
-                    uint num12 = 0;
+                    uint num10 = 0u;
+                    uint num11 = 0u;
+                    uint num12 = 0u;
                     while (true)
                     {
-                        uint num10, num11;
                         switch (num12)
                         {
-                            case >= 0 and <= 15:
+                            case 0u:
+                            case 1u:
+                            case 2u:
+                            case 3u:
+                            case 4u:
+                            case 5u:
+                            case 6u:
+                            case 7u:
+                            case 8u:
+                            case 9u:
+                            case 10u:
+                            case 11u:
+                            case 12u:
+                            case 13u:
+                            case 14u:
+                            case 15u:
                                 num10 = num7 & num8 | ~num7 & num9;
                                 num11 = num12;
                                 goto IL_0138;
-                            case >= 16 and <= 31:
-                                num10 = num8 ^ (num7 | ~num9);
-                                num11 = (5 * num12 + 1) % 16;
-                                goto IL_0138;
-                            case >= 32 and <= 47:
-                                num10 = num7 ^ num8 ^ num9;
-                                num11 = (3 * num12 + 5) % 16;
-                                goto IL_0138;
-                            case >= 48 and <= 63:
-                                num10 = num8 ^ (num7 | ~num9);
-                                num11 = 7 * num12 % 16;
+                            case 16u:
+                            case 17u:
+                            case 18u:
+                            case 19u:
+                            case 20u:
+                            case 21u:
+                            case 22u:
+                            case 23u:
+                            case 24u:
+                            case 25u:
+                            case 26u:
+                            case 27u:
+                            case 28u:
+                            case 29u:
+                            case 30u:
+                            case 31u:
+                            case 32u:
+                            case 33u:
+                            case 34u:
+                            case 35u:
+                            case 36u:
+                            case 37u:
+                            case 38u:
+                            case 39u:
+                            case 40u:
+                            case 41u:
+                            case 42u:
+                            case 43u:
+                            case 44u:
+                            case 45u:
+                            case 46u:
+                            case 47u:
+                            case 48u:
+                            case 49u:
+                            case 50u:
+                            case 51u:
+                            case 52u:
+                            case 53u:
+                            case 54u:
+                            case 55u:
+                            case 56u:
+                            case 57u:
+                            case 58u:
+                            case 59u:
+                            case 60u:
+                            case 61u:
+                            case 62u:
+                            case 63u:
+                                if (num12 >= 16 && num12 <= 31)
+                                {
+                                    num10 = num9 & num7 | ~num9 & num8;
+                                    num11 = (5 * num12 + 1) % 16u;
+                                }
+                                else if (num12 >= 32 && num12 <= 47)
+                                {
+                                    num10 = num7 ^ num8 ^ num9;
+                                    num11 = (3 * num12 + 5) % 16u;
+                                }
+                                else if (num12 >= 48)
+                                {
+                                    num10 = num8 ^ (num7 | ~num9);
+                                    num11 = 7 * num12 % 16u;
+                                }
+
                                 goto IL_0138;
                         }
+
                         break;
                     IL_0138:
                         uint num13 = num9;
@@ -310,7 +381,7 @@ namespace CoolapkUNO.Helpers
                     num3 += num8;
                     num4 += num9;
                 }
-                byte[] hashBytes = new byte[16];
+                var hashBytes = new byte[16];
                 BitConverter.GetBytes(num).CopyTo(hashBytes, 0);
                 BitConverter.GetBytes(num2).CopyTo(hashBytes, 4);
                 BitConverter.GetBytes(num3).CopyTo(hashBytes, 8);
@@ -340,6 +411,7 @@ namespace CoolapkUNO.Helpers
                 4149444226u, 3174756917u, 718787259u, 3951481745u
             ];
 
+            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             private static uint LeftRotate(uint x, int c) => x << c | x >> 32 - c;
         }
 #endif

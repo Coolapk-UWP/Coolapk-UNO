@@ -2,7 +2,7 @@
 using CoolapkUNO.Models;
 using CoolapkUNO.Models.Feeds;
 using CoolapkUNO.Models.Network;
-using CoolapkUNO.Models.Users;
+using Microsoft.Extensions.Logging;
 using Microsoft.Toolkit.Uwp.Helpers;
 using System;
 using System.Diagnostics.CodeAnalysis;
@@ -11,6 +11,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Text.Json.Serialization.Metadata;
 using System.Threading.Tasks;
+using Uno.Extensions;
 using Windows.UI.Xaml;
 using Windows.Web.Http;
 using Windows.Web.Http.Filters;
@@ -20,10 +21,7 @@ namespace CoolapkUNO.Helpers
 {
     internal static partial class SettingsHelper
     {
-        public const string Uid = nameof(Uid);
-        public const string Token = nameof(Token);
         public const string TileUrl = nameof(TileUrl);
-        public const string UserName = nameof(UserName);
         public const string CustomUA = nameof(CustomUA);
         public const string IsUseAPI2 = nameof(IsUseAPI2);
         public const string CustomAPI = nameof(CustomAPI);
@@ -35,6 +33,7 @@ namespace CoolapkUNO.Helpers
         public const string UpdateDate = nameof(UpdateDate);
         public const string IsNoPicsMode = nameof(IsNoPicsMode);
         public const string TokenVersion = nameof(TokenVersion);
+        public const string CurrentAccount = nameof(CurrentAccount);
         public const string IsUseCompositor = nameof(IsUseCompositor);
         public const string CurrentLanguage = nameof(CurrentLanguage);
         public const string IsUseMultiWindow = nameof(IsUseMultiWindow);
@@ -52,21 +51,9 @@ namespace CoolapkUNO.Helpers
 
         public static void SetDefaultSettings()
         {
-            if (!LocalObject.KeyExists(Uid))
-            {
-                LocalObject.Save(Uid, string.Empty);
-            }
-            if (!LocalObject.KeyExists(Token))
-            {
-                LocalObject.Save(Token, string.Empty);
-            }
             if (!LocalObject.KeyExists(TileUrl))
             {
                 LocalObject.Save(TileUrl, "https://api.coolapk.com/v6/page/dataList?url=V9_HOME_TAB_FOLLOW&type=circle");
-            }
-            if (!LocalObject.KeyExists(UserName))
-            {
-                LocalObject.Save(UserName, string.Empty);
             }
             if (!LocalObject.KeyExists(CustomUA))
             {
@@ -78,7 +65,7 @@ namespace CoolapkUNO.Helpers
             }
             if (!LocalObject.KeyExists(CustomAPI))
             {
-                LocalObject.Save(CustomAPI, new APIVersion("9.2.2", "1905301"));
+                LocalObject.Save(CustomAPI, new APIVersion("9.2.2", 1905301));
             }
             if (!LocalObject.KeyExists(IsFullLoad))
             {
@@ -94,7 +81,7 @@ namespace CoolapkUNO.Helpers
             }
             if (!LocalObject.KeyExists(APIVersion))
             {
-                LocalObject.Save(APIVersion, APIVersions.V13);
+                LocalObject.Save(APIVersion, APIVersions.V16);
             }
             if (!LocalObject.KeyExists(DeviceInfo))
             {
@@ -110,7 +97,11 @@ namespace CoolapkUNO.Helpers
             }
             if (!LocalObject.KeyExists(TokenVersion))
             {
-                LocalObject.Save(TokenVersion, Common.TokenVersion.TokenV2);
+                LocalObject.Save(TokenVersion, Common.TokenVersion.TokenV3);
+            }
+            if (!LocalObject.KeyExists(CurrentAccount))
+            {
+                LocalObject.Save(CurrentAccount, new Account());
             }
             if (!LocalObject.KeyExists(IsUseCompositor))
             {
@@ -155,8 +146,6 @@ namespace CoolapkUNO.Helpers
     {
         public static readonly ApplicationDataStorageHelper LocalObject = ApplicationDataStorageHelper.GetCurrent(new SystemTextJsonObjectSerializer());
 
-        static SettingsHelper() => SetDefaultSettings();
-
         #region LoginChanged
 
         private static readonly WeakEvent<bool> actions = [];
@@ -171,9 +160,53 @@ namespace CoolapkUNO.Helpers
 
         #endregion
 
-        public static async Task<bool> Login()
+        static SettingsHelper()
         {
-            string uid = string.Empty, token = string.Empty, userName = string.Empty;
+            SetDefaultSettings();
+            SetLoginCookie();
+        }
+
+        private static void SetLoginCookie()
+        {
+            Account account = Get<Account>(CurrentAccount);
+            if (!account.IsEmpty)
+            {
+                try
+                {
+#if WINDOWS_UWP
+                    using HttpBaseProtocolFilter filter = new();
+                    HttpCookieManager cookieManager = filter.CookieManager;
+                    HttpCookie uid = new("uid", ".coolapk.com", "/");
+                    HttpCookie username = new("username", ".coolapk.com", "/");
+                    HttpCookie token = new("token", ".coolapk.com", "/");
+                    (uid.Value, username.Value, token.Value) = account;
+                    uid.Expires = username.Expires = token.Expires = DateTimeOffset.MaxValue;
+                    cookieManager.SetCookie(uid);
+                    cookieManager.SetCookie(username);
+                    cookieManager.SetCookie(token);
+#elif BROWSER
+                    Uno.Web.Http.CookieManager cookieManager = Uno.Web.Http.CookieManager.GetDefault();
+                    Uno.Web.Http.SetCookieRequest uid = new(new Uno.Web.Http.Cookie("uid", account.UID));
+                    Uno.Web.Http.SetCookieRequest username = new(new Uno.Web.Http.Cookie("username", account.UserName));
+                    Uno.Web.Http.SetCookieRequest token = new(new Uno.Web.Http.Cookie("token", account.Token));
+                    uid.Expires = username.Expires = token.Expires = DateTimeOffset.MaxValue;
+                    cookieManager.SetCookie(uid);
+                    cookieManager.SetCookie(username);
+                    cookieManager.SetCookie(token);
+#endif
+                }
+                catch (Exception ex)
+                {
+                    LogExtensionPoint.Log(typeof(SettingsHelper)).LogError(ex, "SetLoginCookie occurred some error. {message} (0x{hResult:X})", ex.GetMessage(), ex.HResult);
+                    if (!CheckLogin(out Account current) || current != account) { return; }
+                }
+                InvokeLoginChanged(true);
+            }
+        }
+
+        public static async Task<bool> LoginAsync()
+        {
+            Account account = new();
 #if WINDOWS_UWP
             using HttpBaseProtocolFilter filter = new();
             HttpCookieManager cookieManager = filter.CookieManager;
@@ -182,13 +215,13 @@ namespace CoolapkUNO.Helpers
                 switch (item.Name)
                 {
                     case "uid":
-                        uid = item.Value;
+                        account.UID = item.Value;
                         break;
                     case "username":
-                        userName = item.Value;
+                        account.UserName = item.Value;
                         break;
                     case "token":
-                        token = item.Value;
+                        account.Token = item.Value;
                         break;
                     default:
                         break;
@@ -201,37 +234,35 @@ namespace CoolapkUNO.Helpers
                 switch (item.Name)
                 {
                     case "uid":
-                        uid = item.Value;
+                        account.UID = item.Value;
                         break;
                     case "username":
-                        userName = item.Value;
+                        account.UserName = item.Value;
                         break;
                     case "token":
-                        token = item.Value;
+                        account.Token = item.Value;
                         break;
                     default:
                         break;
                 }
             }
 #endif
-            if (string.IsNullOrEmpty(uid) || string.IsNullOrEmpty(token) || string.IsNullOrEmpty(userName) || !await RequestHelper.CheckLoginAsync())
+            if (account.IsEmpty || !await RequestHelper.CheckLoginAsync().ConfigureAwait(false))
             {
                 Logout();
                 return false;
             }
             else
             {
-                Set(Uid, uid);
-                Set(Token, token);
-                Set(UserName, userName);
+                Set(CurrentAccount, account);
                 InvokeLoginChanged(true);
                 return true;
             }
         }
 
-        public static async Task<bool> Login(string Uid, string UserName, string Token)
+        public static async Task<bool> LoginAsync(Account account)
         {
-            if (!string.IsNullOrEmpty(Uid) && !string.IsNullOrEmpty(UserName) && !string.IsNullOrEmpty(Token))
+            if (!account.IsEmpty)
             {
 #if WINDOWS_UWP
                 using (HttpBaseProtocolFilter filter = new())
@@ -240,27 +271,25 @@ namespace CoolapkUNO.Helpers
                     HttpCookie uid = new("uid", ".coolapk.com", "/");
                     HttpCookie username = new("username", ".coolapk.com", "/");
                     HttpCookie token = new("token", ".coolapk.com", "/");
-                    uid.Value = Uid;
-                    username.Value = UserName;
-                    token.Value = Token;
+                    (uid.Value, username.Value, token.Value) = account;
+                    uid.Expires = username.Expires = token.Expires = DateTimeOffset.MaxValue;
                     cookieManager.SetCookie(uid);
                     cookieManager.SetCookie(username);
                     cookieManager.SetCookie(token);
                 }
 #elif BROWSER
                 Uno.Web.Http.CookieManager cookieManager = Uno.Web.Http.CookieManager.GetDefault();
-                Uno.Web.Http.SetCookieRequest uid = new(new Uno.Web.Http.Cookie("uid", Uid));
-                Uno.Web.Http.SetCookieRequest username = new(new Uno.Web.Http.Cookie("username", UserName));
-                Uno.Web.Http.SetCookieRequest token = new(new Uno.Web.Http.Cookie("token", Token));
+                Uno.Web.Http.SetCookieRequest uid = new(new Uno.Web.Http.Cookie("uid", account.UID));
+                Uno.Web.Http.SetCookieRequest username = new(new Uno.Web.Http.Cookie("username", account.UserName));
+                Uno.Web.Http.SetCookieRequest token = new(new Uno.Web.Http.Cookie("token", account.Token));
+                uid.Expires = username.Expires = token.Expires = DateTimeOffset.MaxValue;
                 cookieManager.SetCookie(uid);
                 cookieManager.SetCookie(username);
                 cookieManager.SetCookie(token);
 #endif
-                if (await RequestHelper.CheckLoginAsync())
+                if (await RequestHelper.CheckLoginAsync().ConfigureAwait(false))
                 {
-                    Set(SettingsHelper.Uid, Uid);
-                    Set(SettingsHelper.Token, Token);
-                    Set(SettingsHelper.UserName, UserName);
+                    Set(CurrentAccount, account);
                     InvokeLoginChanged(true);
                     return true;
                 }
@@ -273,9 +302,9 @@ namespace CoolapkUNO.Helpers
             return false;
         }
 
-        public static async Task<bool> CheckLoginAsync()
+        public static bool CheckLogin(out Account account)
         {
-            string uid = string.Empty, token = string.Empty, userName = string.Empty;
+            account = new Account();
 #if WINDOWS_UWP
             using HttpBaseProtocolFilter filter = new();
             HttpCookieManager cookieManager = filter.CookieManager;
@@ -284,13 +313,13 @@ namespace CoolapkUNO.Helpers
                 switch (item.Name)
                 {
                     case "uid":
-                        uid = item.Value;
+                        account.UID = item.Value;
                         break;
                     case "username":
-                        userName = item.Value;
+                        account.UserName = item.Value;
                         break;
                     case "token":
-                        token = item.Value;
+                        account.Token = item.Value;
                         break;
                     default:
                         break;
@@ -303,36 +332,57 @@ namespace CoolapkUNO.Helpers
                 switch (item.Name)
                 {
                     case "uid":
-                        uid = item.Value;
+                        account.UID = item.Value;
                         break;
                     case "username":
-                        userName = item.Value;
+                        account.UserName = item.Value;
                         break;
                     case "token":
-                        token = item.Value;
+                        account.Token = item.Value;
                         break;
                     default:
                         break;
                 }
             }
 #endif
-            return !string.IsNullOrEmpty(uid) && !string.IsNullOrEmpty(token) && !string.IsNullOrEmpty(userName) && await RequestHelper.CheckLoginAsync();
+            return !account.IsEmpty;
         }
+
+        public static async Task<bool> CheckLoginAsync() => CheckLogin(out _) && await RequestHelper.CheckLoginAsync().ConfigureAwait(false);
 
         public static void Logout()
         {
-            using (HttpBaseProtocolFilter filter = new HttpBaseProtocolFilter())
+#if WINDOWS_UWP
+            using (HttpBaseProtocolFilter filter = new())
             {
                 HttpCookieManager cookieManager = filter.CookieManager;
                 foreach (HttpCookie item in cookieManager.GetCookies(UriHelper.Base2Uri))
                 {
-                    cookieManager.DeleteCookie(item);
+                    if (item.Name != "validate")
+                    {
+                        cookieManager.DeleteCookie(item);
+                    }
                 }
             }
-            Set(Uid, string.Empty);
-            Set(Token, string.Empty);
-            Set(UserName, string.Empty);
+#elif BROWSER
+            Uno.Web.Http.CookieManager cookieManager = Uno.Web.Http.CookieManager.GetDefault();
+            foreach (Uno.Web.Http.Cookie item in cookieManager.GetCookies())
+            {
+                if (item.Name != "validate")
+                {
+                    cookieManager.DeleteCookie(item.Name);
+                }
+            }
+#endif
+            Set(CurrentAccount, new Account());
             InvokeLoginChanged(false);
+        }
+
+        public static async Task ClearAsync()
+        {
+            LocalObject.Clear();
+            SetDefaultSettings();
+            Logout();
         }
     }
 
@@ -343,6 +393,7 @@ namespace CoolapkUNO.Helpers
             int => JsonSerializer.Serialize(value, SourceGenerationContext.Default.Int32),
             bool => JsonSerializer.Serialize(value, SourceGenerationContext.Default.Boolean),
             string => JsonSerializer.Serialize(value, SourceGenerationContext.Default.String),
+            Account => JsonSerializer.Serialize(value, SourceGenerationContext.Default.Account),
             UserAgent => JsonSerializer.Serialize(value, SourceGenerationContext.Default.UserAgent),
             APIVersion => JsonSerializer.Serialize(value, SourceGenerationContext.Default.APIVersion),
             DeviceInfo => JsonSerializer.Serialize(value, SourceGenerationContext.Default.DeviceInfo),
@@ -360,6 +411,7 @@ namespace CoolapkUNO.Helpers
             return type == typeof(int) ? Deserialize(value, SourceGenerationContext.Default.Int32)
                 : type == typeof(bool) ? Deserialize(value, SourceGenerationContext.Default.Boolean)
                 : type == typeof(string) ? Deserialize(value, SourceGenerationContext.Default.String)
+                : type == typeof(Account) ? Deserialize(value, SourceGenerationContext.Default.Account)
                 : type == typeof(UserAgent) ? Deserialize(value, SourceGenerationContext.Default.UserAgent)
                 : type == typeof(APIVersion) ? Deserialize(value, SourceGenerationContext.Default.APIVersion)
                 : type == typeof(DeviceInfo) ? Deserialize(value, SourceGenerationContext.Default.DeviceInfo)
@@ -380,6 +432,7 @@ namespace CoolapkUNO.Helpers
     [JsonSerializable(typeof(int))]
     [JsonSerializable(typeof(bool))]
     [JsonSerializable(typeof(string))]
+    [JsonSerializable(typeof(Account))]
     [JsonSerializable(typeof(UserAgent))]
     [JsonSerializable(typeof(APIVersion))]
     [JsonSerializable(typeof(DeviceInfo))]
@@ -389,6 +442,5 @@ namespace CoolapkUNO.Helpers
     [JsonSerializable(typeof(DateTimeOffset))]
     [JsonSerializable(typeof(FeedModel))]
     [JsonSerializable(typeof(DataContainer<JsonElement>))]
-    [JsonSerializable(typeof(WebDataContainer<UserInfoModel>))]
     public partial class SourceGenerationContext : JsonSerializerContext;
 }

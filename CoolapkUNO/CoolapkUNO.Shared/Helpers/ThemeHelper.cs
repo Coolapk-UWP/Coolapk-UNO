@@ -21,15 +21,29 @@ namespace CoolapkUNO.Helpers
 
         #region UISettingChanged
 
-        private static readonly WeakEvent<UISettingChangedType> actions = [];
+        private static readonly WeakEvent<ApplicationTheme> actions = [];
 
-        public static event Action<UISettingChangedType> UISettingChanged
+        public static event Action<ApplicationTheme> UISettingChanged
         {
             add => actions.Add(value);
-            remove => actions.Remove(value);
+            remove => _ = actions.Remove(value);
         }
 
-        internal static void InvokeUISettingChanged(UISettingChangedType value) => actions.Invoke(value);
+        public static void InvokeUISettingChanged(ApplicationTheme value) => actions.Invoke(value);
+
+        #endregion
+
+        #region NoPicsModeChanged
+
+        private static readonly WeakEvent<bool> nopic = [];
+
+        public static event Action<bool> NoPicsModeChanged
+        {
+            add => nopic.Add(value);
+            remove => _ = nopic.Remove(value);
+        }
+
+        public static void InvokeNoPicsModeChanged(bool value) => nopic.Invoke(value);
 
         #endregion
 
@@ -73,7 +87,7 @@ namespace CoolapkUNO.Helpers
 
                 SettingsHelper.Set(SettingsHelper.SelectedAppTheme, value);
                 UpdateSystemCaptionButtonColors();
-                InvokeUISettingChanged(IsDarkTheme() ? UISettingChangedType.DarkMode : UISettingChangedType.LightMode);
+                InvokeUISettingChanged(IsDarkTheme() ? ApplicationTheme.Dark : ApplicationTheme.Light);
             }
         }
 
@@ -93,7 +107,7 @@ namespace CoolapkUNO.Helpers
         private static void UISettings_ColorValuesChanged(UISettings sender, object args)
         {
             UpdateSystemCaptionButtonColors();
-            InvokeUISettingChanged(IsDarkTheme() ? UISettingChangedType.DarkMode : UISettingChangedType.LightMode);
+            InvokeUISettingChanged(IsDarkTheme() ? ApplicationTheme.Dark : ApplicationTheme.Light);
         }
 
         public static bool IsDarkTheme() =>
@@ -158,12 +172,5 @@ namespace CoolapkUNO.Helpers
                 }
             });
         }
-    }
-
-    public enum UISettingChangedType
-    {
-        LightMode,
-        DarkMode,
-        NoPicChanged,
     }
 }

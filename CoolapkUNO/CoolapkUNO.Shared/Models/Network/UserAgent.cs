@@ -4,7 +4,7 @@ using Windows.Security.ExchangeActiveSyncProvisioning;
 
 namespace CoolapkUNO.Models.Network
 {
-    public class UserAgent
+    public sealed class UserAgent
     {
         public static UserAgent Default
         {
@@ -13,10 +13,10 @@ namespace CoolapkUNO.Models.Network
                 EasClientDeviceInformation deviceInfo = new();
                 return new UserAgent
                 {
-                    Header = $"Dalvik/2.1.0 (Windows NT {SystemInformation.Instance.OperatingSystemVersion.Major}.{SystemInformation.Instance.OperatingSystemVersion.Minor}; Win{(SystemInformation.Instance.OperatingSystemArchitecture.ToString().Contains("64") ? "64" : "32")}; {SystemInformation.Instance.OperatingSystemArchitecture.ToString().ToLower()}; WebView/3.0)",
+                    Header = $"Dalvik/2.1.0 (Windows {SystemInformation.Instance.OperatingSystemVersion.Major}.{SystemInformation.Instance.OperatingSystemVersion.Minor}; Win{(SystemInformation.Instance.OperatingSystemArchitecture.ToString().Contains("64") ? "64" : "32")}; {SystemInformation.Instance.OperatingSystemArchitecture.ToString().ToLower()}; WebView/3.0)",
                     Manufacturer = deviceInfo.SystemManufacturer,
                     ProductName = deviceInfo.SystemProductName,
-                    FullProductName = deviceInfo.SystemSku ?? $"{deviceInfo.SystemManufacturer}_{deviceInfo.SystemProductName}".Replace(' ', '_'),
+                    FullProductName = $"{deviceInfo.SystemManufacturer}_{deviceInfo.SystemProductName}".Replace(' ', '_'),
                     OSVersion = SystemInformation.Instance.OperatingSystemVersion.ToString()
                 };
             }
@@ -34,7 +34,7 @@ namespace CoolapkUNO.Models.Network
             int index = line.IndexOf("(#Build;");
             if (index != -1)
             {
-                result.Header = line.Substring(0, index).Trim();
+                result.Header = line[..index].Trim();
                 Match match = Regex.Match(line, @"\((#Build; .*?)\)");
                 if (match.Success && match.Groups.Count >= 2)
                 {

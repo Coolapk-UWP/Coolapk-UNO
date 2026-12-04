@@ -1,4 +1,5 @@
 ﻿using CoolapkUNO.Helpers;
+using CoolapkUNO.Models.Network;
 using Microsoft.UI.Xaml.Controls;
 using System;
 using System.ComponentModel;
@@ -25,7 +26,7 @@ namespace CoolapkUNO.ViewModels.SettingsPages
 
         public bool IsLogin
         {
-            get => !string.IsNullOrEmpty(SettingsHelper.Get<string>(SettingsHelper.Uid));
+            get => !SettingsHelper.Get<Account>(SettingsHelper.CurrentAccount).IsEmpty;
             set => RaisePropertyChangedEvent();
         }
 
@@ -63,7 +64,7 @@ namespace CoolapkUNO.ViewModels.SettingsPages
                 if (IsNoPicsMode != value)
                 {
                     SettingsHelper.Set(SettingsHelper.IsNoPicsMode, value);
-                    ThemeHelper.InvokeUISettingChanged(UISettingChangedType.NoPicChanged);
+                    ThemeHelper.InvokeNoPicsModeChanged(value);
                     RaisePropertyChangedEvent();
                 }
             }
