@@ -15,8 +15,8 @@ namespace CoolapkUNO.Helpers
         public static readonly List<string> SupportLanguages =
         [
             "en-US",
-            "zh-CN",
-            "zh-TW"
+            "zh-Hans",
+            "zh-Hant"
         ];
 
         private static readonly string[][] SupportLanguageCodes =
