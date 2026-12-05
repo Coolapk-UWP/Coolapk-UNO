@@ -6,10 +6,10 @@
     xmlns:helpers="using:CoolapkUNO.Helpers"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     x:Uid="/ContentDialog/DeviceInfoDialog"
-    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}"
     Closing="OnClosing"
     DefaultButton="Primary"
     Loaded="ContentDialog_Loaded"
+    Style="{StaticResource DefaultContentDialogStyle}"
     Unloaded="ContentDialog_Unloaded"
     mc:Ignorable="d">
     <ContentDialog.ContextFlyout>
