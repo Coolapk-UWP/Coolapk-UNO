@@ -188,12 +188,16 @@
                                 <ComboBoxItem>V11</ComboBoxItem>
                                 <ComboBoxItem>V12</ComboBoxItem>
                                 <ComboBoxItem>V13</ComboBoxItem>
+                                <ComboBoxItem>V14</ComboBoxItem>
+                                <ComboBoxItem>V15</ComboBoxItem>
+                                <ComboBoxItem>V16</ComboBoxItem>
                             </ComboBox>
                         </controls:Setting>
                         <controls:Setting x:Uid="/TestPage/TokenVersionSettings" Icon="&#xED5D;">
                             <ComboBox SelectedIndex="{x:Bind TokenVersion, Mode=TwoWay}">
                                 <ComboBoxItem>Token V1</ComboBoxItem>
                                 <ComboBoxItem>Token V2</ComboBoxItem>
+                                <ComboBoxItem>Token V3</ComboBoxItem>
                             </ComboBox>
                         </controls:Setting>
                         <controls:Setting x:Uid="/TestPage/UseAPI2Settings" Icon="&#xEB41;">
