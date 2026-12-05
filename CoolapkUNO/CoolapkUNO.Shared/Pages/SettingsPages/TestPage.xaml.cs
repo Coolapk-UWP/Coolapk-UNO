@@ -217,32 +217,32 @@ namespace CoolapkUNO.Pages.SettingsPages
 
         private void ComboBox_Loaded(object sender, RoutedEventArgs e)
         {
-            ComboBox ComboBox = sender as ComboBox;
-            switch (ComboBox.Tag.ToString())
+            switch (sender)
             {
-                case "Language":
+                case ComboBox { Tag: "Language" } comboBox:
                     string lang = SettingsHelper.Get<string>(SettingsHelper.CurrentLanguage);
                     lang = lang == LanguageHelper.AutoLanguageCode ? LanguageHelper.GetCurrentLanguage() : lang;
                     CultureInfo culture = new(lang);
-                    ComboBox.SelectedItem = culture;
+                    comboBox.SelectedItem = culture;
                     break;
             }
         }
 
         private void ComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            ComboBox ComboBox = sender as ComboBox;
-            switch (ComboBox.Tag.ToString())
+            switch (sender)
             {
-                case "Language" when ComboBox.SelectedItem is CultureInfo culture:
+                case ComboBox { Tag: "Language", SelectedItem: CultureInfo culture }:
                     if (culture.Name != LanguageHelper.GetCurrentLanguage())
                     {
                         ApplicationLanguages.PrimaryLanguageOverride = culture.Name;
+                        CultureInfo.DefaultThreadCurrentCulture = CultureInfo.DefaultThreadCurrentUICulture = culture;
                         SettingsHelper.Set(SettingsHelper.CurrentLanguage, culture.Name);
                     }
                     else
                     {
                         ApplicationLanguages.PrimaryLanguageOverride = string.Empty;
+                        CultureInfo.DefaultThreadCurrentCulture = CultureInfo.DefaultThreadCurrentUICulture = null;
                         SettingsHelper.Set(SettingsHelper.CurrentLanguage, LanguageHelper.AutoLanguageCode);
                     }
                     break;

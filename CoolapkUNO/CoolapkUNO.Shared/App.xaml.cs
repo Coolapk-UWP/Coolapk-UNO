@@ -61,6 +61,7 @@ namespace CoolapkUNO
         {
             if (MainWindow == null)
             {
+                LanguageHelper.SetCLRLanguage();
                 RegisterExceptionHandlingSynchronizationContext();
 #if DEBUG
                 if (System.Diagnostics.Debugger.IsAttached)
