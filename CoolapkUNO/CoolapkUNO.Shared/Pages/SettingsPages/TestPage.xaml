@@ -174,35 +174,70 @@
                 </controls:SettingsGroup>
                 <controls:SettingsGroup x:Uid="/TestPage/WebTestSettingsHeader">
                     <controls:SettingsGroup.Items>
-                        <controls:Setting x:Uid="/TestPage/APIVersionSettings">
-                            <controls:Setting.Icon>
+                        <controls:SettingExpander x:Uid="/TestPage/APISettings">
+                            <controls:SettingExpander.Icon>
                                 <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xEB77;" />
-                            </controls:Setting.Icon>
-                            <ComboBox SelectedIndex="{x:Bind APIVersion, Mode=TwoWay}">
-                                <ComboBoxItem>小程序</ComboBoxItem>
-                                <ComboBoxItem>V6</ComboBoxItem>
-                                <ComboBoxItem>V7</ComboBoxItem>
-                                <ComboBoxItem>V8</ComboBoxItem>
-                                <ComboBoxItem>V9</ComboBoxItem>
-                                <ComboBoxItem>V10</ComboBoxItem>
-                                <ComboBoxItem>V11</ComboBoxItem>
-                                <ComboBoxItem>V12</ComboBoxItem>
-                                <ComboBoxItem>V13</ComboBoxItem>
-                                <ComboBoxItem>V14</ComboBoxItem>
-                                <ComboBoxItem>V15</ComboBoxItem>
-                                <ComboBoxItem>V16</ComboBoxItem>
-                            </ComboBox>
-                        </controls:Setting>
-                        <controls:Setting x:Uid="/TestPage/TokenVersionSettings" Icon="&#xED5D;">
-                            <ComboBox SelectedIndex="{x:Bind TokenVersion, Mode=TwoWay}">
-                                <ComboBoxItem>Token V1</ComboBoxItem>
-                                <ComboBoxItem>Token V2</ComboBoxItem>
-                                <ComboBoxItem>Token V3</ComboBoxItem>
-                            </ComboBox>
-                        </controls:Setting>
-                        <controls:Setting x:Uid="/TestPage/UseAPI2Settings" Icon="&#xEB41;">
-                            <ToggleSwitch IsOn="{x:Bind IsUseAPI2, Mode=TwoWay}" Style="{StaticResource ToggleSwitchSettingStyle}" />
-                        </controls:Setting>
+                            </controls:SettingExpander.Icon>
+                            <controls:SettingExpander.Items>
+                                <controls:Setting x:Uid="/TestPage/APIVersionSettings" Style="{StaticResource DefaultSettingExpanderItemStyle}">
+                                    <ComboBox SelectedIndex="{x:Bind APIVersion, Mode=TwoWay}">
+                                        <x:String>Custom</x:String>
+                                        <x:String>小程序</x:String>
+                                        <x:String>V6</x:String>
+                                        <x:String>V7</x:String>
+                                        <x:String>V8</x:String>
+                                        <x:String>V9</x:String>
+                                        <x:String>V10</x:String>
+                                        <x:String>V11</x:String>
+                                        <x:String>V12</x:String>
+                                        <x:String>V13</x:String>
+                                        <x:String>V14</x:String>
+                                        <x:String>V15</x:String>
+                                        <x:String>V16</x:String>
+                                    </ComboBox>
+                                </controls:Setting>
+                                <controls:Setting
+                                    x:Uid="/TestPage/CustomAPISettings"
+                                    ActionIcon="&#xE8A7;"
+                                    Click="Button_Click"
+                                    IsClickEnabled="True"
+                                    Style="{StaticResource ClickableSettingExpanderItemStyle}"
+                                    Tag="CustomAPI" />
+                                <controls:Setting x:Uid="/TestPage/TokenVersionSettings" Style="{StaticResource DefaultSettingExpanderItemStyle}">
+                                    <ComboBox SelectedIndex="{x:Bind TokenVersion, Mode=TwoWay}">
+                                        <x:String>Token V1</x:String>
+                                        <x:String>Token V2</x:String>
+                                        <x:String>Token V3</x:String>
+                                    </ComboBox>
+                                </controls:Setting>
+                                <controls:Setting
+                                    x:Uid="/TestPage/DeviceInfoSettings"
+                                    ActionIcon="&#xE8A7;"
+                                    Click="Button_Click"
+                                    IsClickEnabled="True"
+                                    Style="{StaticResource ClickableSettingExpanderItemStyle}"
+                                    Tag="DeviceInfo" />
+                                <controls:Setting x:Uid="/TestPage/UseAPI2Settings" Style="{StaticResource DefaultSettingExpanderItemStyle}">
+                                    <ToggleSwitch IsOn="{x:Bind IsUseAPI2, Mode=TwoWay}" Style="{StaticResource ToggleSwitchSettingStyle}" />
+                                </controls:Setting>
+                                <controls:Setting x:Uid="/TestPage/IsCustomUASettings" Style="{StaticResource DefaultSettingExpanderItemStyle}">
+                                    <ToggleSwitch
+                                        x:Name="IsCustomUAToggle"
+                                        IsOn="{x:Bind IsCustomUA, Mode=TwoWay}"
+                                        Style="{StaticResource ToggleSwitchSettingStyle}" />
+                                </controls:Setting>
+                                <controls:Setting
+                                    x:Uid="/TestPage/CustomUASettings"
+                                    ActionIcon="&#xE8A7;"
+                                    Click="Button_Click"
+                                    CornerRadius="0,0,4,4"
+                                    Description="{x:Bind UserAgent, Mode=OneWay}"
+                                    IsClickEnabled="True"
+                                    Style="{StaticResource ClickableSettingExpanderItemStyle}"
+                                    Tag="CustomUA"
+                                    Visibility="{x:Bind IsCustomUAToggle.IsOn, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay}" />
+                            </controls:SettingExpander.Items>
+                        </controls:SettingExpander>
                         <controls:Setting x:Uid="/TestPage/SlimCountSettings" Icon="&#xEA79;">
                             <Slider
                                 Width="{StaticResource SettingCardContentMinWidth}"

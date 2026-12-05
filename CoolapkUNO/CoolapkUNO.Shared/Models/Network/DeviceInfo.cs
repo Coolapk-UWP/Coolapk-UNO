@@ -6,9 +6,11 @@ using System.Linq;
 using System.Text;
 using System.Text.Json.Serialization;
 using Windows.Security.ExchangeActiveSyncProvisioning;
+using Windows.UI.Xaml.Data;
 
 namespace CoolapkUNO.Models.Network
 {
+    [Bindable]
     [method: JsonConstructor]
     public sealed class DeviceInfo(string androidId, string mac, string manufactory, string brand, string model, string buildNumber = "", string oaid = "null")
     {
@@ -38,13 +40,13 @@ namespace CoolapkUNO.Models.Network
             }
         }
 
-        public string AndroidID => androidId;
-        public string MAC => mac;
-        public string Manufactory => manufactory;
-        public string Brand => brand;
-        public string Model => model;
-        public string BuildNumber => buildNumber;
-        public string OAID => oaid;
+        public string AndroidID { get; set; } = androidId;
+        public string MAC { get; set; } = mac;
+        public string Manufactory { get; set; } = manufactory;
+        public string Brand { get; set; } = brand;
+        public string Model { get; set; } = model;
+        public string BuildNumber { get; set; } = buildNumber;
+        public string OAID { get; set; } = oaid;
 
         public string CreateDeviceCode() => ToString().GetBase64().Reverse();
 

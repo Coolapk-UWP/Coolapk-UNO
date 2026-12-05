@@ -109,7 +109,7 @@
                                                 x:Uid="/SettingsPage/FeedbackLink"
                                                 Margin="0,0,2,0"
                                                 NavigateUri="https://github.com/Coolapk-UWP/Coolapk-UWP/issues"
-                                                ToolTipService.ToolTip="{Binding NavigateUri, RelativeSource={RelativeSource Mode=Self}}" />
+                                                ToolTipService.ToolTip="https://github.com/Coolapk-UWP/Coolapk-UWP/issues" />
                                             <HyperlinkButton
                                                 x:Uid="/SettingsPage/LogFolderLink"
                                                 Margin="2,0"
@@ -132,12 +132,12 @@
                                                 x:Uid="/SettingsPage/TranslateLink"
                                                 Margin="2,0"
                                                 NavigateUri="https://crowdin.com/project/CoolapkUWP"
-                                                ToolTipService.ToolTip="{Binding NavigateUri, RelativeSource={RelativeSource Mode=Self}}" />
+                                                ToolTipService.ToolTip="https://crowdin.com/project/CoolapkUWP" />
                                             <HyperlinkButton
                                                 x:Uid="/SettingsPage/ReleaseNotes"
                                                 Margin="2,0"
                                                 NavigateUri="https://github.com/Coolapk-UWP/Coolapk-UWP/releases/latest"
-                                                ToolTipService.ToolTip="{Binding NavigateUri, RelativeSource={RelativeSource Mode=Self}}" />
+                                                ToolTipService.ToolTip="https://github.com/Coolapk-UWP/Coolapk-UWP/releases/latest" />
                                         </StackPanel>
                                     </ScrollViewer>
                                 </StackPanel>
@@ -171,10 +171,7 @@
                             </controls:SettingExpander.ActionContent>
                             <controls:SettingExpander.Items>
                                 <Grid Style="{StaticResource SettingExpanderContentGridStyle}">
-                                    <TextBlock
-                                        HorizontalAlignment="Left"
-                                        Background="{ThemeResource SystemControlTransparentBrush}"
-                                        Text="{x:Bind Provider.AboutTextBlockText, Mode=OneWay}" />
+                                    <TextBlock HorizontalAlignment="Left" Text="{x:Bind Provider.AboutTextBlockText, Mode=OneWay}" />
                                 </Grid>
                             </controls:SettingExpander.Items>
                         </controls:SettingExpander>

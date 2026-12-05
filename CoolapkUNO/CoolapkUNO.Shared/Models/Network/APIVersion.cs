@@ -2,14 +2,16 @@
 using System.Linq;
 using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
+using Windows.UI.Xaml.Data;
 
 namespace CoolapkUNO.Models.Network
 {
+    [Bindable]
     [method: JsonConstructor]
     public sealed class APIVersion(string version, int versionCode)
     {
-        public string Version => version;
-        public int VersionCode => versionCode;
+        public string Version { get; set; } = version;
+        public int VersionCode { get; set; } = versionCode;
 
         public string MajorVersion
         {

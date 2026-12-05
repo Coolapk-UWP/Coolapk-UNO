@@ -1,10 +1,12 @@
 ﻿using CoolapkUNO.Common;
 using CoolapkUNO.Controls;
+using CoolapkUNO.Controls.Dialogs;
 using CoolapkUNO.Helpers;
 using CoolapkUNO.Models.Network;
 using CoolapkUNO.Pages.BrowserPages;
 using CoolapkUNO.ViewModels.BrowserPages;
 using System;
+using System.ComponentModel;
 using System.Globalization;
 using System.Threading.Tasks;
 using Windows.ApplicationModel.Core;
@@ -23,7 +25,7 @@ namespace CoolapkUNO.Pages.SettingsPages
     /// <summary>
     /// An empty page that can be used on its own or navigated to within a Frame.
     /// </summary>
-    public sealed partial class TestPage : Page
+    public sealed partial class TestPage : Page, INotifyPropertyChanged
     {
         internal bool IsExtendsTitleBar
         {
@@ -49,7 +51,21 @@ namespace CoolapkUNO.Pages.SettingsPages
                 if (IsUseAPI2 != value)
                 {
                     SettingsHelper.Set(SettingsHelper.IsUseAPI2, value);
-                    //NetworkHelper.SetRequestHeaders();
+                    NetworkHelper.SetRequestHeaders();
+                }
+            }
+        }
+
+        internal bool IsCustomUA
+        {
+            get => SettingsHelper.Get<bool>(SettingsHelper.IsCustomUA);
+            set
+            {
+                if (IsCustomUA != value)
+                {
+                    SettingsHelper.Set(SettingsHelper.IsCustomUA, value);
+                    NetworkHelper.SetRequestHeaders();
+                    UserAgent = NetworkHelper.Client.DefaultRequestHeaders.UserAgent.ToString();
                 }
             }
         }
@@ -62,7 +78,7 @@ namespace CoolapkUNO.Pages.SettingsPages
                 if (APIVersion != value)
                 {
                     SettingsHelper.Set(SettingsHelper.APIVersion, (APIVersions)(value + 5));
-                    //NetworkHelper.SetRequestHeaders();
+                    NetworkHelper.SetRequestHeaders();
                 }
             }
         }
@@ -75,7 +91,7 @@ namespace CoolapkUNO.Pages.SettingsPages
                 if (TokenVersion != value)
                 {
                     SettingsHelper.Set(SettingsHelper.TokenVersion, (TokenVersion)(value + 1));
-                    //NetworkHelper.SetRequestHeaders();
+                    NetworkHelper.SetRequestHeaders();
                 }
             }
         }
@@ -97,6 +113,20 @@ namespace CoolapkUNO.Pages.SettingsPages
                     SettingsHelper.Set(SettingsHelper.SemaphoreSlimCount, result);
                     //NetworkHelper.SetSemaphoreSlim(result);
                     //ImageModel.SetSemaphoreSlim(result);
+                }
+            }
+        }
+
+        private string userAgent = NetworkHelper.Client.DefaultRequestHeaders.UserAgent.ToString();
+        internal string UserAgent
+        {
+            get => userAgent;
+            set
+            {
+                if (userAgent != value)
+                {
+                    userAgent = value;
+                    RaisePropertyChangedEvent();
                 }
             }
         }
@@ -123,22 +153,22 @@ namespace CoolapkUNO.Pages.SettingsPages
             {
                 if (isShowProgressRing != value)
                 {
-                    if (value)
-                    {
-                        _ = UIHelper.ShowProgressBarAsync();
-                    }
-                    else
-                    {
-                        _ = UIHelper.HideProgressBarAsync();
-                    }
+                    _ = value ? UIHelper.ShowProgressBarAsync() : UIHelper.HideProgressBarAsync();
                     isShowProgressRing = value;
                 }
             }
         }
 
+        public event PropertyChangedEventHandler PropertyChanged;
+
+        private void RaisePropertyChangedEvent([System.Runtime.CompilerServices.CallerMemberName] string name = null)
+        {
+            if (name != null) { PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name)); }
+        }
+
         public TestPage() => InitializeComponent();
 
-        private void Button_Click(object sender, RoutedEventArgs e)
+        private async void Button_Click(object sender, RoutedEventArgs e)
         {
             switch ((sender as FrameworkElement).Tag.ToString())
             {
@@ -152,6 +182,19 @@ namespace CoolapkUNO.Pages.SettingsPages
                 case "EnterPIP":
                     if (ApplicationView.GetForCurrentView().IsViewModeSupported(ApplicationViewMode.CompactOverlay))
                     { _ = ApplicationView.GetForCurrentView().TryEnterViewModeAsync(ApplicationViewMode.CompactOverlay); }
+                    break;
+                case "CustomUA":
+                    UserAgentDialog userAgentDialog = new(UserAgent);
+                    await userAgentDialog.ShowAsync();
+                    UserAgent = NetworkHelper.Client.DefaultRequestHeaders.UserAgent.ToString();
+                    break;
+                case "CustomAPI":
+                    APIVersionDialog _APIVersionDialog = new(UserAgent);
+                    await _APIVersionDialog.ShowAsync();
+                    UserAgent = NetworkHelper.Client.DefaultRequestHeaders.UserAgent.ToString();
+                    break;
+                case "DeviceInfo":
+                    _ = new DeviceInfoDialog().ShowAsync();
                     break;
                 case "OpenBrowser":
                     _ = Frame.Navigate(typeof(BrowserPage), new BrowserViewModel(URLTextBox.Text, Dispatcher));

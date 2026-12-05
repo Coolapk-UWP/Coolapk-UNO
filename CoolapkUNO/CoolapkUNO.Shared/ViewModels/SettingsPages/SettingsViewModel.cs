@@ -15,6 +15,7 @@ using Windows.UI.Xaml;
 
 namespace CoolapkUNO.ViewModels.SettingsPages
 {
+    [Windows.UI.Xaml.Data.Bindable]
     public sealed class SettingsViewModel : IViewModel
     {
         public static SettingsViewModel Caches { get; set; }

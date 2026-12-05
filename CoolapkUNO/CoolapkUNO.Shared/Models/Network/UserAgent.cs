@@ -1,9 +1,11 @@
 ﻿using Microsoft.Toolkit.Uwp.Helpers;
 using System.Text.RegularExpressions;
 using Windows.Security.ExchangeActiveSyncProvisioning;
+using Windows.UI.Xaml.Data;
 
 namespace CoolapkUNO.Models.Network
 {
+    [Bindable]
     public sealed class UserAgent
     {
         public static UserAgent Default
