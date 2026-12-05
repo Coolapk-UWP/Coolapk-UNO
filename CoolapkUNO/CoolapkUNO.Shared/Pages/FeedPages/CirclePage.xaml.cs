@@ -1,7 +1,6 @@
 ﻿using CoolapkUNO.ViewModels.FeedPages;
 using System;
 using System.Collections.ObjectModel;
-using System.Linq;
 using System.Threading.Tasks;
 using Windows.ApplicationModel.Resources;
 using Windows.UI.Xaml;
@@ -46,11 +45,11 @@ namespace CoolapkUNO.Pages.FeedPages
             if ((Pivot.SelectedItem as PivotItem).Content is Frame Frame && Frame.Content is null)
             {
                 _ = Frame.Navigate(typeof(AdaptivePage), new AdaptiveViewModel(MenuItem.Tag.ToString().Contains('V') ? $"/page?url={MenuItem.Tag}" : $"/page?url=V9_HOME_TAB_FOLLOW&type={MenuItem.Tag}", Dispatcher));
-                Refresh = (reset) => _ = (Frame.Content as AdaptivePage).Refresh(reset);
+                Refresh = reset => _ = (Frame.Content as AdaptivePage).Refresh(reset);
             }
             else if ((Pivot.SelectedItem as PivotItem).Content is Frame __ && __.Content is AdaptivePage AdaptivePage)
             {
-                Refresh = (reset) => _ = AdaptivePage.Refresh(reset);
+                Refresh = reset => _ = AdaptivePage.Refresh(reset);
             }
         }
 
@@ -59,12 +58,13 @@ namespace CoolapkUNO.Pages.FeedPages
             ResourceLoader loader = ResourceLoader.GetForCurrentView("CirclePage");
             ObservableCollection<PivotItem> items =
             [
-                new PivotItem() { Tag = "V9_HOME_TAB_FOLLOW", Header = loader.GetString("V9_HOME_TAB_FOLLOW"), Content = new Frame() },
-                new PivotItem() { Tag = "circle", Header = loader.GetString("circle"), Content = new Frame() },
-                new PivotItem() { Tag = "apk", Header = loader.GetString("apk"), Content = new Frame() },
-                new PivotItem() { Tag = "topic", Header = loader.GetString("topic"), Content = new Frame() },
-                new PivotItem() { Tag = "question", Header = loader.GetString("question"), Content = new Frame() },
-                new PivotItem() { Tag = "product", Header = loader.GetString("product"), Content = new Frame() }
+                new PivotItem { Tag = "V9_HOME_TAB_FOLLOW", Header = loader.GetString("all"), Content = new Frame() },
+                new PivotItem { Tag = "circle", Header = loader.GetString("circle"), Content = new Frame() },
+                new PivotItem { Tag = "apk", Header = loader.GetString("apk"), Content = new Frame() },
+                new PivotItem { Tag = "topic", Header = loader.GetString("topic"), Content = new Frame() },
+                new PivotItem { Tag = "question", Header = loader.GetString("question"), Content = new Frame() },
+                new PivotItem { Tag = "product", Header = loader.GetString("product"), Content = new Frame() },
+                new PivotItem { Tag = "recent", Header = loader.GetString("recent"), Content = new Frame() }
             ];
             return items;
         }

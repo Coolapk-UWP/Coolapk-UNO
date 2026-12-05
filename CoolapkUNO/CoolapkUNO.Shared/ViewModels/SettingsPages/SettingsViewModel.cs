@@ -1,12 +1,15 @@
 ﻿using CoolapkUNO.Helpers;
 using CoolapkUNO.Models.Network;
+using Microsoft.Extensions.Logging;
 using Microsoft.UI.Xaml.Controls;
 using System;
 using System.ComponentModel;
 using System.Reflection;
 using System.Threading.Tasks;
+using Uno.Extensions;
 using Windows.ApplicationModel;
 using Windows.ApplicationModel.Resources;
+using Windows.Storage;
 using Windows.System.Profile;
 using Windows.UI.Xaml;
 
@@ -259,19 +262,23 @@ namespace CoolapkUNO.ViewModels.SettingsPages
             SettingsHelper.LoginChanged += args => IsLogin = args;
         }
 
-        private void GetAboutTextBlockText()
+        private async void GetAboutTextBlockText()
         {
-            //_ = Task.Run(async () =>
-            //{
-            //    string langcode = LanguageHelper.GetPrimaryLanguage();
-            //    Uri dataUri = new Uri($"ms-appx:///Assets/About/About.{langcode}.md");
-            //    StorageFile file = await StorageFile.GetFileFromApplicationUriAsync(dataUri);
-            //    if (file != null)
-            //    {
-            //        string markdown = await FileIO.ReadTextAsync(file);
-            //        _ = DispatcherHelper.ExecuteOnUIThreadAsync(() => AboutTextBlockText = markdown);
-            //    }
-            //});
+            string langcode = LanguageHelper.GetPrimaryLanguage();
+            Uri dataUri = new($"ms-appx:///Assets/About/About.{langcode}.md");
+            StorageFile file = await StorageFile.GetFileFromApplicationUriAsync(dataUri);
+            if (file != null)
+            {
+                try
+                {
+                    string markdown = await FileIO.ReadTextAsync(file);
+                    AboutTextBlockText = markdown;
+                }
+                catch (Exception ex)
+                {
+                    this.Log().LogError(ex, "GetAboutTextBlockText occurred some error. {message} (0x{hResult:X})", ex.GetMessage(), ex.HResult);
+                }
+            }
         }
 
         public void CleanCache()

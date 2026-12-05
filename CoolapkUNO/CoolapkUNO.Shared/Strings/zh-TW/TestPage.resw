@@ -151,7 +151,7 @@
     <value>新建一個視窗</value>
   </data>
   <data name="NewWindowSettings.Header" xml:space="preserve">
-    <value>新視窗（僅支援 1903 及以上）</value>
+    <value>新視窗 (僅支援 1903 及以上)</value>
   </data>
   <data name="OpenBrowser.Header" xml:space="preserve">
     <value>用內置瀏覽器打開</value>
@@ -173,6 +173,12 @@
   </data>
   <data name="SetProgressValue.Header" xml:space="preserve">
     <value>進度值</value>
+  </data>
+  <data name="SettingsFlyoutSettings.Description" xml:space="preserve">
+    <value>打開 Charm 側邊欄設置</value>
+  </data>
+  <data name="SettingsFlyoutSettings.Header" xml:space="preserve">
+    <value>打開設置</value>
   </data>
   <data name="SlimCountSettings.Description" xml:space="preserve">
     <value>同時可以載入的圖片數量</value>
@@ -218,5 +224,47 @@
   </data>
   <data name="WebTestSettingsHeader.Header" xml:space="preserve">
     <value>網路測試</value>
+  </data>
+  <data name="APISettings.Description" xml:space="preserve">
+    <value>修改與酷安伺服器通信的配置</value>
+  </data>
+  <data name="APISettings.Header" xml:space="preserve">
+    <value>API 設置</value>
+  </data>
+  <data name="CustomUASettings.Header" xml:space="preserve">
+    <value>修改 UserAgent</value>
+  </data>
+  <data name="IsCustomUASettings.Description" xml:space="preserve">
+    <value>使用自定義的 UserAgent</value>
+  </data>
+  <data name="IsCustomUASettings.Header" xml:space="preserve">
+    <value>是否修改 UserAgent</value>
+  </data>
+  <data name="WindowSettingsHeader.Header" xml:space="preserve">
+    <value>窗口測試</value>
+  </data>
+  <data name="CustomAPISettings.Header" xml:space="preserve">
+    <value>自訂版本號</value>
+  </data>
+  <data name="ExtensionSettings.Description" xml:space="preserve">
+    <value>前往擴展管理頁面</value>
+  </data>
+  <data name="ExtensionSettings.Header" xml:space="preserve">
+    <value>管理擴展</value>
+  </data>
+  <data name="SearchFlyoutSettings.Description" xml:space="preserve">
+    <value>打開 Charm 側邊欄搜索</value>
+  </data>
+  <data name="SearchFlyoutSettings.Header" xml:space="preserve">
+    <value>打開搜索</value>
+  </data>
+  <data name="CustomAPISettings.Description" xml:space="preserve">
+    <value>設置自定義的相容版本</value>
+  </data>
+  <data name="DeviceInfoSettings.Header" xml:space="preserve">
+    <value>修改設備資訊</value>
+  </data>
+  <data name="DeviceInfoSettings.Description" xml:space="preserve">
+    <value>設定自訂的裝置資訊</value>
   </data>
 </root>

@@ -171,11 +171,10 @@
                             </controls:SettingExpander.ActionContent>
                             <controls:SettingExpander.Items>
                                 <Grid Style="{StaticResource SettingExpanderContentGridStyle}">
-                                    <!--<cwuc:MarkdownTextBlock
+                                    <TextBlock
                                         HorizontalAlignment="Left"
                                         Background="{ThemeResource SystemControlTransparentBrush}"
-                                        LinkClicked="MarkdownText_LinkClicked"
-                                        Text="{x:Bind Provider.AboutTextBlockText, Mode=OneWay}" />-->
+                                        Text="{x:Bind Provider.AboutTextBlockText, Mode=OneWay}" />
                                 </Grid>
                             </controls:SettingExpander.Items>
                         </controls:SettingExpander>

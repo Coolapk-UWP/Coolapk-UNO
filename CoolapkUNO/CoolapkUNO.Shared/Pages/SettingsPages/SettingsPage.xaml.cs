@@ -69,8 +69,7 @@ namespace CoolapkUNO.Pages.SettingsPages
                 case "OpenLogFile":
                     StorageFolder folder = await ApplicationData.Current.LocalFolder.CreateFolderAsync("MetroLogs", CreationCollisionOption.OpenIfExists);
                     IReadOnlyList<StorageFile> files = await folder.GetFilesAsync();
-                    StorageFile file = files.FirstOrDefault();
-                    if (file != null) { _ = Launcher.LaunchFileAsync(file); }
+                    if (files is [StorageFile file, ..]) { _ = Launcher.LaunchFileAsync(file); }
                     break;
                 default:
                     break;

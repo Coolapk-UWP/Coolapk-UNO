@@ -100,28 +100,28 @@ namespace CoolapkUNO.ViewModels.DataSource
             //}
         }
 
-        private static string GetUri(string uri)
-        {
-            if (uri.StartsWith("url=", StringComparison.OrdinalIgnoreCase))
-            {
-                uri = uri[4..];
-            }
+        //private static string GetUri(string uri)
+        //{
+        //    if (uri.StartsWith("url=", StringComparison.OrdinalIgnoreCase))
+        //    {
+        //        uri = uri[4..];
+        //    }
 
-            int index = uri.IndexOf("/page", StringComparison.OrdinalIgnoreCase);
-            if (index == 0 && !uri.Contains("/page/dataList", StringComparison.OrdinalIgnoreCase))
-            {
-                uri = uri.Insert(5, "/dataList");
-            }
-            else if (index != -1 && uri.StartsWith("#"))
-            {
-                uri = $"/page/dataList?url={uri}";
-            }
-            else if (!uri.ContainsAny(["/main/", "/user/", "/apk/", "/appForum/", "/picture/", "/topic/", "/discovery/"], StringComparison.OrdinalIgnoreCase))
-            {
-                uri = $"/page/dataList?url={uri}";
-            }
+        //    int index = uri.IndexOf("/page", StringComparison.OrdinalIgnoreCase);
+        //    if (index == 0 && !uri.Contains("/page/dataList", StringComparison.OrdinalIgnoreCase))
+        //    {
+        //        uri = uri.Insert(5, "/dataList");
+        //    }
+        //    else if (index != -1 && uri.StartsWith("#"))
+        //    {
+        //        uri = $"/page/dataList?url={uri}";
+        //    }
+        //    else if (!uri.ContainsAny(["/main/", "/user/", "/apk/", "/appForum/", "/picture/", "/topic/", "/discovery/"], StringComparison.OrdinalIgnoreCase))
+        //    {
+        //        uri = $"/page/dataList?url={uri}";
+        //    }
 
-            return uri.Replace("#", "%23");
-        }
+        //    return uri.Replace("#", "%23");
+        //}
     }
 }

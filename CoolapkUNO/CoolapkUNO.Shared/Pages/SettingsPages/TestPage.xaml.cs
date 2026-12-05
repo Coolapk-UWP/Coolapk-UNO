@@ -180,7 +180,7 @@ namespace CoolapkUNO.Pages.SettingsPages
                 case "Language":
                     string lang = SettingsHelper.Get<string>(SettingsHelper.CurrentLanguage);
                     lang = lang == LanguageHelper.AutoLanguageCode ? LanguageHelper.GetCurrentLanguage() : lang;
-                    CultureInfo culture = new CultureInfo(lang);
+                    CultureInfo culture = new(lang);
                     ComboBox.SelectedItem = culture;
                     break;
             }
