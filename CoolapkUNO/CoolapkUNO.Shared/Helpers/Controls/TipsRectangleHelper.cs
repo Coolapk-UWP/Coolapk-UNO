@@ -34,7 +34,7 @@ namespace CoolapkUNO.Helpers
             {
                 AnimateSelectionProvider provider = new()
                 {
-                    ItemsControls = [itemsControl],
+                    ItemsControls = (ItemsControl[])[itemsControl],
                     IndicatorName = GetIndicatorName(itemsControl),
                     Orientation = GetOrientation(itemsControl)
                 };

@@ -1,0 +1,7 @@
+{
+  "profiles": {
+    "CoolapkUNO.Uwp": {
+      "commandName": "MsixPackage"
+    }
+  }
+}

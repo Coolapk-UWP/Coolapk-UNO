@@ -139,36 +139,26 @@ namespace CoolapkUNO.Helpers
 
             _ = CurrentApplicationWindow?.Dispatcher?.AwaitableRunAsync(() =>
             {
-                if (UIHelper.HasStatusBar)
-                {
-                    StatusBar StatusBar = StatusBar.GetForCurrentView();
-                    StatusBar.ForegroundColor = ForegroundColor;
-                    StatusBar.BackgroundColor = BackgroundColor;
-                    StatusBar.BackgroundOpacity = 0; // 透明度
-                }
-                else
-                {
-                    bool ExtendViewIntoTitleBar = CoreApplication.GetCurrentView().TitleBar.ExtendViewIntoTitleBar;
-                    ApplicationViewTitleBar TitleBar = ApplicationView.GetForCurrentView().TitleBar;
-                    TitleBar.ForegroundColor = TitleBar.ButtonForegroundColor = ForegroundColor;
-                    TitleBar.BackgroundColor = TitleBar.InactiveBackgroundColor = BackgroundColor;
-                    TitleBar.ButtonBackgroundColor = TitleBar.ButtonInactiveBackgroundColor = ExtendViewIntoTitleBar ? Colors.Transparent : BackgroundColor;
+                bool ExtendViewIntoTitleBar = CoreApplication.GetCurrentView().TitleBar.ExtendViewIntoTitleBar;
+                ApplicationViewTitleBar TitleBar = ApplicationView.GetForCurrentView().TitleBar;
+                TitleBar.ForegroundColor = TitleBar.ButtonForegroundColor = ForegroundColor;
+                TitleBar.BackgroundColor = TitleBar.InactiveBackgroundColor = BackgroundColor;
+                TitleBar.ButtonBackgroundColor = TitleBar.ButtonInactiveBackgroundColor = ExtendViewIntoTitleBar ? Colors.Transparent : BackgroundColor;
 
 #if HAS_UNO_SKIA_WPF
-                    if (System.Windows.Application.Current.MainWindow is System.Windows.Window window)
-                    {
-                        Controls.TitleBar.SetExtendViewIntoTitleBar(window, ExtendViewIntoTitleBar);
-                        Controls.TitleBar.SetForeground(window, new System.Windows.Media.SolidColorBrush(ForegroundColor.ToColor()));
-                        Controls.TitleBar.SetButtonForeground(window, new System.Windows.Media.SolidColorBrush(ForegroundColor.ToColor()));
-                        Controls.TitleBar.SetButtonHoverForeground(window, new System.Windows.Media.SolidColorBrush(ForegroundColor.ToColor()));
-                        Controls.TitleBar.SetButtonPressedForeground(window, new System.Windows.Media.SolidColorBrush(ForegroundColor.ToColor()));
-                        Controls.TitleBar.SetBackground(window, new System.Windows.Media.SolidColorBrush(BackgroundColor.ToColor()));
-                        Controls.TitleBar.SetInactiveBackground(window, new System.Windows.Media.SolidColorBrush(BackgroundColor.ToColor()));
-                        Controls.TitleBar.SetButtonBackground(window, new System.Windows.Media.SolidColorBrush((ExtendViewIntoTitleBar ? Colors.Transparent : BackgroundColor).ToColor()));
-                        Controls.TitleBar.SetButtonInactiveBackground(window, new System.Windows.Media.SolidColorBrush((ExtendViewIntoTitleBar ? Colors.Transparent : BackgroundColor).ToColor()));
-                    }
-#endif
+                if (System.Windows.Application.Current.MainWindow is System.Windows.Window window)
+                {
+                    Controls.TitleBar.SetExtendViewIntoTitleBar(window, ExtendViewIntoTitleBar);
+                    Controls.TitleBar.SetForeground(window, new System.Windows.Media.SolidColorBrush(ForegroundColor.ToColor()));
+                    Controls.TitleBar.SetButtonForeground(window, new System.Windows.Media.SolidColorBrush(ForegroundColor.ToColor()));
+                    Controls.TitleBar.SetButtonHoverForeground(window, new System.Windows.Media.SolidColorBrush(ForegroundColor.ToColor()));
+                    Controls.TitleBar.SetButtonPressedForeground(window, new System.Windows.Media.SolidColorBrush(ForegroundColor.ToColor()));
+                    Controls.TitleBar.SetBackground(window, new System.Windows.Media.SolidColorBrush(BackgroundColor.ToColor()));
+                    Controls.TitleBar.SetInactiveBackground(window, new System.Windows.Media.SolidColorBrush(BackgroundColor.ToColor()));
+                    Controls.TitleBar.SetButtonBackground(window, new System.Windows.Media.SolidColorBrush((ExtendViewIntoTitleBar ? Colors.Transparent : BackgroundColor).ToColor()));
+                    Controls.TitleBar.SetButtonInactiveBackground(window, new System.Windows.Media.SolidColorBrush((ExtendViewIntoTitleBar ? Colors.Transparent : BackgroundColor).ToColor()));
                 }
+#endif
             });
         }
     }

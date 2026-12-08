@@ -31,7 +31,7 @@ namespace CoolapkUNO
 
             InitializeComponent();
 
-#if HAS_UNO || NETFX_CORE
+#if HAS_UNO || WINDOWS_UWP
             Suspending += OnSuspending;
 #endif
             UnhandledException += Application_UnhandledException;
@@ -70,7 +70,7 @@ namespace CoolapkUNO
                 }
 #endif
 
-#if NET6_0_OR_GREATER && WINDOWS && !HAS_UNO
+#if NET6_0_OR_GREATER && WINDOWS && !HAS_UNO && !WINDOWS_UWP
 			    MainWindow = new Window();
 			    MainWindow.Activate();
 #else
@@ -102,7 +102,7 @@ namespace CoolapkUNO
 
             if (e is LaunchActivatedEventArgs args)
             {
-#if !(NET6_0_OR_GREATER && WINDOWS)
+#if !(NET6_0_OR_GREATER && WINDOWS) || WINDOWS_UWP
                 if (!args.PrelaunchActivated)
                 {
                     CoreApplication.EnablePrelaunch(true);
@@ -166,7 +166,7 @@ namespace CoolapkUNO
 				builder.AddProvider(new Uno.Extensions.Logging.WebAssembly.WebAssemblyConsoleLoggerProvider());
 #elif __IOS__ && !__MACCATALYST__
 				builder.AddProvider(new Uno.Extensions.Logging.OSLogLoggerProvider());
-#elif NETFX_CORE
+#elif WINDOWS_UWP
                 builder.AddDebug();
 #else
 				builder.AddConsole();

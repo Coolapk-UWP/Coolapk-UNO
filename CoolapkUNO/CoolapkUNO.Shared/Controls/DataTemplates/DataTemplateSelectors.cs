@@ -8,7 +8,7 @@ using Windows.UI.Xaml.Controls;
 
 namespace CoolapkUNO.Controls.DataTemplates
 {
-    public sealed class CardTemplateSelector : DataTemplateSelector
+    public sealed partial class CardTemplateSelector : DataTemplateSelector
     {
         public DataTemplate Feed { get; set; }
         //public DataTemplate User { get; set; }

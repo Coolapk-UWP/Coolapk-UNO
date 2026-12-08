@@ -15,7 +15,7 @@ using Windows.UI.Xaml.Data;
 namespace CoolapkUNO.ViewModels.FeedPages
 {
     [Bindable]
-    public sealed class AdaptiveViewModel : EntityItemSource, IViewModel
+    public sealed partial class AdaptiveViewModel : EntityItemSource, IViewModel
     {
         private readonly string Uri;
         private readonly List<Type> EntityTypes;

@@ -1,6 +1,5 @@
 ﻿using System;
 using System.ComponentModel;
-using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
@@ -153,6 +152,9 @@ namespace CoolapkUNO.Common
     /// </summary>
     public static class ThreadSwitcher
     {
+#if WINDOWS_UWP
+        [System.Runtime.Versioning.SupportedOSPlatformGuard("Windows10.0.18362.0")]
+#endif
         /// <summary>
         /// Gets is <see cref="DispatcherQueue.HasThreadAccess"/> supported.
         /// </summary>

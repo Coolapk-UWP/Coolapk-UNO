@@ -8,10 +8,10 @@
     xmlns:local="using:CoolapkUNO"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:muxc="using:Microsoft.UI.Xaml.Controls"
-    xmlns:toolkit="using:Uno.UI.Toolkit"
     Background="{ThemeResource ApplicationPageBackgroundThemeBrush}"
+    Loaded="Page_Loaded"
     mc:Ignorable="d">
-    <Grid toolkit:VisibleBoundsPadding.PaddingMask="All">
+    <Grid x:Name="Root">
         <Grid
             x:Name="AppTitleBar"
             Height="48"

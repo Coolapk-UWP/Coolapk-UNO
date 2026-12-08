@@ -7,15 +7,15 @@
   IgnorableNamespaces="uap mp">
 
   <Identity
-    Name="9BC97DD4-D595-4209-9CCF-89B60EA11F6B"
-    Publisher="O=MyCompany"
-    Version="1.0.0.0" />
+    Name="18184wherewhere.CoolapkUNO"
+    Publisher="CN=where"
+    Version="0.0.1.0" />
 
   <mp:PhoneIdentity PhoneProductId="7BA75D75-F407-4D5E-971E-BA6927A925D7" PhonePublisherId="00000000-0000-0000-0000-000000000000"/>
 
   <Properties>
     <DisplayName>CoolapkUNO</DisplayName>
-    <PublisherDisplayName>CoolapkUNO</PublisherDisplayName>
+    <PublisherDisplayName>wherewhere</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
   </Properties>
 
@@ -30,7 +30,7 @@
   <Applications>
     <Application Id="App"
       Executable="$targetnametoken$.exe"
-      EntryPoint="CoolapkUNO.App">
+      EntryPoint="$targetentrypoint$">
       <uap:VisualElements
         DisplayName="CoolapkUNO"
         Square150x150Logo="Assets\Square150x150Logo.png"

@@ -6,9 +6,7 @@ using System.Net.Http;
 using System.Text;
 using System.Threading.Tasks;
 using Windows.ApplicationModel.Core;
-using Windows.Foundation.Metadata;
 using Windows.UI.Core;
-using Windows.UI.ViewManagement;
 using Windows.UI.Xaml;
 
 namespace CoolapkUNO.Helpers
@@ -17,7 +15,6 @@ namespace CoolapkUNO.Helpers
     {
         public const int Duration = 3000;
         public static bool IsShowingProgressBar, IsShowingMessage;
-        public static bool HasStatusBar => ApiInformation.IsTypePresent("Windows.UI.ViewManagement.StatusBar");
         private static readonly List<string> MessageList = [];
 
         public static object GetMessage(this Exception ex) => ex.Message is { Length: > 0 } message ? message : ex.GetType();
@@ -29,42 +26,20 @@ namespace CoolapkUNO.Helpers
         {
             await MainPage.Dispatcher.ResumeForegroundAsync();
             IsShowingProgressBar = true;
-            if (HasStatusBar)
-            {
-                MainPage.HideProgressBar();
-                StatusBar.GetForCurrentView().ProgressIndicator.ProgressValue = null;
-                await StatusBar.GetForCurrentView().ProgressIndicator.ShowAsync();
-            }
-            else
-            {
                 MainPage.ShowProgressBar();
-            }
         }
 
         public static async Task ShowProgressBarAsync(double value = 0)
         {
             await MainPage.Dispatcher.ResumeForegroundAsync();
             IsShowingProgressBar = true;
-            if (HasStatusBar)
-            {
-                MainPage.HideProgressBar();
-                StatusBar.GetForCurrentView().ProgressIndicator.ProgressValue = value * 0.01;
-                await StatusBar.GetForCurrentView().ProgressIndicator.ShowAsync();
-            }
-            else
-            {
                 MainPage.ShowProgressBar(value);
-            }
         }
 
         public static async Task PausedProgressBarAsync()
         {
             await MainPage.Dispatcher.ResumeForegroundAsync();
             IsShowingProgressBar = true;
-            if (HasStatusBar)
-            {
-                await StatusBar.GetForCurrentView().ProgressIndicator.HideAsync();
-            }
             MainPage.PausedProgressBar();
         }
 
@@ -72,10 +47,6 @@ namespace CoolapkUNO.Helpers
         {
             await MainPage.Dispatcher.ResumeForegroundAsync();
             IsShowingProgressBar = true;
-            if (HasStatusBar)
-            {
-                await StatusBar.GetForCurrentView().ProgressIndicator.HideAsync();
-            }
             MainPage.ErrorProgressBar();
         }
 
@@ -83,10 +54,6 @@ namespace CoolapkUNO.Helpers
         {
             await MainPage.Dispatcher.ResumeForegroundAsync();
             IsShowingProgressBar = false;
-            if (HasStatusBar)
-            {
-                await StatusBar.GetForCurrentView().ProgressIndicator.HideAsync();
-            }
             MainPage.HideProgressBar();
         }
 
@@ -99,21 +66,7 @@ namespace CoolapkUNO.Helpers
                 await MainPage.Dispatcher.ResumeForegroundAsync();
                 while (MessageList.Count > 0)
                 {
-                    if (HasStatusBar)
-                    {
-                        StatusBar statusBar = StatusBar.GetForCurrentView();
-                        if (!string.IsNullOrEmpty(MessageList[0]))
-                        {
-                            statusBar.ProgressIndicator.Text = $"[{MessageList.Count}] {MessageList[0].Replace("\n", " ")}";
-                            statusBar.ProgressIndicator.ProgressValue = IsShowingProgressBar ? null : 0;
-                            await statusBar.ProgressIndicator.ShowAsync();
-                            await Task.Delay(Duration);
-                        }
-                        MessageList.RemoveAt(0);
-                        if (MessageList.Count == 0 && !IsShowingProgressBar) { await statusBar.ProgressIndicator.HideAsync(); }
-                        statusBar.ProgressIndicator.Text = string.Empty;
-                    }
-                    else if (MainPage != null)
+                    if (MainPage != null)
                     {
                         if (!string.IsNullOrEmpty(MessageList[0]))
                         {

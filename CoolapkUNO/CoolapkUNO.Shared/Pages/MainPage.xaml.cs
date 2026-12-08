@@ -15,7 +15,6 @@ using Windows.ApplicationModel.Activation;
 using Windows.ApplicationModel.Core;
 using Windows.ApplicationModel.Resources;
 using Windows.Foundation.Metadata;
-using Windows.Phone.UI.Input;
 using Windows.UI.Core;
 using Windows.UI.ViewManagement;
 using Windows.UI.Xaml;
@@ -109,14 +108,19 @@ namespace CoolapkUNO.Pages
 #endif
         }
 
+        private void Page_Loaded(object sender, RoutedEventArgs e)
+        {
+#if !WINDOWS_UWP
+            Uno.UI.Toolkit.VisibleBoundsPadding.SetPaddingMask(Root, Uno.UI.Toolkit.VisibleBoundsPadding.PaddingMask.All);
+#endif
+        }
+
         protected override void OnNavigatedTo(NavigationEventArgs e)
         {
             base.OnNavigatedTo(e);
             OnLoginChanged(true);
             Windows.UI.Xaml.Window.Current?.SetTitleBar(DragRegion);
             SettingsHelper.LoginChanged += OnLoginChanged;
-            if (ApiInformation.IsTypePresent("Windows.Phone.UI.Input.HardwareButtons"))
-            { HardwareButtons.BackPressed += System_BackPressed; }
             SystemNavigationManager.GetForCurrentView().BackRequested += System_BackRequested;
             AppTitleText.Text = ResourceLoader.GetForViewIndependentUse().GetString("AppName") ?? "酷安";
             CoreApplication.GetCurrentView().TitleBar.LayoutMetricsChanged += TitleBar_LayoutMetricsChanged;
@@ -137,8 +141,6 @@ namespace CoolapkUNO.Pages
             base.OnNavigatedFrom(e);
             Windows.UI.Xaml.Window.Current.SetTitleBar(null);
             //SettingsHelper.LoginChanged -= OnLoginChanged;
-            if (ApiInformation.IsTypePresent("Windows.Phone.UI.Input.HardwareButtons"))
-            { HardwareButtons.BackPressed -= System_BackPressed; }
             SystemNavigationManager.GetForCurrentView().BackRequested -= System_BackRequested;
             CoreApplication.GetCurrentView().TitleBar.LayoutMetricsChanged -= TitleBar_LayoutMetricsChanged;
         }
@@ -318,14 +320,6 @@ namespace CoolapkUNO.Pages
         }
 
         private void System_BackRequested(object sender, BackRequestedEventArgs e)
-        {
-            if (!e.Handled)
-            {
-                e.Handled = TryGoBack();
-            }
-        }
-
-        private void System_BackPressed(object sender, BackPressedEventArgs e)
         {
             if (!e.Handled)
             {

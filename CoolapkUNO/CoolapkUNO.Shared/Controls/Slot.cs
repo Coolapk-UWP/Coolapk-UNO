@@ -9,6 +9,9 @@ namespace CoolapkUNO.Controls
 {
     public sealed partial class Slot : Panel
     {
+#if WINDOWS_UWP
+        [System.Runtime.Versioning.SupportedOSPlatformGuard("Windows10.0.18362.0")]
+#endif
         public static bool IsXamlRootSupported { get; } = ApiInformation.IsPropertyPresent("Windows.UI.Xaml.UIElement", "XamlRoot");
 
         private FrameworkElement RootElement;
@@ -209,7 +212,7 @@ namespace CoolapkUNO.Controls
         private static UIElement GetXAMLRoot(UIElement element) =>
             IsXamlRootSupported && element.XamlRoot != null
                 ? element.XamlRoot.Content
-                : Windows.UI.Xaml.Window.Current is Window window
+                : Window.Current is Window window
                     ? window.Content : null;
     }
 }
