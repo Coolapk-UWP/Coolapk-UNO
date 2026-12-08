@@ -32,28 +32,40 @@
                 </StackPanel.ChildrenTransitions>
                 <controls:SettingsGroup x:Uid="/SettingsPage/DisplaySettingsHeader">
                     <controls:SettingsGroup.Items>
-                        <controls:Setting x:Uid="/SettingsPage/ThemeSettings" Icon="&#xE790;">
-                            <controls:Setting.Description>
+                        <cwuc:SettingsCard x:Uid="/SettingsPage/ThemeSettings">
+                            <cwuc:SettingsCard.HeaderIcon>
+                                <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xE790;" />
+                            </cwuc:SettingsCard.HeaderIcon>
+                            <cwuc:SettingsCard.Description>
                                 <HyperlinkButton
                                     x:Uid="/SettingsPage/WindowsColorButton"
                                     Click="HyperlinkButton_Click"
                                     Tag="WindowsColor" />
-                            </controls:Setting.Description>
+                            </cwuc:SettingsCard.Description>
                             <ComboBox SelectedIndex="{x:Bind Provider.SelectedTheme, Mode=TwoWay}">
                                 <ComboBoxItem x:Uid="/SettingsPage/RadioThemeDark" />
                                 <ComboBoxItem x:Uid="/SettingsPage/RadioThemeLight" />
                                 <ComboBoxItem x:Uid="/SettingsPage/RadioThemeDefault" />
                             </ComboBox>
-                        </controls:Setting>
-                        <controls:Setting x:Uid="/SettingsPage/NoPicsModeSettings" Icon="&#xE91B;">
-                            <ToggleSwitch IsOn="{x:Bind Provider.IsNoPicsMode, Mode=TwoWay}" Style="{StaticResource ToggleSwitchSettingStyle}" />
-                        </controls:Setting>
-                        <controls:Setting x:Uid="/SettingsPage/UseMultiWindowSettings" Icon="&#xE78B;">
-                            <ToggleSwitch IsOn="{x:Bind Provider.IsUseMultiWindow, Mode=TwoWay}" Style="{StaticResource ToggleSwitchSettingStyle}" />
-                        </controls:Setting>
-                        <controls:Setting x:Uid="/SettingsPage/DisplayOriginPictureSettings" Icon="&#xE8B9;">
-                            <ToggleSwitch IsOn="{x:Bind Provider.IsDisplayOriginPicture, Mode=TwoWay}" Style="{StaticResource ToggleSwitchSettingStyle}" />
-                        </controls:Setting>
+                        </cwuc:SettingsCard>
+                        <cwuc:SettingsCard x:Uid="/SettingsPage/NoPicsModeSettings">
+                            <cwuc:SettingsCard.HeaderIcon>
+                                <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xE91B;" />
+                            </cwuc:SettingsCard.HeaderIcon>
+                            <ToggleSwitch IsOn="{x:Bind Provider.IsNoPicsMode, Mode=TwoWay}" />
+                        </cwuc:SettingsCard>
+                        <cwuc:SettingsCard x:Uid="/SettingsPage/UseMultiWindowSettings">
+                            <cwuc:SettingsCard.HeaderIcon>
+                                <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xE78B;" />
+                            </cwuc:SettingsCard.HeaderIcon>
+                            <ToggleSwitch IsOn="{x:Bind Provider.IsUseMultiWindow, Mode=TwoWay}" />
+                        </cwuc:SettingsCard>
+                        <cwuc:SettingsCard x:Uid="/SettingsPage/DisplayOriginPictureSettings">
+                            <cwuc:SettingsCard.HeaderIcon>
+                                <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xE8B9;" />
+                            </cwuc:SettingsCard.HeaderIcon>
+                            <ToggleSwitch IsOn="{x:Bind Provider.IsDisplayOriginPicture, Mode=TwoWay}" />
+                        </cwuc:SettingsCard>
                     </controls:SettingsGroup.Items>
                 </controls:SettingsGroup>
                 <controls:SettingsGroup
@@ -61,16 +73,19 @@
                     x:Uid="/SettingsPage/AccountSettingsHeader"
                     Visibility="{x:Bind Provider.IsLogin, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay}">
                     <controls:SettingsGroup.Items>
-                        <controls:Setting
+                        <cwuc:SettingsCard
                             x:Uid="/SettingsPage/AccountSettings"
                             Click="Button_Click"
-                            Icon="&#xEF58;"
                             IsClickEnabled="True"
-                            Tag="AccountSetting" />
-                        <controls:Setting x:Uid="/SettingsPage/LogoutSettings">
-                            <controls:Setting.Icon>
+                            Tag="AccountSetting">
+                            <cwuc:SettingsCard.HeaderIcon>
+                                <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xEF58;" />
+                            </cwuc:SettingsCard.HeaderIcon>
+                        </cwuc:SettingsCard>
+                        <cwuc:SettingsCard x:Uid="/SettingsPage/LogoutSettings">
+                            <cwuc:SettingsCard.HeaderIcon>
                                 <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xF3B1;" />
-                            </controls:Setting.Icon>
+                            </cwuc:SettingsCard.HeaderIcon>
                             <Button x:Name="AccountLogout" x:Uid="/SettingsPage/LogoutSettingsButton">
                                 <Button.Flyout>
                                     <Flyout ShouldConstrainToRootBounds="False">
@@ -87,13 +102,16 @@
                                     </Flyout>
                                 </Button.Flyout>
                             </Button>
-                        </controls:Setting>
+                        </cwuc:SettingsCard>
                     </controls:SettingsGroup.Items>
                 </controls:SettingsGroup>
                 <controls:SettingsGroup x:Uid="/SettingsPage/AboutSettingsHeader">
                     <controls:SettingsGroup.Items>
-                        <controls:SettingExpander Header="{x:Bind Provider.VersionTextBlockText}" Icon="&#xE117;">
-                            <controls:SettingExpander.Description>
+                        <cwuc:SettingsExpander Header="{x:Bind Provider.VersionTextBlockText}" ItemContainerStyleSelector="{StaticResource SettingsExpanderItemStyleSelector}">
+                            <cwuc:SettingsExpander.HeaderIcon>
+                                <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xE117;" />
+                            </cwuc:SettingsExpander.HeaderIcon>
+                            <cwuc:SettingsExpander.Description>
                                 <StackPanel Orientation="Vertical">
                                     <TextBlock Style="{StaticResource SecondaryTextStyle}" TextWrapping="WrapWholeWords">
                                         <Run x:Uid="/SettingsPage/LastChecked" />
@@ -140,40 +158,38 @@
                                         </StackPanel>
                                     </ScrollViewer>
                                 </StackPanel>
-                            </controls:SettingExpander.Description>
-                            <controls:SettingExpander.ActionContent>
-                                <StackPanel
-                                    VerticalAlignment="Center"
-                                    Orientation="Horizontal"
-                                    Spacing="18">
-                                    <Border Visibility="{x:Bind Provider.CheckingUpdate, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay}">
-                                        <muxc:ProgressRing
-                                            Width="24"
-                                            Height="24"
-                                            IsActive="{x:Bind Provider.CheckingUpdate, Mode=OneWay}" />
-                                    </Border>
-                                    <TextBlock
-                                        x:Name="CheckingUpdateText"
-                                        x:Uid="/SettingsPage/CheckingUpdates"
-                                        VerticalAlignment="Center"
-                                        FontWeight="SemiBold"
-                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                        Visibility="{x:Bind Provider.CheckingUpdate, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay}" />
-                                    <Button
-                                        x:Name="UpdateButton"
-                                        x:Uid="/SettingsPage/CheckUpdates"
-                                        HorizontalAlignment="Right"
-                                        Click="Button_Click"
-                                        Tag="CheckUpdate"
-                                        Visibility="{x:Bind Provider.CheckingUpdate, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter='true', Mode=OneWay}" />
-                                </StackPanel>
-                            </controls:SettingExpander.ActionContent>
-                            <controls:SettingExpander.Items>
-                                <Grid Style="{StaticResource SettingExpanderContentGridStyle}">
+                            </cwuc:SettingsExpander.Description>
+                            <cwuc:SettingsExpander.Items>
+                                <Grid>
                                     <TextBlock HorizontalAlignment="Left" Text="{x:Bind Provider.AboutTextBlockText, Mode=OneWay}" />
                                 </Grid>
-                            </controls:SettingExpander.Items>
-                        </controls:SettingExpander>
+                            </cwuc:SettingsExpander.Items>
+                            <StackPanel
+                                VerticalAlignment="Center"
+                                Orientation="Horizontal"
+                                Spacing="18">
+                                <Border Visibility="{x:Bind Provider.CheckingUpdate, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay}">
+                                    <muxc:ProgressRing
+                                        Width="24"
+                                        Height="24"
+                                        IsActive="{x:Bind Provider.CheckingUpdate, Mode=OneWay}" />
+                                </Border>
+                                <TextBlock
+                                    x:Name="CheckingUpdateText"
+                                    x:Uid="/SettingsPage/CheckingUpdates"
+                                    VerticalAlignment="Center"
+                                    FontWeight="SemiBold"
+                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                    Visibility="{x:Bind Provider.CheckingUpdate, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay}" />
+                                <Button
+                                    x:Name="UpdateButton"
+                                    x:Uid="/SettingsPage/CheckUpdates"
+                                    HorizontalAlignment="Right"
+                                    Click="Button_Click"
+                                    Tag="CheckUpdate"
+                                    Visibility="{x:Bind Provider.CheckingUpdate, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter='true', Mode=OneWay}" />
+                            </StackPanel>
+                        </cwuc:SettingsExpander>
                         <muxc:InfoBar
                             x:Name="UpdateState"
                             Title="{x:Bind Provider.UpdateStateTitle, Mode=OneWay}"
@@ -191,9 +207,12 @@
                                     Visibility="{x:Bind Provider.GotoUpdateVisibility, Mode=OneWay}" />
                             </muxc:InfoBar.ActionButton>
                         </muxc:InfoBar>
-                        <controls:SettingExpander x:Uid="/SettingsPage/FrameworkSettings" Icon="&#xE950;">
-                            <controls:SettingExpander.Items>
-                                <Grid Style="{StaticResource SettingExpanderContentGridStyle}">
+                        <cwuc:SettingsExpander x:Uid="/SettingsPage/FrameworkSettings" ItemContainerStyleSelector="{StaticResource SettingsExpanderItemStyleSelector}">
+                            <cwuc:SettingsExpander.HeaderIcon>
+                                <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xE950;" />
+                            </cwuc:SettingsExpander.HeaderIcon>
+                            <cwuc:SettingsExpander.Items>
+                                <Grid>
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="Auto" />
                                         <ColumnDefinition Width="*" />
@@ -276,16 +295,22 @@
                                         Text="{x:Bind interopservices:RuntimeInformation.OSArchitecture}"
                                         TextWrapping="WrapWholeWords" />
                                 </Grid>
-                            </controls:SettingExpander.Items>
-                        </controls:SettingExpander>
+                            </cwuc:SettingsExpander.Items>
+                        </cwuc:SettingsExpander>
                     </controls:SettingsGroup.Items>
                 </controls:SettingsGroup>
                 <controls:SettingsGroup x:Uid="/SettingsPage/OthersSettingsHeader">
                     <controls:SettingsGroup.Items>
-                        <controls:Setting x:Uid="/SettingsPage/ShowOtherExceptionSettings" Icon="&#xE90F;">
-                            <ToggleSwitch IsOn="{x:Bind Provider.ShowOtherException, Mode=TwoWay}" Style="{StaticResource ToggleSwitchSettingStyle}" />
-                        </controls:Setting>
-                        <controls:Setting x:Uid="/SettingsPage/CleanCacheSettings" Icon="&#xE74D;">
+                        <cwuc:SettingsCard x:Uid="/SettingsPage/ShowOtherExceptionSettings">
+                            <cwuc:SettingsCard.HeaderIcon>
+                                <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xE90F;" />
+                            </cwuc:SettingsCard.HeaderIcon>
+                            <ToggleSwitch IsOn="{x:Bind Provider.ShowOtherException, Mode=TwoWay}" />
+                        </cwuc:SettingsCard>
+                        <cwuc:SettingsCard x:Uid="/SettingsPage/CleanCacheSettings">
+                            <cwuc:SettingsCard.HeaderIcon>
+                                <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xE74D;" />
+                            </cwuc:SettingsCard.HeaderIcon>
                             <StackPanel Orientation="Horizontal" Spacing="18">
                                 <Border Visibility="{x:Bind Provider.IsCleanCache, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay}">
                                     <muxc:ProgressRing
@@ -299,8 +324,11 @@
                                     IsEnabled="{x:Bind Provider.IsCleanCache, Converter={StaticResource BoolNegationConverter}, Mode=OneWay}"
                                     Tag="CleanCache" />
                             </StackPanel>
-                        </controls:Setting>
-                        <controls:Setting x:Uid="/SettingsPage/ResetSettings" Icon="&#xE777;">
+                        </cwuc:SettingsCard>
+                        <cwuc:SettingsCard x:Uid="/SettingsPage/ResetSettings">
+                            <cwuc:SettingsCard.HeaderIcon>
+                                <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xE777;" />
+                            </cwuc:SettingsCard.HeaderIcon>
                             <Button x:Name="Reset" x:Uid="/SettingsPage/ResetSettingsButton">
                                 <Button.Flyout>
                                     <Flyout ShouldConstrainToRootBounds="False">
@@ -317,14 +345,17 @@
                                     </Flyout>
                                 </Button.Flyout>
                             </Button>
-                        </controls:Setting>
-                        <controls:Setting
+                        </cwuc:SettingsCard>
+                        <cwuc:SettingsCard
                             x:Name="GoToTestPage"
                             x:Uid="/SettingsPage/GoToTestPage"
                             Click="Button_Click"
-                            Icon="&#xE835;"
                             IsClickEnabled="True"
-                            Tag="TestPage" />
+                            Tag="TestPage">
+                            <cwuc:SettingsCard.HeaderIcon>
+                                <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xE835;" />
+                            </cwuc:SettingsCard.HeaderIcon>
+                        </cwuc:SettingsCard>
                     </controls:SettingsGroup.Items>
                 </controls:SettingsGroup>
             </StackPanel>

@@ -4,6 +4,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:animatedvisuals="using:Microsoft.UI.Xaml.Controls.AnimatedVisuals"
     xmlns:controls="using:CoolapkUNO.Controls"
+    xmlns:cwuc="using:CommunityToolkit.WinUI.Controls"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:globalization="using:System.Globalization"
     xmlns:helper="using:CoolapkUNO.Helpers"
@@ -29,31 +30,32 @@
                 </StackPanel.ChildrenTransitions>
                 <controls:SettingsGroup x:Uid="/TestPage/UITestSettingsHeader">
                     <controls:SettingsGroup.Items>
-                        <controls:Setting x:Uid="/TestPage/TitleBarSettings" Icon="&#xE737;">
-                            <ToggleSwitch IsOn="{x:Bind IsExtendsTitleBar, Mode=TwoWay}" Style="{StaticResource ToggleSwitchSettingStyle}" />
-                        </controls:Setting>
-                        <controls:SettingExpander x:Uid="/TestPage/ProgressSettings">
-                            <controls:SettingExpander.Icon>
+                        <cwuc:SettingsCard x:Uid="/TestPage/TitleBarSettings">
+                            <cwuc:SettingsCard.HeaderIcon>
+                                <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xE737;" />
+                            </cwuc:SettingsCard.HeaderIcon>
+                            <ToggleSwitch IsOn="{x:Bind IsExtendsTitleBar, Mode=TwoWay}" />
+                        </cwuc:SettingsCard>
+                        <cwuc:SettingsExpander x:Uid="/TestPage/ProgressSettings" ItemContainerStyleSelector="{StaticResource SettingsExpanderItemStyleSelector}">
+                            <cwuc:SettingsExpander.HeaderIcon>
                                 <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xF16A;" />
-                            </controls:SettingExpander.Icon>
-                            <controls:SettingExpander.ActionContent>
-                                <ToggleSwitch IsOn="{x:Bind IsShowProgressRing, Mode=TwoWay}" Style="{StaticResource ToggleSwitchSettingStyle}" />
-                            </controls:SettingExpander.ActionContent>
-                            <controls:SettingExpander.Items>
-                                <controls:Setting x:Uid="/TestPage/SetProgressValue" Style="{StaticResource DefaultSettingExpanderItemStyle}">
+                            </cwuc:SettingsExpander.HeaderIcon>
+                            <cwuc:SettingsExpander.Items>
+                                <cwuc:SettingsCard x:Uid="/TestPage/SetProgressValue">
                                     <Slider
-                                        Width="{StaticResource SettingCardContentMinWidth}"
+                                        Width="{StaticResource SettingCardsContentWidth}"
                                         HorizontalAlignment="Stretch"
                                         VerticalAlignment="Center"
                                         Maximum="100"
                                         Value="{x:Bind ProgressValue, Mode=TwoWay}" />
-                                </controls:Setting>
-                            </controls:SettingExpander.Items>
-                        </controls:SettingExpander>
-                        <controls:Setting x:Uid="/TestPage/LanguageSettings">
-                            <controls:Setting.Icon>
+                                </cwuc:SettingsCard>
+                            </cwuc:SettingsExpander.Items>
+                            <ToggleSwitch IsOn="{x:Bind IsShowProgressRing, Mode=TwoWay}" />
+                        </cwuc:SettingsExpander>
+                        <cwuc:SettingsCard x:Uid="/TestPage/LanguageSettings">
+                            <cwuc:SettingsCard.HeaderIcon>
                                 <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xF2B7;" />
-                            </controls:Setting.Icon>
+                            </cwuc:SettingsCard.HeaderIcon>
                             <ComboBox
                                 ItemsSource="{x:Bind helper:LanguageHelper.SupportCultures}"
                                 Loaded="ComboBox_Loaded"
@@ -67,8 +69,11 @@
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
-                        </controls:Setting>
-                        <controls:Setting x:Uid="/TestPage/CompactOverlaySettings" Icon="&#xE944;">
+                        </cwuc:SettingsCard>
+                        <cwuc:SettingsCard x:Uid="/TestPage/CompactOverlaySettings">
+                            <cwuc:SettingsCard.HeaderIcon>
+                                <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xE944;" />
+                            </cwuc:SettingsCard.HeaderIcon>
                             <StackPanel
                                 Margin="0,2"
                                 Orientation="Horizontal"
@@ -82,20 +87,25 @@
                                     Click="Button_Click"
                                     Tag="OutPIP" />
                             </StackPanel>
-                        </controls:Setting>
-                        <controls:Setting
+                        </cwuc:SettingsCard>
+                        <cwuc:SettingsCard
                             x:Uid="/TestPage/NewWindowSettings"
-                            ActionIcon="&#xE8A7;"
                             Click="Button_Click"
-                            Icon="&#xE78B;"
                             IsClickEnabled="True"
-                            Tag="NewWindow" />
-                        <controls:Setting
+                            Tag="NewWindow">
+                            <cwuc:SettingsCard.HeaderIcon>
+                                <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xE78B;" />
+                            </cwuc:SettingsCard.HeaderIcon>
+                            <cwuc:SettingsCard.ActionIcon>
+                                <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xE8A7;" />
+                            </cwuc:SettingsCard.ActionIcon>
+                        </cwuc:SettingsCard>
+                        <cwuc:SettingsCard
                             x:Uid="/TestPage/SettingsFlyoutSettings"
                             Click="Button_Click"
                             IsClickEnabled="True"
                             Tag="SettingsFlyout">
-                            <controls:Setting.Icon>
+                            <cwuc:SettingsCard.HeaderIcon>
                                 <muxc:AnimatedIcon>
                                     <muxc:AnimatedIcon.Source>
                                         <animatedvisuals:AnimatedSettingsVisualSource />
@@ -104,82 +114,66 @@
                                         <muxc:FontIconSource FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xE713;" />
                                     </muxc:AnimatedIcon.FallbackIconSource>
                                 </muxc:AnimatedIcon>
-                            </controls:Setting.Icon>
-                        </controls:Setting>
-                        <controls:Setting x:Uid="/TestPage/UseCompositorSettings" Icon="&#xED56;">
-                            <ToggleSwitch IsOn="{x:Bind IsUseCompositor, Mode=TwoWay}" Style="{StaticResource ToggleSwitchSettingStyle}" />
-                        </controls:Setting>
-                        <controls:SettingExpander x:Uid="/TestPage/AccentColorSettings" Icon="&#xE790;">
-                            <controls:SettingExpander.Items>
-                                <controls:Setting
-                                    Foreground="White"
-                                    Header="SystemAccentColor"
-                                    Style="{StaticResource DefaultSettingExpanderItemStyle}">
-                                    <controls:Setting.Background>
+                            </cwuc:SettingsCard.HeaderIcon>
+                        </cwuc:SettingsCard>
+                        <cwuc:SettingsCard x:Uid="/TestPage/UseCompositorSettings">
+                            <cwuc:SettingsCard.HeaderIcon>
+                                <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xED56;" />
+                            </cwuc:SettingsCard.HeaderIcon>
+                            <ToggleSwitch IsOn="{x:Bind IsUseCompositor, Mode=TwoWay}" />
+                        </cwuc:SettingsCard>
+                        <cwuc:SettingsExpander x:Uid="/TestPage/AccentColorSettings" ItemContainerStyleSelector="{StaticResource SettingsExpanderItemStyleSelector}">
+                            <cwuc:SettingsExpander.HeaderIcon>
+                                <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xE790;" />
+                            </cwuc:SettingsExpander.HeaderIcon>
+                            <cwuc:SettingsExpander.Items>
+                                <cwuc:SettingsCard Foreground="White" Header="SystemAccentColor">
+                                    <cwuc:SettingsCard.Background>
                                         <SolidColorBrush Color="{ThemeResource SystemAccentColor}" />
-                                    </controls:Setting.Background>
-                                </controls:Setting>
-                                <controls:Setting
-                                    Header="SystemAccentColorLight1"
-                                    RequestedTheme="Light"
-                                    Style="{StaticResource DefaultSettingExpanderItemStyle}">
-                                    <controls:Setting.Background>
+                                    </cwuc:SettingsCard.Background>
+                                </cwuc:SettingsCard>
+                                <cwuc:SettingsCard Header="SystemAccentColorLight1" RequestedTheme="Light">
+                                    <cwuc:SettingsCard.Background>
                                         <SolidColorBrush Color="{ThemeResource SystemAccentColorLight1}" />
-                                    </controls:Setting.Background>
-                                </controls:Setting>
-                                <controls:Setting
-                                    Header="SystemAccentColorLight2"
-                                    RequestedTheme="Light"
-                                    Style="{StaticResource DefaultSettingExpanderItemStyle}">
-                                    <controls:Setting.Background>
+                                    </cwuc:SettingsCard.Background>
+                                </cwuc:SettingsCard>
+                                <cwuc:SettingsCard Header="SystemAccentColorLight2" RequestedTheme="Light">
+                                    <cwuc:SettingsCard.Background>
                                         <SolidColorBrush Color="{ThemeResource SystemAccentColorLight2}" />
-                                    </controls:Setting.Background>
-                                </controls:Setting>
-                                <controls:Setting
-                                    Header="SystemAccentColorLight3"
-                                    RequestedTheme="Light"
-                                    Style="{StaticResource DefaultSettingExpanderItemStyle}">
-                                    <controls:Setting.Background>
+                                    </cwuc:SettingsCard.Background>
+                                </cwuc:SettingsCard>
+                                <cwuc:SettingsCard Header="SystemAccentColorLight3" RequestedTheme="Light">
+                                    <cwuc:SettingsCard.Background>
                                         <SolidColorBrush Color="{ThemeResource SystemAccentColorLight3}" />
-                                    </controls:Setting.Background>
-                                </controls:Setting>
-                                <controls:Setting
-                                    Header="SystemAccentColorDark1"
-                                    RequestedTheme="Dark"
-                                    Style="{StaticResource DefaultSettingExpanderItemStyle}">
-                                    <controls:Setting.Background>
+                                    </cwuc:SettingsCard.Background>
+                                </cwuc:SettingsCard>
+                                <cwuc:SettingsCard Header="SystemAccentColorDark1" RequestedTheme="Dark">
+                                    <cwuc:SettingsCard.Background>
                                         <SolidColorBrush Color="{ThemeResource SystemAccentColorDark1}" />
-                                    </controls:Setting.Background>
-                                </controls:Setting>
-                                <controls:Setting
-                                    Header="SystemAccentColorDark2"
-                                    RequestedTheme="Dark"
-                                    Style="{StaticResource DefaultSettingExpanderItemStyle}">
-                                    <controls:Setting.Background>
+                                    </cwuc:SettingsCard.Background>
+                                </cwuc:SettingsCard>
+                                <cwuc:SettingsCard Header="SystemAccentColorDark2" RequestedTheme="Dark">
+                                    <cwuc:SettingsCard.Background>
                                         <SolidColorBrush Color="{ThemeResource SystemAccentColorDark2}" />
-                                    </controls:Setting.Background>
-                                </controls:Setting>
-                                <controls:Setting
-                                    CornerRadius="0,0,4,4"
-                                    Header="SystemAccentColorDark3"
-                                    RequestedTheme="Dark"
-                                    Style="{StaticResource DefaultSettingExpanderItemStyle}">
-                                    <controls:Setting.Background>
+                                    </cwuc:SettingsCard.Background>
+                                </cwuc:SettingsCard>
+                                <cwuc:SettingsCard Header="SystemAccentColorDark3" RequestedTheme="Dark">
+                                    <cwuc:SettingsCard.Background>
                                         <SolidColorBrush Color="{ThemeResource SystemAccentColorDark3}" />
-                                    </controls:Setting.Background>
-                                </controls:Setting>
-                            </controls:SettingExpander.Items>
-                        </controls:SettingExpander>
+                                    </cwuc:SettingsCard.Background>
+                                </cwuc:SettingsCard>
+                            </cwuc:SettingsExpander.Items>
+                        </cwuc:SettingsExpander>
                     </controls:SettingsGroup.Items>
                 </controls:SettingsGroup>
                 <controls:SettingsGroup x:Uid="/TestPage/WebTestSettingsHeader">
                     <controls:SettingsGroup.Items>
-                        <controls:SettingExpander x:Uid="/TestPage/APISettings">
-                            <controls:SettingExpander.Icon>
+                        <cwuc:SettingsExpander x:Uid="/TestPage/APISettings" ItemContainerStyleSelector="{StaticResource SettingsExpanderItemStyleSelector}">
+                            <cwuc:SettingsExpander.HeaderIcon>
                                 <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xEB77;" />
-                            </controls:SettingExpander.Icon>
-                            <controls:SettingExpander.Items>
-                                <controls:Setting x:Uid="/TestPage/APIVersionSettings" Style="{StaticResource DefaultSettingExpanderItemStyle}">
+                            </cwuc:SettingsExpander.HeaderIcon>
+                            <cwuc:SettingsExpander.Items>
+                                <cwuc:SettingsCard x:Uid="/TestPage/APIVersionSettings">
                                     <ComboBox SelectedIndex="{x:Bind APIVersion, Mode=TwoWay}">
                                         <x:String>Custom</x:String>
                                         <x:String>小程序</x:String>
@@ -195,87 +189,91 @@
                                         <x:String>V15</x:String>
                                         <x:String>V16</x:String>
                                     </ComboBox>
-                                </controls:Setting>
-                                <controls:Setting
+                                </cwuc:SettingsCard>
+                                <cwuc:SettingsCard
                                     x:Uid="/TestPage/CustomAPISettings"
-                                    ActionIcon="&#xE8A7;"
                                     Click="Button_Click"
                                     IsClickEnabled="True"
-                                    Style="{StaticResource ClickableSettingExpanderItemStyle}"
-                                    Tag="CustomAPI" />
-                                <controls:Setting x:Uid="/TestPage/TokenVersionSettings" Style="{StaticResource DefaultSettingExpanderItemStyle}">
+                                    Tag="CustomAPI">
+                                    <cwuc:SettingsCard.ActionIcon>
+                                        <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xE8A7;" />
+                                    </cwuc:SettingsCard.ActionIcon>
+                                </cwuc:SettingsCard>
+                                <cwuc:SettingsCard x:Uid="/TestPage/TokenVersionSettings">
                                     <ComboBox SelectedIndex="{x:Bind TokenVersion, Mode=TwoWay}">
                                         <x:String>Token V1</x:String>
                                         <x:String>Token V2</x:String>
                                         <x:String>Token V3</x:String>
                                     </ComboBox>
-                                </controls:Setting>
-                                <controls:Setting
+                                </cwuc:SettingsCard>
+                                <cwuc:SettingsCard
                                     x:Uid="/TestPage/DeviceInfoSettings"
-                                    ActionIcon="&#xE8A7;"
                                     Click="Button_Click"
                                     IsClickEnabled="True"
-                                    Style="{StaticResource ClickableSettingExpanderItemStyle}"
-                                    Tag="DeviceInfo" />
-                                <controls:Setting x:Uid="/TestPage/UseAPI2Settings" Style="{StaticResource DefaultSettingExpanderItemStyle}">
-                                    <ToggleSwitch IsOn="{x:Bind IsUseAPI2, Mode=TwoWay}" Style="{StaticResource ToggleSwitchSettingStyle}" />
-                                </controls:Setting>
-                                <controls:Setting x:Uid="/TestPage/IsCustomUASettings" Style="{StaticResource DefaultSettingExpanderItemStyle}">
-                                    <ToggleSwitch
-                                        x:Name="IsCustomUAToggle"
-                                        IsOn="{x:Bind IsCustomUA, Mode=TwoWay}"
-                                        Style="{StaticResource ToggleSwitchSettingStyle}" />
-                                </controls:Setting>
-                                <controls:Setting
+                                    Tag="DeviceInfo">
+                                    <cwuc:SettingsCard.ActionIcon>
+                                        <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xE8A7;" />
+                                    </cwuc:SettingsCard.ActionIcon>
+                                </cwuc:SettingsCard>
+                                <cwuc:SettingsCard x:Uid="/TestPage/UseAPI2Settings">
+                                    <ToggleSwitch IsOn="{x:Bind IsUseAPI2, Mode=TwoWay}" />
+                                </cwuc:SettingsCard>
+                                <cwuc:SettingsCard x:Uid="/TestPage/IsCustomUASettings">
+                                    <ToggleSwitch x:Name="IsCustomUAToggle" IsOn="{x:Bind IsCustomUA, Mode=TwoWay}" />
+                                </cwuc:SettingsCard>
+                                <cwuc:SettingsCard
                                     x:Uid="/TestPage/CustomUASettings"
-                                    ActionIcon="&#xE8A7;"
                                     Click="Button_Click"
                                     CornerRadius="0,0,4,4"
                                     Description="{x:Bind UserAgent, Mode=OneWay}"
                                     IsClickEnabled="True"
-                                    Style="{StaticResource ClickableSettingExpanderItemStyle}"
                                     Tag="CustomUA"
-                                    Visibility="{x:Bind IsCustomUAToggle.IsOn, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay}" />
-                            </controls:SettingExpander.Items>
-                        </controls:SettingExpander>
-                        <controls:Setting x:Uid="/TestPage/SlimCountSettings" Icon="&#xEA79;">
+                                    Visibility="{x:Bind IsCustomUAToggle.IsOn, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay}">
+                                    <cwuc:SettingsCard.ActionIcon>
+                                        <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xE8A7;" />
+                                    </cwuc:SettingsCard.ActionIcon>
+                                </cwuc:SettingsCard>
+                            </cwuc:SettingsExpander.Items>
+                        </cwuc:SettingsExpander>
+                        <cwuc:SettingsCard x:Uid="/TestPage/SlimCountSettings">
+                            <cwuc:SettingsCard.HeaderIcon>
+                                <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xEA79;" />
+                            </cwuc:SettingsCard.HeaderIcon>
                             <Slider
-                                Width="{StaticResource SettingCardContentMinWidth}"
+                                Width="{StaticResource SettingCardsContentWidth}"
                                 Maximum="256"
                                 Minimum="1"
                                 TickFrequency="1"
                                 TickPlacement="Outside"
                                 Value="{x:Bind SemaphoreSlimCount, Mode=TwoWay}" />
-                        </controls:Setting>
-                        <controls:SettingExpander x:Uid="/TestPage/WebTestSettings" Icon="&#xE909;">
-                            <controls:SettingExpander.ActionContent>
-                                <TextBox
-                                    x:Name="URLTextBox"
-                                    MaxWidth="{StaticResource SettingCardContentMinWidth}"
-                                    Text="https://api2.coolapk.com/v6/account/checkLoginInfo" />
-                            </controls:SettingExpander.ActionContent>
-                            <controls:SettingExpander.Items>
-                                <controls:Setting
+                        </cwuc:SettingsCard>
+                        <cwuc:SettingsExpander x:Uid="/TestPage/WebTestSettings" ItemContainerStyleSelector="{StaticResource SettingsExpanderItemStyleSelector}">
+                            <cwuc:SettingsExpander.HeaderIcon>
+                                <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xE909;" />
+                            </cwuc:SettingsExpander.HeaderIcon>
+                            <cwuc:SettingsExpander.Items>
+                                <cwuc:SettingsCard
                                     x:Uid="/TestPage/OpenURL"
                                     Click="Button_Click"
                                     IsClickEnabled="True"
-                                    Style="{StaticResource ClickableSettingExpanderItemStyle}"
                                     Tag="OpenURL" />
-                                <controls:Setting
+                                <cwuc:SettingsCard
                                     x:Uid="/TestPage/GetURLContent"
                                     Click="Button_Click"
                                     IsClickEnabled="True"
-                                    Style="{StaticResource ClickableSettingExpanderItemStyle}"
                                     Tag="GetURLContent" />
-                                <controls:Setting
+                                <cwuc:SettingsCard
                                     x:Uid="/TestPage/OpenBrowser"
                                     Click="Button_Click"
                                     CornerRadius="0,0,4,4"
                                     IsClickEnabled="True"
-                                    Style="{StaticResource ClickableSettingExpanderItemStyle}"
                                     Tag="OpenBrowser" />
-                            </controls:SettingExpander.Items>
-                        </controls:SettingExpander>
+                            </cwuc:SettingsExpander.Items>
+                            <TextBox
+                                x:Name="URLTextBox"
+                                MaxWidth="{StaticResource SettingCardsContentWidth}"
+                                Text="https://api2.coolapk.com/v6/account/checkLoginInfo" />
+                        </cwuc:SettingsExpander>
                     </controls:SettingsGroup.Items>
                 </controls:SettingsGroup>
             </StackPanel>
