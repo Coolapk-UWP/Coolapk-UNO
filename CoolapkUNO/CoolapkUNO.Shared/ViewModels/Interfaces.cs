@@ -1,25 +1,33 @@
-﻿using System.Collections.Generic;
+﻿using System.Collections;
+using System.Collections.Generic;
+using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Threading.Tasks;
+using Windows.UI.Core;
 
 namespace CoolapkUNO.ViewModels
 {
-    internal interface ICanComboBoxChangeSelectedIndex
+    public interface IComboBoxChangeSelectedIndex
     {
         List<string> ItemSource { get; }
         int ComboBoxSelectedIndex { get; }
         void SetComboBoxSelectedIndex(int value);
     }
 
-    internal interface ICanToggleChangeSelectedIndex
+    public interface IToggleChangeSelectedIndex
     {
         bool ToggleIsOn { get; }
     }
 
-    internal interface IViewModel : INotifyPropertyChanged
+    public interface IDispatcherNotifyPropertyChanged : INotifyPropertyChanged
     {
-        string Title { get; }
-        Task Refresh(bool reset);
-        bool IsEqual(IViewModel other);
+        CoreDispatcher Dispatcher { get; }
     }
+
+    public interface IViewModel : IDispatcherNotifyPropertyChanged
+    {
+        Task Refresh(bool reset);
+    }
+
+    public interface IListViewModel<T> : IViewModel, IList<T>, IList, INotifyCollectionChanged;
 }

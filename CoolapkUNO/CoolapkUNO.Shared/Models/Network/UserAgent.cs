@@ -7,7 +7,7 @@ using Windows.UI.Xaml.Data;
 namespace CoolapkUNO.Models.Network
 {
     [Bindable]
-    public sealed class UserAgent
+    public sealed partial class UserAgent
     {
         public static UserAgent Default
         {
@@ -39,7 +39,7 @@ namespace CoolapkUNO.Models.Network
             if (index != -1)
             {
                 result.Header = line[..index].Trim();
-                Match match = Regex.Match(line, @"\((#Build; .*?)\)");
+                Match match = Regex.Match(line);
                 if (match.Success && match.Groups.Count >= 2)
                 {
                     string device = match.Groups[1].Value;
@@ -57,5 +57,8 @@ namespace CoolapkUNO.Models.Network
         }
 
         public override string ToString() => $"{Header} (#Build; {Manufacturer}; {ProductName}; {FullProductName}; {OSVersion})";
+
+        [GeneratedRegex(@"\((#Build; .*?)\)")]
+        private static partial Regex Regex { get; }
     }
 }

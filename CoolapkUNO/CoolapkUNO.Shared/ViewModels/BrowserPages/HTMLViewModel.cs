@@ -11,11 +11,10 @@ using Windows.UI.Xaml;
 
 namespace CoolapkUNO.ViewModels.BrowserPages
 {
-    public sealed class HTMLViewModel : IViewModel
+    public sealed class HTMLViewModel : ViewModelBase
     {
         private readonly Uri uri;
 
-        public CoreDispatcher Dispatcher { get; }
         public string Title { get; private set => SetProperty(ref field, value); }
         public string HTML { get; private set => SetProperty(ref field, value); }
 
@@ -33,29 +32,8 @@ namespace CoolapkUNO.ViewModels.BrowserPages
             }
         }
 
-        public event PropertyChangedEventHandler PropertyChanged;
-
-        private async void RaisePropertyChangedEvent([CallerMemberName] string name = null)
+        public HTMLViewModel(string url, CoreDispatcher dispatcher) : base(dispatcher)
         {
-            if (name != null)
-            {
-                await Dispatcher.ResumeForegroundAsync();
-                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
-            }
-        }
-
-        private void SetProperty<TProperty>(ref TProperty property, TProperty value, [CallerMemberName] string name = null)
-        {
-            if (!property?.Equals(value) ?? (value != null))
-            {
-                property = value;
-                RaisePropertyChangedEvent(name);
-            }
-        }
-
-        public HTMLViewModel(string url, CoreDispatcher dispatcher)
-        {
-            Dispatcher = dispatcher;
             uri = url.TryGetUri();
             ThemeHelper.UISettingChanged += OnUISettingChanged;
         }
@@ -78,16 +56,13 @@ namespace CoolapkUNO.ViewModels.BrowserPages
             }
         }
 
-        public async Task Refresh(bool reset)
+        public override async Task Refresh(bool reset)
         {
             if (uri != null)
             {
                 await LoadHtmlAsync(uri).ConfigureAwait(false);
             }
         }
-
-        bool IViewModel.IsEqual(IViewModel other) => other is HTMLViewModel model && IsEqual(model);
-        public bool IsEqual(HTMLViewModel other) => uri == other.uri;
 
         private async Task LoadHtmlAsync(Uri uri)
         {

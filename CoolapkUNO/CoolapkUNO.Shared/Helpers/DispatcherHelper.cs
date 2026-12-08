@@ -19,10 +19,7 @@ namespace CoolapkUNO.Helpers
         /// <remarks>If the current thread has UI access, <paramref name="function"/> will be invoked directly.</remarks>
         public static Task AwaitableRunAsync(this CoreDispatcher dispatcher, Action function, CoreDispatcherPriority priority = CoreDispatcherPriority.Normal)
         {
-            if (function == null)
-            {
-                throw new ArgumentNullException(nameof(function));
-            }
+            ArgumentNullException.ThrowIfNull(function);
 
             /* Run the function directly when we have thread access.
              * Also reuse Task.CompletedTask in case of success,
@@ -40,14 +37,14 @@ namespace CoolapkUNO.Helpers
                 }
             }
 
-            TaskCompletionSource<object> taskCompletionSource = new();
+            TaskCompletionSource taskCompletionSource = new();
 
             _ = dispatcher.RunAsync(priority, () =>
             {
                 try
                 {
                     function();
-                    taskCompletionSource.SetResult(null);
+                    taskCompletionSource.SetResult();
                 }
                 catch (Exception e)
                 {
@@ -69,10 +66,7 @@ namespace CoolapkUNO.Helpers
         /// <remarks>If the current thread has UI access, <paramref name="function"/> will be invoked directly.</remarks>
         public static Task<T> AwaitableRunAsync<T>(this CoreDispatcher dispatcher, Func<T> function, CoreDispatcherPriority priority = CoreDispatcherPriority.Normal)
         {
-            if (function == null)
-            {
-                throw new ArgumentNullException(nameof(function));
-            }
+            ArgumentNullException.ThrowIfNull(function);
 
             // Skip the dispatch, if possible
             if (dispatcher.HasThreadAccess)
@@ -115,10 +109,7 @@ namespace CoolapkUNO.Helpers
         /// <remarks>If the current thread has UI access, <paramref name="function"/> will be invoked directly.</remarks>
         public static Task<T> AwaitableRunAsync<T>(this CoreDispatcher dispatcher, Func<Task<T>> function, CoreDispatcherPriority priority = CoreDispatcherPriority.Normal)
         {
-            if (function == null)
-            {
-                throw new ArgumentNullException(nameof(function));
-            }
+            ArgumentNullException.ThrowIfNull(function);
 
             // Skip the dispatch, if possible
             if (dispatcher.HasThreadAccess)

@@ -12,15 +12,14 @@ using Windows.ApplicationModel;
 using Windows.ApplicationModel.Resources;
 using Windows.Storage;
 using Windows.System.Profile;
+using Windows.UI.Core;
 using Windows.UI.Xaml;
 
 namespace CoolapkUNO.ViewModels.SettingsPages
 {
     [Windows.UI.Xaml.Data.Bindable]
-    public sealed class SettingsViewModel : IViewModel
+    public sealed class SettingsViewModel : CachedViewModelBase<SettingsViewModel>
     {
-        public static SettingsViewModel Caches { get; set; }
-
         private readonly ResourceLoader _loader = ResourceLoader.GetForViewIndependentUse("SettingsPage");
 
         public string Title => _loader.GetString("Title");
@@ -114,129 +113,15 @@ namespace CoolapkUNO.ViewModels.SettingsPages
             }
         }
 
-        public bool IsCleanCache
-        {
-            get;
-            set
-            {
-                if (field != value)
-                {
-                    field = value;
-                    RaisePropertyChangedEvent();
-                }
-            }
-        }
-
-        public bool CheckingUpdate
-        {
-            get;
-            set
-            {
-                if (field != value)
-                {
-                    field = value;
-                    RaisePropertyChangedEvent();
-                }
-            }
-        }
-
-        public string GotoUpdateTag
-        {
-            get;
-            set
-            {
-                if (field != value)
-                {
-                    field = value;
-                    RaisePropertyChangedEvent();
-                }
-            }
-        }
-
-        public Visibility GotoUpdateVisibility
-        {
-            get;
-            set
-            {
-                if (field != value)
-                {
-                    field = value;
-                    RaisePropertyChangedEvent();
-                }
-            }
-        }
-
-        public bool UpdateStateIsOpen
-        {
-            get;
-            set
-            {
-                if (field != value)
-                {
-                    field = value;
-                    RaisePropertyChangedEvent();
-                }
-            }
-        }
-
-        public string UpdateStateMessage
-        {
-            get;
-            set
-            {
-                if (field != value)
-                {
-                    field = value;
-                    RaisePropertyChangedEvent();
-                }
-            }
-        }
-
-        public InfoBarSeverity UpdateStateSeverity
-        {
-            get;
-            set
-            {
-                if (field != value)
-                {
-                    field = value;
-                    RaisePropertyChangedEvent();
-                }
-            }
-        }
-
-        public string UpdateStateTitle
-        {
-            get;
-            set
-            {
-                if (field != value)
-                {
-                    field = value;
-                    RaisePropertyChangedEvent();
-                }
-            }
-        }
-
-        public string AboutTextBlockText
-        {
-            get;
-            set
-            {
-                if (field != value)
-                {
-                    field = value;
-                    RaisePropertyChangedEvent();
-                }
-            }
-        }
-
-        public event PropertyChangedEventHandler PropertyChanged;
-
-        private void RaisePropertyChangedEvent([System.Runtime.CompilerServices.CallerMemberName] string name = null)
-        {
-            if (name != null) { PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name)); }
-        }
+        public bool IsCleanCache { get; set => SetProperty(ref field, value); }
+        public bool CheckingUpdate { get; set => SetProperty(ref field, value); }
+        public string GotoUpdateTag { get; set => SetProperty(ref field, value); }
+        public Visibility GotoUpdateVisibility { get; set => SetProperty(ref field, value); }
+        public bool UpdateStateIsOpen { get; set => SetProperty(ref field, value); }
+        public string UpdateStateMessage { get; set => SetProperty(ref field, value); }
+        public InfoBarSeverity UpdateStateSeverity { get; set => SetProperty(ref field, value); }
+        public string UpdateStateTitle { get; set => SetProperty(ref field, value); }
+        public string AboutTextBlockText { get; set => SetProperty(ref field, value); }
 
         public string VersionTextBlockText
         {
@@ -249,11 +134,7 @@ namespace CoolapkUNO.ViewModels.SettingsPages
             }
         }
 
-        public SettingsViewModel()
-        {
-            Caches = this;
-            SettingsHelper.LoginChanged += args => IsLogin = args;
-        }
+        public SettingsViewModel(CoreDispatcher dispatcher) : base(dispatcher) => SettingsHelper.LoginChanged += args => IsLogin = args;
 
         private async void GetAboutTextBlockText()
         {
@@ -320,9 +201,5 @@ namespace CoolapkUNO.ViewModels.SettingsPages
             UpdateDate = DateTimeOffset.Now;
             CheckingUpdate = false;
         }
-
-        public Task Refresh(bool reset) => throw new NotImplementedException();
-
-        bool IViewModel.IsEqual(IViewModel other) => Equals(other);
     }
 }

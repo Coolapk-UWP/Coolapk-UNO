@@ -8,7 +8,7 @@ namespace CoolapkUNO.Models.Network
 {
     [Bindable]
     [method: JsonConstructor]
-    public sealed class APIVersion(string version, int versionCode)
+    public sealed partial class APIVersion(string version, int versionCode)
     {
         public string Version { get; set; } = version;
         public int VersionCode { get; set; } = versionCode;
@@ -24,7 +24,7 @@ namespace CoolapkUNO.Models.Network
 
         public static APIVersion Parse(string line)
         {
-            Match match = Regex.Match(line, @"\+CoolMarket/(.*)-universal");
+            Match match = Regex.Match(line);
             if (match.Success && match.Groups.Count >= 2)
             {
                 string value = match.Groups[1].Value;
@@ -73,6 +73,9 @@ namespace CoolapkUNO.Models.Network
         }
 
         public override string ToString() => $"+CoolMarket/{Version}-{VersionCode}-universal";
+
+        [GeneratedRegex(@"\+CoolMarket/(.*)-universal")]
+        private static partial Regex Regex { get; }
     }
 
     public enum APIVersions

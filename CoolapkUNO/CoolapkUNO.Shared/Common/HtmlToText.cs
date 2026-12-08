@@ -200,7 +200,7 @@ namespace CoolapkUNO.Common
                         return;
                     }
                     // Use recursion to consume nested tags
-                    if (!selfClosing && !tag.StartsWith("/"))
+                    if (!selfClosing && !tag.StartsWith('/'))
                     {
                         EatInnerContent(tag);
                     }

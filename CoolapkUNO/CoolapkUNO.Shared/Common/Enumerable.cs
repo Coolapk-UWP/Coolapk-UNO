@@ -19,15 +19,8 @@ namespace CoolapkUNO.Common
         /// <exception cref="ArgumentNullException"><paramref name="source"/> or <paramref name="collection"/> is null.</exception>
         public static void AddRange<TSource>(this ICollection<TSource> source, IEnumerable<TSource> collection)
         {
-            if (source == null)
-            {
-                throw new ArgumentNullException(nameof(source));
-            }
-
-            if (collection == null)
-            {
-                throw new ArgumentNullException(nameof(collection));
-            }
+            ArgumentNullException.ThrowIfNull(source);
+            ArgumentNullException.ThrowIfNull(collection);
 
             if (source is List<TSource> list)
             {
@@ -47,7 +40,7 @@ namespace CoolapkUNO.Common
                     int _size = Array.FindLastIndex(array, x => x != null) + 1;
                     if (array.Length - _size < count)
                     {
-                        throw new ArgumentOutOfRangeException(nameof(array));
+                        throw new ArgumentOutOfRangeException(nameof(source));
                     }
 
                     if (count == length)
@@ -96,15 +89,8 @@ namespace CoolapkUNO.Common
         /// <exception cref="ArgumentNullException"><paramref name="source"/> or <paramref name="action"/> is null.</exception>
         public static void ForEach<TSource>(this IEnumerable<TSource> source, Action<TSource> action)
         {
-            if (source == null)
-            {
-                throw new ArgumentNullException(nameof(source));
-            }
-
-            if (action == null)
-            {
-                throw new ArgumentNullException(nameof(action));
-            }
+            ArgumentNullException.ThrowIfNull(source);
+            ArgumentNullException.ThrowIfNull(action);
 
             if (source is List<TSource> list)
             {
@@ -137,15 +123,8 @@ namespace CoolapkUNO.Common
         /// <exception cref="ArgumentNullException"><paramref name="source"/> or <paramref name="predicate"/> is null.</exception>
         public static IEnumerable<TResult> OfType<TResult>(this IEnumerable source, Func<TResult, bool> predicate)
         {
-            if (source == null)
-            {
-                throw new ArgumentNullException(nameof(source));
-            }
-
-            if (predicate == null)
-            {
-                throw new ArgumentNullException(nameof(predicate));
-            }
+            ArgumentNullException.ThrowIfNull(source);
+            ArgumentNullException.ThrowIfNull(predicate);
 
             foreach (object obj in source)
             {
@@ -166,15 +145,8 @@ namespace CoolapkUNO.Common
         /// <exception cref="ArgumentNullException"><paramref name="source"/> or <paramref name="predicate"/> is null.</exception>
         public static int RemoveAll<TSource>(this ICollection<TSource> source, Func<TSource, bool> predicate)
         {
-            if (source == null)
-            {
-                throw new ArgumentNullException(nameof(source));
-            }
-
-            if (predicate == null)
-            {
-                throw new ArgumentNullException(nameof(predicate));
-            }
+            ArgumentNullException.ThrowIfNull(source);
+            ArgumentNullException.ThrowIfNull(predicate);
 
             if (source is List<TSource> list)
             {
@@ -229,7 +201,7 @@ namespace CoolapkUNO.Common
             }
             else
             {
-                return source.RemoveRange(source.Where(predicate).ToArray());
+                return source.RemoveRange(source.Where(predicate));
             }
         }
 
@@ -245,10 +217,7 @@ namespace CoolapkUNO.Common
         /// <exception cref="ArgumentNullException"><paramref name="source"/> or <paramref name="collection"/> is null.</exception>
         public static int RemoveRange<TSource>(this ICollection<TSource> source, IEnumerable<TSource> collection)
         {
-            if (source == null)
-            {
-                throw new ArgumentNullException(nameof(source));
-            }
+            ArgumentNullException.ThrowIfNull(source);
 
             return collection == null
                 ? throw new ArgumentNullException(nameof(collection))
@@ -278,15 +247,8 @@ namespace CoolapkUNO.Common
         /// <exception cref="ArgumentNullException"><paramref name="source"/> or <paramref name="predicate"/> is null.</exception>
         public static IEnumerable<TSource> Take<TSource>(this IEnumerable<TSource> source, int count, Func<TSource, bool> predicate)
         {
-            if (source == null)
-            {
-                throw new ArgumentNullException(nameof(source));
-            }
-
-            if (predicate == null)
-            {
-                throw new ArgumentNullException(nameof(predicate));
-            }
+            ArgumentNullException.ThrowIfNull(source);
+            ArgumentNullException.ThrowIfNull(predicate);
 
             foreach (TSource element in source)
             {

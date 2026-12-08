@@ -26,14 +26,14 @@ namespace CoolapkUNO.Helpers
         {
             await MainPage.Dispatcher.ResumeForegroundAsync();
             IsShowingProgressBar = true;
-                MainPage.ShowProgressBar();
+            MainPage.ShowProgressBar();
         }
 
         public static async Task ShowProgressBarAsync(double value = 0)
         {
             await MainPage.Dispatcher.ResumeForegroundAsync();
             IsShowingProgressBar = true;
-                MainPage.ShowProgressBar(value);
+            MainPage.ShowProgressBar(value);
         }
 
         public static async Task PausedProgressBarAsync()

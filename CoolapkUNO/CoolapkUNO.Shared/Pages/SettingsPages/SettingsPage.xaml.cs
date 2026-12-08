@@ -1,4 +1,6 @@
 ﻿using CoolapkUNO.Helpers;
+using CoolapkUNO.Pages.BrowserPages;
+using CoolapkUNO.ViewModels.BrowserPages;
 using CoolapkUNO.ViewModels.SettingsPages;
 using System;
 using System.Collections.Generic;
@@ -16,9 +18,13 @@ namespace CoolapkUNO.Pages.SettingsPages
     /// </summary>
     public sealed partial class SettingsPage : Page
     {
-        internal SettingsViewModel Provider = SettingsViewModel.Caches ?? new SettingsViewModel();
+        internal SettingsViewModel Provider;
 
-        public SettingsPage() => InitializeComponent();
+        public SettingsPage()
+        {
+            InitializeComponent();
+            Provider = SettingsViewModel.TryGetCache(Dispatcher, out SettingsViewModel provider) ? provider : new SettingsViewModel(Dispatcher);
+        }
 
         private void Button_Click(object sender, RoutedEventArgs e)
         {
@@ -52,7 +58,7 @@ namespace CoolapkUNO.Pages.SettingsPages
                     Provider.IsLogin = false;
                     break;
                 case "AccountSetting":
-                    //_ = Frame.Navigate(typeof(BrowserPage), new BrowserViewModel("https://account.coolapk.com/account/settings"));
+                    _ = Frame.Navigate(typeof(BrowserPage), new BrowserViewModel("https://account.coolapk.com/account/settings", Dispatcher));
                     break;
                 default:
                     break;

@@ -142,10 +142,7 @@ namespace CoolapkUNO.Helpers
             string fileName,
             CreationCollisionOption options = CreationCollisionOption.ReplaceExisting)
         {
-            if (fileLocation == null)
-            {
-                throw new ArgumentNullException(nameof(fileLocation));
-            }
+            ArgumentNullException.ThrowIfNull(fileLocation, nameof(fileLocation));
 
             if (string.IsNullOrWhiteSpace(fileName))
             {
@@ -285,10 +282,7 @@ namespace CoolapkUNO.Helpers
             string fileName,
             CreationCollisionOption options = CreationCollisionOption.ReplaceExisting)
         {
-            if (fileLocation == null)
-            {
-                throw new ArgumentNullException(nameof(fileLocation));
-            }
+            ArgumentNullException.ThrowIfNull(fileLocation);
 
             if (string.IsNullOrWhiteSpace(fileName))
             {
