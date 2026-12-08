@@ -24,9 +24,10 @@
 
   <ItemGroup>
     <PackageReference Include="BCrypt.Net-Next" Version="4.2.0" />
+    <PackageReference Include="CommunityToolkit.Uwp.Controls.Primitives" Version="8.3.261203" />
+    <PackageReference Include="CommunityToolkit.Uwp.Controls.SettingsControls" Version="8.3.261203" />
+    <PackageReference Include="CommunityToolkit.Uwp.Converters" Version="8.3.261203" />
     <PackageReference Include="Microsoft.Extensions.Logging.Console" Version="11.0.0" />
-    <PackageReference Include="Uno.Microsoft.Toolkit.Uwp.Connectivity" Version="7.1.11" />
-    <PackageReference Include="Uno.Microsoft.Toolkit.Uwp.UI.Controls.Markdown" Version="7.1.11" />
     <PackageReference Include="Uno.UI" Version="5.6.99" />
     <!-- Keep this reference as RemoteControl for backward compatibility -->
     <PackageReference Include="Uno.UI.RemoteControl" Version="5.6.99" Condition="'$(Configuration)'=='Debug'" />

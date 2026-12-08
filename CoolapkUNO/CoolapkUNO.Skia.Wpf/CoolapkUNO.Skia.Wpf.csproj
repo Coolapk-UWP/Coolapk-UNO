@@ -20,6 +20,9 @@
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="BCrypt.Net-Next" Version="4.2.0" />
+    <PackageReference Include="CommunityToolkit.Uwp.Controls.Primitives" Version="8.3.261203" />
+    <PackageReference Include="CommunityToolkit.Uwp.Controls.SettingsControls" Version="8.3.261203" />
+    <PackageReference Include="CommunityToolkit.Uwp.Converters" Version="8.3.261203" />
     <PackageReference Include="HarfBuzzSharp" Version="15.0.0.100" />
     <PackageReference Include="Microsoft.Extensions.Logging.Console" Version="11.0.0" />
     <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4370.26" />
@@ -28,8 +31,6 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
     <PackageReference Include="SkiaSharp" Version="4.159.0" />
-    <PackageReference Include="Uno.Microsoft.Toolkit.Uwp.Connectivity" Version="7.1.11" />
-    <PackageReference Include="Uno.Microsoft.Toolkit.Uwp.UI.Controls.Markdown" Version="7.1.11" />
     <PackageReference Include="Uno.UI.Skia.Wpf" Version="5.6.99" />
     <PackageReference Include="Uno.UI.RemoteControl" Version="5.6.99" Condition="'$(Configuration)'=='Debug'" />
     <PackageReference Include="Uno.UI.Adapter.Microsoft.Extensions.Logging" Version="5.6.99" IsImplicitlyDefined="true" />

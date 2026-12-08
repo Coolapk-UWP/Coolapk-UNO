@@ -117,47 +117,44 @@ namespace CoolapkUNO.Pages.SettingsPages
             }
         }
 
-        private string userAgent = NetworkHelper.Client.DefaultRequestHeaders.UserAgent.ToString();
         internal string UserAgent
         {
-            get => userAgent;
+            get;
             set
             {
-                if (userAgent != value)
+                if (field != value)
                 {
-                    userAgent = value;
+                    field = value;
                     RaisePropertyChangedEvent();
                 }
             }
-        }
+        } = NetworkHelper.Client.DefaultRequestHeaders.UserAgent.ToString();
 
-        private double progressValue = 0;
         internal double ProgressValue
         {
-            get => progressValue;
+            get;
             set
             {
-                if (progressValue != value)
+                if (field != value)
                 {
                     _ = UIHelper.ShowProgressBarAsync(value);
-                    progressValue = value;
+                    field = value;
                 }
             }
-        }
+        } = 0;
 
-        private bool isShowProgressRing = false;
         internal bool IsShowProgressRing
         {
-            get => isShowProgressRing;
+            get;
             set
             {
-                if (isShowProgressRing != value)
+                if (field != value)
                 {
                     _ = value ? UIHelper.ShowProgressBarAsync() : UIHelper.HideProgressBarAsync();
-                    isShowProgressRing = value;
+                    field = value;
                 }
             }
-        }
+        } = false;
 
         public event PropertyChangedEventHandler PropertyChanged;
 

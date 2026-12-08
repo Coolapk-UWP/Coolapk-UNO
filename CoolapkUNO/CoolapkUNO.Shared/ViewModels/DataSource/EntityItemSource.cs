@@ -53,7 +53,7 @@ namespace CoolapkUNO.ViewModels.DataSource
 
         public override async Task<bool> AddItemAsync(Entity item)
         {
-            if (item != null && item is not NullEntity)
+            if (item is not null and not NullEntity)
             {
                 await AddAsync(item);
                 AddSubProvider(item);

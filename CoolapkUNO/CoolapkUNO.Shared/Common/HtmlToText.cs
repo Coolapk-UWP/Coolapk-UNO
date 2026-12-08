@@ -57,13 +57,13 @@ namespace CoolapkUNO.Common
                 { "/pre", "\n" }
             };
 
-            _ignoreTags = new HashSet<string>
-            {
+            _ignoreTags =
+            [
                 "script",
                 "noscript",
                 "style",
                 "object"
-            };
+            ];
         }
 
         /// <summary>
@@ -166,7 +166,7 @@ namespace CoolapkUNO.Common
                 // Parse rest of tag
                 while (!EndOfText && Peek() != '>')
                 {
-                    if (Peek() == '"' || Peek() == '\'')
+                    if (Peek() is '"' or '\'')
                     {
                         EatQuotedValue();
                     }
@@ -258,7 +258,7 @@ namespace CoolapkUNO.Common
         protected void EatQuotedValue()
         {
             char c = Peek();
-            if (c == '"' || c == '\'')
+            if (c is '"' or '\'')
             {
                 // Opening quote
                 MoveAhead();

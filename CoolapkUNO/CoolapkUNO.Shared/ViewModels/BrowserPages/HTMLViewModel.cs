@@ -16,31 +16,18 @@ namespace CoolapkUNO.ViewModels.BrowserPages
         private readonly Uri uri;
 
         public CoreDispatcher Dispatcher { get; }
+        public string Title { get; private set => SetProperty(ref field, value); }
+        public string HTML { get; private set => SetProperty(ref field, value); }
 
-        private string title;
-        public string Title
-        {
-            get => title;
-            private set => SetProperty(ref title, value);
-        }
-
-        private string html;
-        public string HTML
-        {
-            get => html;
-            private set => SetProperty(ref html, value);
-        }
-
-        private string rawHTML;
         public string RawHTML
         {
-            get => rawHTML;
+            get;
             private set
             {
-                if (rawHTML != value)
+                if (field != value)
                 {
-                    rawHTML = value;
-                    _ = GetHtmlAsync(value, title);
+                    field = value;
+                    _ = GetHtmlAsync(value, Title);
                     RaisePropertyChangedEvent();
                 }
             }

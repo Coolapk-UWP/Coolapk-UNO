@@ -24,10 +24,9 @@ namespace CoolapkUNO.Controls.DataTemplates
 
         protected override DataTemplate SelectTemplateCore(object item)
         {
-            switch (item)
+            return item switch
             {
-                case FeedModel:
-                    return Feed;
+                FeedModel => Feed,
                 //case IUserModel _:
                 //    return User;
                 //case FeedReplyModel _:
@@ -50,9 +49,8 @@ namespace CoolapkUNO.Controls.DataTemplates
                 //    return SubtitleList;
                 //case IHasDescription _:
                 //    return List;
-                default:
-                    return Others;
-            }
+                _ => Others,
+            };
         }
 
         protected override DataTemplate SelectTemplateCore(object item, DependencyObject container) => SelectTemplateCore(item);
@@ -166,18 +164,18 @@ namespace CoolapkUNO.Controls.DataTemplates
                 {
                     case "feed":
                     case "discovery": return element.TryDeserialize(SourceGenerationContext.Default.FeedModel);
-                    //case "history": return new HistoryModel(json);
-                    //case "collection": return new CollectionModel(json);
-                    //default:
-                    //    if (json.TryGetValue("entityTemplate", out JToken entityTemplate) && !string.IsNullOrEmpty(entityTemplate.ToString()))
-                    //    {
-                    //        switch (entityTemplate.ToString())
-                    //        {
-                    //            case "headCard":
-                    //            case "imageCard":
-                    //            case "imageCarouselCard_1": return new IndexPageHasEntitiesModel(json, EntityType.Image);
-                    //        }
-                    //    }
+                        //case "history": return new HistoryModel(json);
+                        //case "collection": return new CollectionModel(json);
+                        //default:
+                        //    if (json.TryGetValue("entityTemplate", out JToken entityTemplate) && !string.IsNullOrEmpty(entityTemplate.ToString()))
+                        //    {
+                        //        switch (entityTemplate.ToString())
+                        //        {
+                        //            case "headCard":
+                        //            case "imageCard":
+                        //            case "imageCarouselCard_1": return new IndexPageHasEntitiesModel(json, EntityType.Image);
+                        //        }
+                        //    }
                 }
             }
             return null;

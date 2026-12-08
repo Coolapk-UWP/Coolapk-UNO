@@ -1,4 +1,5 @@
-﻿using Microsoft.Toolkit.Uwp.Helpers;
+﻿using System;
+using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
 using Windows.Security.ExchangeActiveSyncProvisioning;
 using Windows.UI.Xaml.Data;
@@ -13,13 +14,14 @@ namespace CoolapkUNO.Models.Network
             get
             {
                 EasClientDeviceInformation deviceInfo = new();
+                OperatingSystem osVersion = Environment.OSVersion;
                 return new UserAgent
                 {
-                    Header = $"Dalvik/2.1.0 (Windows {SystemInformation.Instance.OperatingSystemVersion.Major}.{SystemInformation.Instance.OperatingSystemVersion.Minor}; Win{(SystemInformation.Instance.OperatingSystemArchitecture.ToString().Contains("64") ? "64" : "32")}; {SystemInformation.Instance.OperatingSystemArchitecture.ToString().ToLower()}; WebView/3.0)",
+                    Header = $"Dalvik/2.1.0 (Windows {osVersion.Version.Major}.{osVersion.Version.Minor}; Win{(Environment.Is64BitOperatingSystem ? "64" : "32")}; {RuntimeInformation.OSArchitecture.ToString().ToLower()}; WebView/3.0)",
                     Manufacturer = deviceInfo.SystemManufacturer,
                     ProductName = deviceInfo.SystemProductName,
                     FullProductName = $"{deviceInfo.SystemManufacturer}_{deviceInfo.SystemProductName}".Replace(' ', '_'),
-                    OSVersion = SystemInformation.Instance.OperatingSystemVersion.ToString()
+                    OSVersion = osVersion.Version.ToString()
                 };
             }
         }

@@ -5,7 +5,6 @@ using CoolapkUNO.Pages.BrowserPages;
 using CoolapkUNO.Pages.FeedPages;
 using CoolapkUNO.Pages.SettingsPages;
 using CoolapkUNO.ViewModels.BrowserPages;
-using Microsoft.Toolkit.Uwp.Helpers;
 using Microsoft.UI.Xaml.Controls;
 using System;
 using System.Collections.Generic;
@@ -23,7 +22,6 @@ using Windows.UI.Xaml;
 using Windows.UI.Xaml.Controls;
 using Windows.UI.Xaml.Media;
 using Windows.UI.Xaml.Media.Animation;
-using Windows.UI.Xaml.Media.Imaging;
 using Windows.UI.Xaml.Navigation;
 using BackRequestedEventArgs = Windows.UI.Core.BackRequestedEventArgs;
 using muxc = Microsoft.UI.Xaml.Controls;
@@ -39,29 +37,27 @@ namespace CoolapkUNO.Pages
     {
         private bool isLoaded;
 
-        private string _userName;
         public string UserName
         {
-            get => _userName;
+            get;
             set
             {
-                if (_userName != value)
+                if (field != value)
                 {
-                    _userName = value;
+                    field = value;
                     RaisePropertyChangedEvent();
                 }
             }
         }
 
-        private ImageSource _userAvatar;
         public ImageSource UserAvatar
         {
-            get => _userAvatar;
+            get;
             set
             {
-                if (_userAvatar != value)
+                if (field != value)
                 {
-                    _userAvatar = value;
+                    field = value;
                     RaisePropertyChangedEvent();
                 }
             }
@@ -350,19 +346,19 @@ namespace CoolapkUNO.Pages
                 case "Settings":
                     NavigationView.SelectedItem = NavigationView.FooterMenuItems.LastOrDefault();
                     break;
-                //case "CreateFeed":
-                //    new CreateFeedControl
-                //    {
-                //        FeedType = CreateFeedType.Feed,
-                //        PopupTransitions = new TransitionCollection
-                //            {
-                //                new EdgeUIThemeTransition
-                //                {
-                //                    Edge = EdgeTransitionLocation.Bottom
-                //                }
-                //            }
-                //    }.Show();
-                //    break;
+                    //case "CreateFeed":
+                    //    new CreateFeedControl
+                    //    {
+                    //        FeedType = CreateFeedType.Feed,
+                    //        PopupTransitions = new TransitionCollection
+                    //            {
+                    //                new EdgeUIThemeTransition
+                    //                {
+                    //                    Edge = EdgeTransitionLocation.Bottom
+                    //                }
+                    //            }
+                    //    }.Show();
+                    //    break;
             }
         }
 

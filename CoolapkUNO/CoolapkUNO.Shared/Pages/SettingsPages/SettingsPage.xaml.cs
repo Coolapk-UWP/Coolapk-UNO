@@ -1,14 +1,11 @@
 ﻿using CoolapkUNO.Helpers;
 using CoolapkUNO.ViewModels.SettingsPages;
-using Microsoft.Toolkit.Uwp.UI.Controls;
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using Windows.Storage;
 using Windows.System;
 using Windows.UI.Xaml;
 using Windows.UI.Xaml.Controls;
-using Windows.UI.Xaml.Navigation;
 
 // The Blank Page item template is documented at https://go.microsoft.com/fwlink/?LinkId=234238
 
@@ -89,11 +86,6 @@ namespace CoolapkUNO.Pages.SettingsPages
                 default:
                     break;
             }
-        }
-
-        private void MarkdownText_LinkClicked(object sender, LinkClickedEventArgs e)
-        {
-            //_ = UIHelper.OpenLinkAsync(e.Link);
         }
 
         private void GotoUpdate_Click(object sender, RoutedEventArgs e) => _ = Launcher.LaunchUriAsync(new Uri((sender as FrameworkElement).Tag.ToString()));

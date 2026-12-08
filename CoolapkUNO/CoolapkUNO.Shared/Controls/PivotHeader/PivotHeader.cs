@@ -1,4 +1,4 @@
-﻿using Microsoft.Toolkit.Uwp.UI;
+﻿using CommunityToolkit.WinUI;
 using System;
 using System.Linq;
 using System.Numerics;
@@ -24,10 +24,10 @@ namespace CoolapkUNO.Controls
 
         #region Const Values
 
-        private static readonly Vector2 c_frame1point1 = new Vector2(0.9f, 0.1f);
-        private static readonly Vector2 c_frame1point2 = new Vector2(0.7f, 0.4f);
-        private static readonly Vector2 c_frame2point1 = new Vector2(0.1f, 0.9f);
-        private static readonly Vector2 c_frame2point2 = new Vector2(0.2f, 1f);
+        private static readonly Vector2 c_frame1point1 = new(0.9f, 0.1f);
+        private static readonly Vector2 c_frame1point2 = new(0.7f, 0.4f);
+        private static readonly Vector2 c_frame2point1 = new(0.1f, 0.9f);
+        private static readonly Vector2 c_frame2point2 = new(0.2f, 1f);
 
         #endregion Const Values
 
@@ -82,10 +82,7 @@ namespace CoolapkUNO.Controls
             cts = new CancellationTokenSource(TimeSpan.FromSeconds(20));
             PivotPanel PivotPanel = (PivotPanel)await WaitForLoaded(Pivot, () => Pivot?.FindDescendant<PivotPanel>() as FrameworkElement, c => c != null, cts.Token);
             Grid PivotLayoutElement = PivotPanel?.FindDescendant<Grid>();
-            if (PivotLayoutElement != null)
-            {
-                PivotLayoutElement.RowDefinitions.First().Height = new GridLength(0, GridUnitType.Pixel);
-            }
+            PivotLayoutElement?.RowDefinitions.First().Height = new GridLength(0, GridUnitType.Pixel);
         }
 
         private void ShyHeader_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -120,7 +117,7 @@ namespace CoolapkUNO.Controls
             DependencyObject container = ContainerFromItem(item);
             return container == null
                 ? null
-                : !(VisualTreeHelper.GetChild(container, 0) is Grid grid) ? null : grid.FindName("Indicator") as Rectangle;
+                : VisualTreeHelper.GetChild(container, 0) is not Grid grid ? null : grid.FindName("Indicator") as Rectangle;
         }
 
         private async Task<T> WaitForLoaded<T>(FrameworkElement element, Func<T> func, Predicate<T> pre, CancellationToken cancellationToken)
@@ -194,8 +191,8 @@ namespace CoolapkUNO.Controls
             old_target.CenterPoint = Vector3.Zero;
             old_target.Scale = Vector3.One;
 
-            Vector2 oldSize = new Vector2((float)oldIndicator.ActualWidth, (float)oldIndicator.ActualHeight);
-            Vector2 newSize = new Vector2((float)newIndicator.ActualWidth, (float)newIndicator.ActualHeight);
+            Vector2 oldSize = new((float)oldIndicator.ActualWidth, (float)oldIndicator.ActualHeight);
+            Vector2 newSize = new((float)newIndicator.ActualWidth, (float)newIndicator.ActualHeight);
 
             Vector2 oldScale = oldSize / newSize;
             if (oldScale.Y < 0)

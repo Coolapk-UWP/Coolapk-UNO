@@ -65,7 +65,7 @@ namespace CoolapkUNO.Controls.Dialogs
             switch ((sender as FrameworkElement).Tag.ToString())
             {
                 case "Copy":
-                    DataPackage dataPackage = new DataPackage();
+                    DataPackage dataPackage = new();
                     dataPackage.SetText(DeviceInfo.CreateDeviceCode());
                     Clipboard.SetContent(dataPackage);
                     break;

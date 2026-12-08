@@ -54,8 +54,8 @@ namespace CoolapkUNO.Controls
                 // We don't want to override an AutomationProperties.Name that is manually set, or if the Content basetype is of type ButtonBase (the ButtonBase.Content will be used then)
                 if (Content is UIElement element
                     && string.IsNullOrEmpty(AutomationProperties.GetName(element))
-                    && !(element is ButtonBase)
-                    && !(element is TextBlock))
+                    && element is not ButtonBase
+                    && element is not TextBlock)
                 {
                     AutomationProperties.SetName(element, headerString);
                 }
@@ -90,7 +90,7 @@ namespace CoolapkUNO.Controls
 
         private void Control_PreviewKeyUp(object sender, KeyRoutedEventArgs e)
         {
-            if (e.Key == Windows.System.VirtualKey.Enter || e.Key == Windows.System.VirtualKey.Space || e.Key == Windows.System.VirtualKey.GamepadA)
+            if (e.Key is Windows.System.VirtualKey.Enter or Windows.System.VirtualKey.Space or Windows.System.VirtualKey.GamepadA)
             {
                 VisualStateManager.GoToState(this, NormalState, true);
             }
@@ -98,7 +98,7 @@ namespace CoolapkUNO.Controls
 
         private void Control_PreviewKeyDown(object sender, KeyRoutedEventArgs e)
         {
-            if (e.Key == Windows.System.VirtualKey.Enter || e.Key == Windows.System.VirtualKey.Space || e.Key == Windows.System.VirtualKey.GamepadA)
+            if (e.Key is Windows.System.VirtualKey.Enter or Windows.System.VirtualKey.Space or Windows.System.VirtualKey.GamepadA)
             {
                 VisualStateManager.GoToState(this, PressedState, true);
             }

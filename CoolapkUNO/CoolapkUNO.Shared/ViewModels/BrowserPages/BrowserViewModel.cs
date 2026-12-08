@@ -16,27 +16,9 @@ namespace CoolapkUNO.ViewModels.BrowserPages
         public CoreDispatcher Dispatcher { get; } = UIHelper.TryGetForCurrentCoreDispatcher();
 
         public bool IsChangeBrowserUA { get; } = SettingsHelper.Get<bool>(SettingsHelper.IsChangeBrowserUA);
-
-        private string title;
-        public string Title
-        {
-            get => title;
-            set => SetProperty(ref title, value);
-        }
-
-        private Uri uri;
-        public Uri Uri
-        {
-            get => uri;
-            set => SetProperty(ref uri, value);
-        }
-
-        private bool isLoginPage;
-        public bool IsLoginPage
-        {
-            get => isLoginPage;
-            set => SetProperty(ref isLoginPage, value);
-        }
+        public string Title { get; set => SetProperty(ref field, value); }
+        public Uri Uri { get; set => SetProperty(ref field, value); }
+        public bool IsLoginPage { get; set => SetProperty(ref field, value); }
 
         public event PropertyChangedEventHandler PropertyChanged;
 

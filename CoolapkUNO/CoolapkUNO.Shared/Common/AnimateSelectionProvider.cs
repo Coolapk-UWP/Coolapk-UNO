@@ -1,5 +1,5 @@
-﻿using CoolapkUNO.Helpers;
-using Microsoft.Toolkit.Uwp.UI;
+﻿using CommunityToolkit.WinUI;
+using CoolapkUNO.Helpers;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -112,7 +112,7 @@ namespace CoolapkUNO.Common
         {
             if (sender is ListViewBase listView)
             {
-                if (listView.SelectionMode == ListViewSelectionMode.None || listView.SelectionMode == ListViewSelectionMode.Multiple)
+                if (listView.SelectionMode is ListViewSelectionMode.None or ListViewSelectionMode.Multiple)
                 {
                     return;
                 }
@@ -262,7 +262,7 @@ namespace CoolapkUNO.Common
                     }
                     else
                     {
-                        Storyboard storyboard = new Storyboard();
+                        Storyboard storyboard = new();
 
                         if (!areElementsAtSameDepth)
                         {
@@ -439,7 +439,7 @@ namespace CoolapkUNO.Common
             // Determine scaling of indicator (whether it is appearing or disappearing)
             double beginScale = isOutgoing ? 1.0 : 0.0;
             double endScale = isOutgoing ? 0.0 : 1.0;
-            DoubleAnimationUsingKeyFrames scaleAnim = new DoubleAnimationUsingKeyFrames
+            DoubleAnimationUsingKeyFrames scaleAnim = new()
             {
                 KeyFrames =
                 {
@@ -477,7 +477,7 @@ namespace CoolapkUNO.Common
             // Determine scaling of indicator (whether it is appearing or disappearing)
             double beginScale = isOutgoing ? 1.0 : 0.0;
             double endScale = isOutgoing ? 0.0 : 1.0;
-            DoubleAnimationUsingKeyFrames scaleAnim = new DoubleAnimationUsingKeyFrames
+            DoubleAnimationUsingKeyFrames scaleAnim = new()
             {
                 KeyFrames =
                 {
@@ -525,7 +525,7 @@ namespace CoolapkUNO.Common
             if (isOutgoing)
             {
                 // fade the outgoing indicator so it looks nice when animating over the scroll area
-                DoubleAnimationUsingKeyFrames opacityAnim = new DoubleAnimationUsingKeyFrames
+                DoubleAnimationUsingKeyFrames opacityAnim = new()
                 {
                     KeyFrames =
                     {
@@ -565,7 +565,7 @@ namespace CoolapkUNO.Common
                 animations.Add(opacityAnim);
             }
 
-            DoubleAnimationUsingKeyFrames posAnim = new DoubleAnimationUsingKeyFrames
+            DoubleAnimationUsingKeyFrames posAnim = new()
             {
                 KeyFrames =
                 {
@@ -585,7 +585,7 @@ namespace CoolapkUNO.Common
             Storyboard.SetTarget(posAnim, indicator);
             animations.Add(posAnim);
 
-            DoubleAnimationUsingKeyFrames scaleAnim = new DoubleAnimationUsingKeyFrames
+            DoubleAnimationUsingKeyFrames scaleAnim = new()
             {
                 KeyFrames =
                 {
@@ -636,7 +636,7 @@ namespace CoolapkUNO.Common
             Storyboard.SetTarget(scaleAnim, indicator);
             animations.Add(scaleAnim);
 
-            DoubleAnimationUsingKeyFrames centerAnim = new DoubleAnimationUsingKeyFrames
+            DoubleAnimationUsingKeyFrames centerAnim = new()
             {
                 KeyFrames =
                 {
@@ -686,10 +686,7 @@ namespace CoolapkUNO.Common
                 scaleTransform.CenterY = centerPoint.Value.Y;
             }
 
-            if (indicator.CacheMode == null)
-            {
-                indicator.CacheMode = m_bitmapCache;
-            }
+            indicator.CacheMode ??= m_bitmapCache;
         }
 
         private void OnAnimationComplete()
@@ -804,7 +801,7 @@ namespace CoolapkUNO.Common
         private const string s_scaleYPath = "(UIElement.RenderTransform).(CompositeTransform.ScaleY)";
         private const string s_translateXPath = "(UIElement.RenderTransform).(CompositeTransform.TranslateX)";
         private const string s_translateYPath = "(UIElement.RenderTransform).(CompositeTransform.TranslateY)";
-        private readonly BitmapCache m_bitmapCache = new BitmapCache();
+        private readonly BitmapCache m_bitmapCache = new();
 
         private bool IsTopNavigationView => Orientation == Orientation.Horizontal;
     }

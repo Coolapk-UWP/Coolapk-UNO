@@ -1,6 +1,5 @@
 ﻿using CoolapkUNO.Common;
 using CoolapkUNO.Helpers;
-using Microsoft.Toolkit.Uwp.Helpers;
 using System;
 using System.Linq;
 using System.Text;
@@ -34,7 +33,7 @@ namespace CoolapkUNO.Models.Network
                     manufactory: deviceInfo.SystemManufacturer,
                     brand: deviceInfo.SystemManufacturer,
                     model: deviceInfo.SystemProductName,
-                    buildNumber: SystemInformation.Instance.OperatingSystemVersion.ToString(),
+                    buildNumber: Environment.OSVersion.Version.ToString(),
                     oaid: random
                 );
             }
@@ -57,13 +56,14 @@ namespace CoolapkUNO.Models.Network
             byte[] bytes = Convert.FromBase64String(index == 0 ? deviceCode : $"{deviceCode}{new string([.. System.Linq.Enumerable.Repeat('=', 4 - index)])}");
             string result = Encoding.UTF8.GetString(bytes);
             string[] split = result.Split(';');
-            if (split.Length < 7) { return null; }
-            return split.Length switch
-            {
-                7 => new DeviceInfo(split[0].Trim(), split[3].Trim(), split[4].Trim(), split[5].Trim(), split[6].Trim()),
-                8 => new DeviceInfo(split[0].Trim(), split[3].Trim(), split[4].Trim(), split[5].Trim(), split[6].Trim(), split[7].Trim()),
-                _ => new DeviceInfo(split[0].Trim(), split[3].Trim(), split[4].Trim(), split[5].Trim(), split[6].Trim(), split[7].Trim(), split[8].Trim()),
-            };
+            return split.Length < 7
+                ? null
+                : split.Length switch
+                {
+                    7 => new DeviceInfo(split[0].Trim(), split[3].Trim(), split[4].Trim(), split[5].Trim(), split[6].Trim()),
+                    8 => new DeviceInfo(split[0].Trim(), split[3].Trim(), split[4].Trim(), split[5].Trim(), split[6].Trim(), split[7].Trim()),
+                    _ => new DeviceInfo(split[0].Trim(), split[3].Trim(), split[4].Trim(), split[5].Trim(), split[6].Trim(), split[7].Trim(), split[8].Trim()),
+                };
         }
 
         private static string RandMacAddress()

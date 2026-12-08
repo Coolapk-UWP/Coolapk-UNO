@@ -66,12 +66,10 @@ namespace CoolapkUNO.Common
                     }
                     else
                     {
-                        using (IEnumerator<TSource> enumerator = collection.GetEnumerator())
+                        using IEnumerator<TSource> enumerator = collection.GetEnumerator();
+                        while (--count >= 0 && enumerator.MoveNext())
                         {
-                            while (--count >= 0 && enumerator.MoveNext())
-                            {
-                                array[_size++] = enumerator.Current;
-                            }
+                            array[_size++] = enumerator.Current;
                         }
                     }
                 }
@@ -252,19 +250,9 @@ namespace CoolapkUNO.Common
                 throw new ArgumentNullException(nameof(source));
             }
 
-            if (collection == null)
-            {
-                throw new ArgumentNullException(nameof(collection));
-            }
-
-            if (source is TSource[] array)
-            {
-                return array.RemoveAll(collection.Contains);
-            }
-            else
-            {
-                return collection.Select(source.Remove).Count(x => x);
-            }
+            return collection == null
+                ? throw new ArgumentNullException(nameof(collection))
+                : source is TSource[] array ? array.RemoveAll(collection.Contains) : collection.Select(source.Remove).Count(x => x);
         }
 
         /// <summary>

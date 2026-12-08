@@ -21,31 +21,29 @@ namespace CoolapkUNO.ViewModels.FeedPages
         private readonly List<Type> EntityTypes;
         private bool IsInitPage => Uri == "/main/init";
         private bool IsIndexPage => !Uri.Contains('?');
-        private bool IsHotFeedPage => Uri == "/main/indexV8" || Uri == "/main/index";
+        private bool IsHotFeedPage => Uri is "/main/indexV8" or "/main/index";
 
-        private string title = string.Empty;
         public string Title
         {
-            get => title;
+            get;
             private set
             {
-                if (title != value)
+                if (field != value)
                 {
-                    title = value;
+                    field = value;
                     RaisePropertyChangedEvent();
                 }
             }
-        }
+        } = string.Empty;
 
-        private bool isShowTitle;
         public bool IsShowTitle
         {
-            get => isShowTitle;
+            get;
             set
             {
-                if (isShowTitle != value)
+                if (field != value)
                 {
-                    isShowTitle = value;
+                    field = value;
                     RaisePropertyChangedEvent();
                 }
             }

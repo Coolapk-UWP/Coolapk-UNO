@@ -1,9 +1,9 @@
-﻿using CoolapkUNO.Common;
+﻿using CommunityToolkit.Common.Helpers;
+using CoolapkUNO.Common;
 using CoolapkUNO.Models;
 using CoolapkUNO.Models.Feeds;
 using CoolapkUNO.Models.Network;
 using Microsoft.Extensions.Logging;
-using Microsoft.Toolkit.Uwp.Helpers;
 using System;
 using System.Diagnostics.CodeAnalysis;
 using System.Runtime.CompilerServices;
@@ -15,7 +15,6 @@ using Uno.Extensions;
 using Windows.UI.Xaml;
 using Windows.Web.Http;
 using Windows.Web.Http.Filters;
-using IObjectSerializer = Microsoft.Toolkit.Helpers.IObjectSerializer;
 
 namespace CoolapkUNO.Helpers
 {

@@ -19,9 +19,9 @@ namespace CoolapkUNO.Models.Network
             token = Token;
         }
 
-        public readonly override bool Equals(object obj) => obj is Account other && Equals(other);
+        public override readonly bool Equals(object obj) => obj is Account other && Equals(other);
 
-        public readonly override int GetHashCode() => (UID, UserName, Token).GetHashCode();
+        public override readonly int GetHashCode() => (UID, UserName, Token).GetHashCode();
 
         public readonly bool Equals(Account other) => UID == other.UID && UserName == other.UserName && Token == other.Token;
 

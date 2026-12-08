@@ -1,4 +1,5 @@
-﻿using CoolapkUNO.Helpers;
+﻿using CommunityToolkit.WinUI;
+using CoolapkUNO.Helpers;
 using CoolapkUNO.Models.Network;
 using Microsoft.Extensions.Logging;
 using Microsoft.UI.Xaml.Controls;
@@ -26,7 +27,7 @@ namespace CoolapkUNO.ViewModels.SettingsPages
 
         public static string DeviceFamily => AnalyticsInfo.VersionInfo.DeviceFamily.Replace('.', ' ');
 
-        public static string ToolkitVersion => Assembly.Load(new AssemblyName("Microsoft.Toolkit.Uwp")).GetName().Version.ToString();
+        public static string ToolkitVersion => Assembly.GetAssembly(typeof(HsvColor)).GetName().Version.ToString();
 
         public bool IsLogin
         {
@@ -113,127 +114,118 @@ namespace CoolapkUNO.ViewModels.SettingsPages
             }
         }
 
-        private bool isCleanCache;
         public bool IsCleanCache
         {
-            get => isCleanCache;
+            get;
             set
             {
-                if (isCleanCache != value)
+                if (field != value)
                 {
-                    isCleanCache = value;
+                    field = value;
                     RaisePropertyChangedEvent();
                 }
             }
         }
 
-        private bool _checkingUpdate;
         public bool CheckingUpdate
         {
-            get => _checkingUpdate;
+            get;
             set
             {
-                if (_checkingUpdate != value)
+                if (field != value)
                 {
-                    _checkingUpdate = value;
+                    field = value;
                     RaisePropertyChangedEvent();
                 }
             }
         }
 
-        private string _gotoUpdateTag;
         public string GotoUpdateTag
         {
-            get => _gotoUpdateTag;
+            get;
             set
             {
-                if (_gotoUpdateTag != value)
+                if (field != value)
                 {
-                    _gotoUpdateTag = value;
+                    field = value;
                     RaisePropertyChangedEvent();
                 }
             }
         }
 
-        private Visibility _gotoUpdateVisibility;
         public Visibility GotoUpdateVisibility
         {
-            get => _gotoUpdateVisibility;
+            get;
             set
             {
-                if (_gotoUpdateVisibility != value)
+                if (field != value)
                 {
-                    _gotoUpdateVisibility = value;
+                    field = value;
                     RaisePropertyChangedEvent();
                 }
             }
         }
 
-        private bool _updateStateIsOpen;
         public bool UpdateStateIsOpen
         {
-            get => _updateStateIsOpen;
+            get;
             set
             {
-                if (_updateStateIsOpen != value)
+                if (field != value)
                 {
-                    _updateStateIsOpen = value;
+                    field = value;
                     RaisePropertyChangedEvent();
                 }
             }
         }
 
-        private string _updateStateMessage;
         public string UpdateStateMessage
         {
-            get => _updateStateMessage;
+            get;
             set
             {
-                if (_updateStateMessage != value)
+                if (field != value)
                 {
-                    _updateStateMessage = value;
+                    field = value;
                     RaisePropertyChangedEvent();
                 }
             }
         }
 
-        private InfoBarSeverity _updateStateSeverity;
         public InfoBarSeverity UpdateStateSeverity
         {
-            get => _updateStateSeverity;
+            get;
             set
             {
-                if (_updateStateSeverity != value)
+                if (field != value)
                 {
-                    _updateStateSeverity = value;
+                    field = value;
                     RaisePropertyChangedEvent();
                 }
             }
         }
 
-        private string _updateStateTitle;
         public string UpdateStateTitle
         {
-            get => _updateStateTitle;
+            get;
             set
             {
-                if (_updateStateTitle != value)
+                if (field != value)
                 {
-                    _updateStateTitle = value;
+                    field = value;
                     RaisePropertyChangedEvent();
                 }
             }
         }
 
-        private string _aboutTextBlockText;
         public string AboutTextBlockText
         {
-            get => _aboutTextBlockText;
+            get;
             set
             {
-                if (_aboutTextBlockText != value)
+                if (field != value)
                 {
-                    _aboutTextBlockText = value;
+                    field = value;
                     RaisePropertyChangedEvent();
                 }
             }

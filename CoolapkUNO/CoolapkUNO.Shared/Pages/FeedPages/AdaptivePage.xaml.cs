@@ -1,6 +1,6 @@
-﻿using CoolapkUNO.Helpers;
+﻿using CommunityToolkit.WinUI;
+using CoolapkUNO.Helpers;
 using CoolapkUNO.ViewModels.FeedPages;
-using Microsoft.Toolkit.Uwp.UI;
 using System.Threading.Tasks;
 using Windows.UI.Xaml;
 using Windows.UI.Xaml.Controls;
@@ -43,7 +43,11 @@ namespace CoolapkUNO.Pages.FeedPages
 
         private static void OnLoadMoreCompleted() => _ = UIHelper.HideProgressBarAsync();
 
-        private void Page_Loaded(object sender, RoutedEventArgs e) => Provider.IsShowTitle = this.FindAscendant<Page>() is MainPage;
+        private void Page_Loaded(object sender, RoutedEventArgs e)
+        {
+            ListViewExtensions.SetItemContainerStretchDirection(ListView, ItemContainerStretchDirection.Horizontal);
+            Provider.IsShowTitle = this.FindAscendant<Page>() is MainPage;
+        }
 
         public async Task Refresh(bool reset = false) => await Provider.Refresh(reset);
 

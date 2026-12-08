@@ -49,20 +49,8 @@ namespace CoolapkUNO.ViewModels.DataSource
         #endregion
 
         public CoreDispatcher Dispatcher { get; protected set; }
-
-        private bool any = false;
-        public bool Any
-        {
-            get => any;
-            set => SetProperty(ref any, value);
-        }
-
-        private bool isLoading = false;
-        public bool IsLoading
-        {
-            get => isLoading;
-            set => SetProperty(ref isLoading, value);
-        }
+        public bool Any { get; set => SetProperty(ref field, value); } = false;
+        public bool IsLoading { get; set => SetProperty(ref field, value); } = false;
 
         protected override event PropertyChangedEventHandler PropertyChanged;
 

@@ -42,7 +42,7 @@ namespace CoolapkUNO.Helpers
 #endif
             };
             Client = new HttpClient(ClientHandler);
-            ThemeHelper.UISettingChanged += arg => Client.DefaultRequestHeaders.ReplaceDarkMode(arg);
+            ThemeHelper.UISettingChanged += Client.DefaultRequestHeaders.ReplaceDarkMode;
 #if WINDOWS_UWP
             SettingsHelper.LoginChanged += arg => UpdateCoolapkCookie();
 #endif

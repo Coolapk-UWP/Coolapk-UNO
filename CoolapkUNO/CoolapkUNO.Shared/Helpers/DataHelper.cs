@@ -59,7 +59,7 @@ namespace CoolapkUNO.Helpers
             {
                 index++;
                 size /= 1024;
-                if (size > 0.7 && size < 716.8) { break; }
+                if (size is > 0.7 and < 716.8) { break; }
                 else if (size >= 716.8) { continue; }
                 else if (size <= 0.7)
                 {

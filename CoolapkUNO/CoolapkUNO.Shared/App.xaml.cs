@@ -161,24 +161,24 @@ namespace CoolapkUNO
             // For more performance documentation: https://platform.uno/docs/articles/Uno-UI-Performance.html
 
             ILoggerFactory factory = LoggerFactory.Create(builder =>
-			{
+            {
 #if __WASM__
 				builder.AddProvider(new Uno.Extensions.Logging.WebAssembly.WebAssemblyConsoleLoggerProvider());
 #elif __IOS__ && !__MACCATALYST__
 				builder.AddProvider(new Uno.Extensions.Logging.OSLogLoggerProvider());
 #elif NETFX_CORE
-				builder.AddDebug();
+                builder.AddDebug();
 #else
 				builder.AddConsole();
 #endif
 
-				// Exclude logs below this level
-				builder.SetMinimumLevel(LogLevel.Information);
+                // Exclude logs below this level
+                builder.SetMinimumLevel(LogLevel.Information);
 
-				// Default filters for Uno Platform namespaces
-				builder.AddFilter("Uno", LogLevel.Warning);
-				builder.AddFilter("Windows", LogLevel.Warning);
-				builder.AddFilter("Microsoft", LogLevel.Warning);
+                // Default filters for Uno Platform namespaces
+                builder.AddFilter("Uno", LogLevel.Warning);
+                builder.AddFilter("Windows", LogLevel.Warning);
+                builder.AddFilter("Microsoft", LogLevel.Warning);
 
                 // Generic Xaml events
                 builder.AddFilter("Windows.UI.Xaml", LogLevel.Debug);

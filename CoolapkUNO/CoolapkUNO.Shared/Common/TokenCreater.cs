@@ -35,16 +35,12 @@ namespace CoolapkUNO.Common
         /// </summary>
         public string GetToken()
         {
-            switch (version)
+            return version switch
             {
-                case TokenVersion.TokenV1:
-                    return GetCoolapkAppToken(DeviceCode);
-                case TokenVersion.TokenV3:
-                    return GetTokenWithDeviceCodeAndVersionCode(DeviceCode, APIVersion);
-                default:
-                case TokenVersion.TokenV2:
-                    return GetTokenWithDeviceCode(DeviceCode);
-            }
+                TokenVersion.TokenV1 => GetCoolapkAppToken(DeviceCode),
+                TokenVersion.TokenV3 => GetTokenWithDeviceCodeAndVersionCode(DeviceCode, APIVersion),
+                _ => GetTokenWithDeviceCode(DeviceCode),
+            };
         }
 
         /// <summary>
@@ -65,7 +61,7 @@ namespace CoolapkUNO.Common
             string md5Base64Token = base64Token.GetMD5();
             string md5Token = token.GetMD5();
 
-            string bcryptSalt = $"{$"$2y$10${base64TimeStamp}/{md5Token}".Substring(0, 31)}u";
+            string bcryptSalt = $"{$"$2y$10${base64TimeStamp}/{md5Token}"[..31]}u";
             string bcryptResult = BCrypt.Net.BCrypt.HashPassword(md5Base64Token, bcryptSalt);
 
             string appToken = $"v2{bcryptResult.GetBase64()}";
@@ -114,11 +110,11 @@ namespace CoolapkUNO.Common
             string password = input.GetBase64(true).GetMD5();
             string saltBody = $"{timeStamp:x}/{input.GetMD5()}";
             string saltBase64 = saltBody.GetBase64();
-            string salt22 = saltBase64.Substring(0, 22);
-            int lastIndex = alphabet.IndexOf(salt22[salt22.Length - 1]);
-            if (lastIndex < 0) { throw new InvalidOperationException($"Invalid bcrypt salt character: {salt22[salt22.Length - 1]}"); }
+            string salt22 = saltBase64[..22];
+            int lastIndex = alphabet.IndexOf(salt22[^1]);
+            if (lastIndex < 0) { throw new InvalidOperationException($"Invalid bcrypt salt character: {salt22[^1]}"); }
 
-            string bcryptSalt = $"$2y$04${salt22.Substring(0, salt22.Length - 1)}{alphabet[lastIndex & 0x30]}";
+            string bcryptSalt = $"$2y$04${salt22[..^1]}{alphabet[lastIndex & 0x30]}";
             string bcryptResult = BCrypt.Net.BCrypt.HashPassword(password, bcryptSalt);
             return $"v3{bcryptResult.GetBase64()}";
         }

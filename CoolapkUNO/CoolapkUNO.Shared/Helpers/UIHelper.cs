@@ -105,7 +105,7 @@ namespace CoolapkUNO.Helpers
                         if (!string.IsNullOrEmpty(MessageList[0]))
                         {
                             statusBar.ProgressIndicator.Text = $"[{MessageList.Count}] {MessageList[0].Replace("\n", " ")}";
-                            statusBar.ProgressIndicator.ProgressValue = IsShowingProgressBar ? null : (double?)0;
+                            statusBar.ProgressIndicator.ProgressValue = IsShowingProgressBar ? null : 0;
                             await statusBar.ProgressIndicator.ShowAsync();
                             await Task.Delay(Duration);
                         }
