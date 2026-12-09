@@ -2,6 +2,7 @@
 using CoolapkUNO.Helpers;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
@@ -45,7 +46,7 @@ namespace CoolapkUNO.ViewModels
         public virtual Task Refresh(bool reset = false) => Task.CompletedTask;
     }
 
-    public closed partial class CachedViewModelBase<TSelf> : ViewModelBase where TSelf : CachedViewModelBase<TSelf>
+    public closed partial class CachedViewModelBase<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)] TSelf> : ViewModelBase where TSelf : CachedViewModelBase<TSelf>
     {
         protected static readonly ConditionalWeakTable<CoreDispatcher, TSelf> _caches = [];
 

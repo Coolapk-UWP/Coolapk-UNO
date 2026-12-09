@@ -15,10 +15,10 @@
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="BCrypt.Net-Next" Version="4.2.0" />
-    <PackageReference Include="CommunityToolkit.Uwp.Controls.Primitives" Version="8.3.261203" />
-    <PackageReference Include="CommunityToolkit.Uwp.Controls.SettingsControls" Version="8.3.261203" />
-    <PackageReference Include="CommunityToolkit.Uwp.Converters" Version="8.3.261203" />
-    <PackageReference Include="Microsoft.Extensions.Logging.Console" Version="11.0.0" />
+    <PackageReference Include="CommunityToolkit.Uwp.Controls.Primitives" Version="8.3.261208" />
+    <PackageReference Include="CommunityToolkit.Uwp.Controls.SettingsControls" Version="8.3.261208" />
+    <PackageReference Include="CommunityToolkit.Uwp.Converters" Version="8.3.261208" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Console" Version="11.0.1" />
     <PackageReference Include="Uno.UI.Skia.Gtk" Version="5.6.99" />
     <PackageReference Include="Uno.UI.RemoteControl" Version="5.6.99" Condition="'$(Configuration)'=='Debug'" />
     <PackageReference Include="Uno.UI.Adapter.Microsoft.Extensions.Logging" Version="5.6.99" IsImplicitlyDefined="true" />

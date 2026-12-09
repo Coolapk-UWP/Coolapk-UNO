@@ -37,11 +37,11 @@
 
   <ItemGroup>
     <PackageReference Include="BCrypt.Net-Next" Version="4.2.0" />
-    <PackageReference Include="CommunityToolkit.Uwp.Controls.Primitives" Version="8.3.261203" />
-    <PackageReference Include="CommunityToolkit.Uwp.Controls.SettingsControls" Version="8.3.261203" />
-    <PackageReference Include="CommunityToolkit.Uwp.Converters" Version="8.3.261203" />
+    <PackageReference Include="CommunityToolkit.Uwp.Controls.Primitives" Version="8.3.261208" />
+    <PackageReference Include="CommunityToolkit.Uwp.Controls.SettingsControls" Version="8.3.261208" />
+    <PackageReference Include="CommunityToolkit.Uwp.Converters" Version="8.3.261208" />
     <PackageReference Include="Microsoft.UI.Xaml" Version="2.8.7" />
-    <PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="11.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="11.0.1" />
     <PackageReference Include="Uno.Core.Extensions.Logging.Singleton" Version="5.0.0" />
   </ItemGroup>
 
